@@ -8,7 +8,7 @@ and features you want, together with the general mods you play with. The app fil
 what clashes and why, puts them in a working load order and checks them against the current game version.
 
 > **Beta.** Tested on the maintainer's PC and by the first players of the alpha; please report what breaks. Only the
-> newest Stellaris version (4.5.4) is supported. Made for Windows; since 0.4.5 there is a **Linux beta** – the
+> newest Stellaris version (4.6.1, since app 0.5.0; 0.4.9 stays on 4.5.4) is supported. Made for Windows; since 0.4.5 there is a **Linux beta** (still 0.4.9, 4.5.4) – the
 > "Potentially Shitty Vibecoded Version", not tested on Linux by the maintainer. Where the app does not find the game,
 > the Workshop or the Stellaris user folder by itself, choose them under **Game**.
 
@@ -33,8 +33,8 @@ Four steps, with your playset always shown on the right:
 When Steam updates Stellaris past the version the catalog is checked against, the app warns you and shows how to go
 back to that version (Steam → Properties → Betas). Until the catalog is checked against the new version, the merge patch
 is held back (it is made for the catalog's version), and mods already updated for the new game are named.
-Fixes made for the newer game – such as **Lustful Void - 4.6 Fix** (since 0.4.6) – are suggested only once your game
-is that version.
+Fixes made for the game – such as **Lustful Void - 4.6 Fix** – are suggested only once your game is that version; since
+0.5.0 the app puts them into the playset by itself when what they fix is in.
 
 Behind it, a **catalog** of ~650 mods: every mod's files were read and compared with the game (what it adds,
 which game objects it changes, what the game removed since), most were started in the game (launch tests), and the

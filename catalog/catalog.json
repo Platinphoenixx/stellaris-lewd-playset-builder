@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-07T12:13:23.412Z",
+ "generatedAt": "2026-12-07T12:39:30.594Z",
  "minAppVersion": "0.5.0",
  "game": {
   "version": "4.6.1",
@@ -44296,10 +44296,18 @@
    },
    "summary": "For nomadic empires: Fertility Incentives (also its hive and machine versions) and Interlocking Units get nomad versions with the bonus the game itself gives nomads for the same modifier (megastructure build speed, station module cost).",
    "verdict": {
-    "kind": "check",
-    "note": "Declares v4.5.*. For 4.5.4: The maintainer's patch for nomadic empires (curator/lewd-nomads.ts), posted 2026-11-20 in the downloads of the Stellaris Lewd Playset Builder page.",
-    "checked": "2026-12-05",
+    "kind": "replaced",
+    "use": "ll:8719/Lustful Void - 4.6 Fix",
+    "note": "On Stellaris 4.6 its nomad traditions are in Lustful Void - 4.6 Fix 1.2 (2026-12-07). 1.0 of this patch stays posted for 4.5.4.",
+    "checked": "2026-12-07",
     "evidence": [
+     {
+      "kind": "support-thread",
+      "url": "https://www.loverslab.com/topic/119724-mod-stellaris-lustful-void/page/180/#findComment-7467255",
+      "date": "2026-12-07",
+      "author": "Platinphoenixx",
+      "text": "Lustful Void - 4.6 Fix 1.2: the nomad versions of two LV traditions, which were the separate Lustful Void - Nomad Patch."
+     },
      {
       "kind": "maintainer",
       "date": "2026-11-20",
@@ -44406,12 +44414,12 @@
      "fileName": "262826929_LustfulVoidLewdAdvisor.zip",
      "folder": "Lustful Void - 4.6 Fix",
      "supportTopic": "https://www.loverslab.com/topic/119724-x/",
-     "attachment": "https://www.loverslab.com/applications/core/interface/file/attachment.php?id=2721768&key=5f53c9cf724f2215f96efde6e484fc24"
+     "attachment": "https://www.loverslab.com/applications/core/interface/file/attachment.php?id=2730228&key=1de7d3be2cc9758f47492894885930a2"
     }
    ],
    "descriptor": {
     "name": "Lustful Void - 4.6 Fix",
-    "version": "1.1",
+    "version": "1.2",
     "supportedVersion": "v4.6.*"
    },
    "match": {
@@ -44419,9 +44427,9 @@
      "lustful void - 4.6 fix"
     ]
    },
-   "latestVersion": "1.1",
-   "updated": "2026-11-25",
-   "summary": "For Stellaris 4.6 only, until Lustful Void 0.8.0.2 gets its own 4.6 update: LV's name lists are read again (4.6 rejects files with a UTF-8 BOM), its city zone can hold buildings again (include → included_buildings), and its influential-jobs workforce bonus includes 4.6's Culture Worker jobs. Since 1.1 with Zedler's fixes to LV itself (district icons and conversion, game-start grants). Load it after Lustful Void.",
+   "latestVersion": "1.2",
+   "updated": "2026-12-07",
+   "summary": "For Stellaris 4.6 only, until Lustful Void 0.8.0.2 gets its own 4.6 update: LV's name lists are read again (4.6 rejects files with a UTF-8 BOM), its city zone can hold buildings again (include → included_buildings), and its influential-jobs workforce bonus includes 4.6's Culture Worker jobs. With Zedler's fixes to LV itself (district icons and conversion, game-start grants) and, since 1.2, nomad versions of Fertility Incentives and Interlocking Units (was the Lustful Void - Nomad Patch). Load it after Lustful Void.",
    "relations": [
     {
      "type": "patches",
@@ -44439,13 +44447,25 @@
    "verdict": {
     "kind": "current",
     "note": "Declares v4.6.*.",
-    "checked": "2026-12-05",
+    "checked": "2026-12-07",
     "evidence": [
      {
       "kind": "description",
-      "date": "2026-12-05",
-      "url": "https://www.loverslab.com/topic/119724-mod-stellaris-lustful-void/page/179/#findComment-7455306",
+      "date": "2026-12-07",
+      "url": "https://www.loverslab.com/topic/119724-mod-stellaris-lustful-void/page/180/#findComment-7467255",
       "text": "Declares v4.6.*."
+     },
+     {
+      "kind": "support-thread",
+      "url": "https://www.loverslab.com/topic/119724-mod-stellaris-lustful-void/page/180/#findComment-7467255",
+      "date": "2026-12-07",
+      "author": "Platinphoenixx",
+      "text": "1.2 posted for 4.6.1: the nomad versions of two LV traditions (was the separate Lustful Void - Nomad Patch) in addition to the 4.6 fixes and Zedler's improvements. Lustful Void - 4.6 Fix 1.2.zip"
+     },
+     {
+      "kind": "launch-test",
+      "date": "2026-12-07",
+      "text": "Stellaris 4.6.1 (curator/work/launch-tests/lv-fix-1.2), with UI Overhaul Dynamic + LV: main menu, no new error line, 277 of LV's lines gone; the game uses the fix's two traditions."
      },
      {
       "kind": "support-thread",
@@ -44460,7 +44480,7 @@
      },
      {
       "kind": "launch-test",
-      "date": "2026-12-05",
+      "date": "2026-12-07",
       "text": "Started with game 4.6.1: reached the main menu, no new errors."
      },
      {
@@ -44486,17 +44506,17 @@
    },
    "launchTest": {
     "game": "4.6.1",
-    "date": "2026-12-05",
+    "date": "2026-12-07",
     "mainMenu": true,
     "crashed": false,
-    "startupSeconds": 19,
+    "startupSeconds": 19.7,
     "newErrors": 0,
-    "overrides": 0,
+    "overrides": 2,
     "withMods": 2,
-    "comparedWith": "deps_49",
+    "comparedWith": "deps",
     "bySource": {},
     "examples": [],
-    "copy": "LoversLab download 'Lustful Void - 4.6 Fix 1.1', declares v4.6.*",
+    "copy": "LoversLab attachment Lustful Void - 4.6 Fix 1.2.zip (posted 2026-12-07)",
     "copyIsCurrent": true
    },
    "runtimeTest": {

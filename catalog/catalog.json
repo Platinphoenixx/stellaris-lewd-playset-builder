@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-07T12:39:30.594Z",
+ "generatedAt": "2026-12-07T15:01:20.626Z",
  "minAppVersion": "0.5.0",
  "game": {
   "version": "4.6.1",
@@ -160,6 +160,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "tits"
+    ],
+    "names": [
+     "tits"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -287,6 +295,14 @@
       "tone": "works",
       "text": "On 1/2/2020 at 6:54 AM, Normone said: Its work on v.2.4.0? Portrait mods, unless Paradox completely revamps how portraits work, will almost always be compatible with any version of the game. That is, of course, if adding portraits is all th"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "asielra"
+    ],
+    "names": [
+     "asielra pack"
     ]
    },
    "staticCheck": {
@@ -464,6 +480,7 @@
     ],
     "portraits": 20
    },
+   "latestVersion": "3",
    "download": {
     "file": "AJ_Lewd Arachnids V.3.0.zip"
    },
@@ -548,6 +565,14 @@
       "tone": "problem",
       "text": "When played with Lustful Void, there's a trait that costs 4 and makes sex occupations give some science. For unity, just put prostitution on supported and it boosts unity production across the board. With those two taken care of, you can ju"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "all you need is whores v0.0.1"
+    ],
+    "names": [
+     "all you need is whores"
     ]
    },
    "staticCheck": {
@@ -666,6 +691,14 @@
       "tone": "problem",
       "text": "Just tried out the mod. It's pretty fun, but I discovered a bug. The first time I encountered an alien civilization, it didn't give me the special project to contact them. When I eventually got in touch with them (by getting another empire'"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "bimbomod"
+    ],
+    "names": [
+     "the bimbo mod!"
     ]
    },
    "staticCheck": {
@@ -839,6 +872,14 @@
       "tone": "problem",
       "text": "Anyone got this to work by any chance? Crashes when trying to start a new game."
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "copious_cocks"
+    ],
+    "names": [
+     "copious cocks"
     ]
    },
    "droppedNew": [
@@ -1034,6 +1075,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "morefuta"
+    ],
+    "names": [
+     "morefuta"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -1104,6 +1153,7 @@
     ],
     "portraits": 395
    },
+   "latestVersion": "1",
    "download": {
     "file": "MoreFuta mod.rar",
     "size": "9.8 MB / January 10, 2025",
@@ -1221,6 +1271,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "dzsm"
+    ],
+    "names": [
+     "drozzhat's stellaris mod"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -1319,6 +1377,7 @@
      "common/solar_system_initializers:@planet_min_size"
     ]
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "DZSM 1.0.3.7z"
    },
@@ -1455,6 +1514,7 @@
     ],
     "portraits": 114
    },
+   "latestVersion": "4.1",
    "download": {
     "file": "gynoid_mod_4.1.zip"
    },
@@ -1599,6 +1659,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "sexopolis"
+    ],
+    "names": [
+     "the sexopolis project and more"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -1707,6 +1775,7 @@
      "common/terraform:terraform_link"
     ]
    },
+   "latestVersion": "2.5.4",
    "download": {
     "file": "906404265_SAndMore2.5.4FINALRELEASE.zip",
     "size": "151.85 MB / July 18, 2021",
@@ -1847,6 +1916,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "zs animated species"
+    ],
+    "names": [
+     "zs animated species"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -1905,6 +1982,7 @@
     ],
     "portraits": 91
    },
+   "latestVersion": "1",
    "download": {
     "file": "ZS animated species.7z",
     "size": "74.8 MB / April 22, 2021",
@@ -2123,6 +2201,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "sexyflags"
+    ],
+    "names": [
+     "sexyflags"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -2151,6 +2237,7 @@
     "copy": "LoversLab download 'Sexy Flags (SexyFlagsMod-5.1.rar)', declares 3.1.*",
     "copyIsCurrent": true
    },
+   "latestVersion": "4",
    "download": {
     "file": "SexyFlagsMod-5.1.rar"
    }
@@ -2264,6 +2351,14 @@
       "tone": "problem",
       "text": "On 3/21/2023 at 3:22 PM, rylasasin said: This mod needs a 3.7 update. Problem: Mod causes all empires to not start with corvettes, hyperdrive 1, or research lab techs, and no ships, even if the origin in question is not payback or broken sh"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "situational nudity"
+    ],
+    "names": [
+     "situational nudity"
     ]
    },
    "droppedNew": [
@@ -2681,6 +2776,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "furryfemboy"
+    ],
+    "names": [
+     "furry femboys"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -2819,6 +2922,14 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "humanfemboy"
+    ],
+    "names": [
+     "human femboys"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -3020,6 +3131,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "human se portraits uncensored"
+    ],
+    "names": [
+     "human se portraits uncensored"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -3107,6 +3226,7 @@
     ],
     "portraits": 158
    },
+   "latestVersion": "1",
    "download": {
     "file": "Human SE Portraits Uncensored.zip"
    },
@@ -3186,6 +3306,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "yukari-chan (animated portrait replacement)"
+    ],
+    "names": [
+     "appli-chan (animated portrait replacement)"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -3214,6 +3342,7 @@
     "copy": "LoversLab download 'Yukari-Chan Animated Fungoid Portrait Replacer (Yukari-Chan (Animated Portrait Replacement).zip)', declares 2.7.2",
     "copyIsCurrent": true
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "Yukari-Chan (Animated Portrait Replacement).zip"
    },
@@ -3287,6 +3416,14 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "furrydickgirl"
+    ],
+    "names": [
+     "furry dickgirls"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -3474,6 +3611,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "se+_human_lv_wl_cp_patch_1_1"
+    ],
+    "names": [
+     "se+ human lv wl cp patch"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -3544,6 +3689,7 @@
      "gfx/portraits/asset_selectors/mammalian_human_male_clothes_01.txt"
     ]
    },
+   "latestVersion": "1.1",
    "download": {
     "file": "SE+_Human_LV_WL_CP_Patch_1_1.zip"
    },
@@ -3632,6 +3778,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "se+_humanoid_lv_wl_cp_patch_1_01"
+    ],
+    "names": [
+     "se+ humanoid lv wl cp patch"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -3695,6 +3849,7 @@
     "copy": "LoversLab download 'SE+_Humanoid_LV_WL_CP_Patch.zip (SE+_Humanoid_LV_WL_CP_Patch_1_01.zip)', declares 2.7.*",
     "copyIsCurrent": true
    },
+   "latestVersion": "1.01",
    "download": {
     "file": "SE+_Humanoid_LV_WL_CP_Patch_1_01.zip"
    },
@@ -3771,6 +3926,14 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "additional_humans"
+    ],
+    "names": [
+     "real humans"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -3893,6 +4056,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "pylons"
+    ],
+    "names": [
+     "pylon mod"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -3953,6 +4124,7 @@
      "building_plyon_pylon"
     ]
    },
+   "latestVersion": "0.69",
    "download": {
     "file": "PylonsMod 0.69.zip"
    },
@@ -4026,6 +4198,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "mystical"
+    ],
+    "names": [
+     "mystical"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -4088,6 +4268,7 @@
     ],
     "portraits": 1415
    },
+   "latestVersion": "6",
    "download": {
     "file": "mystical7.rar",
     "size": "139.27 MB / March 31"
@@ -4247,6 +4428,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "pred"
+    ],
+    "names": [
+     "pred protraits"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -4347,9 +4536,7 @@
    "relations": [],
    "updated": "2025-09-27",
    "match": {
-    "folders": [
-     "family oriented"
-    ]
+    "folders": []
    },
    "images": [
     "https://static.loverslab.com/screenshots/monthly_2022_05/Capture.PNG.0e64c2d2ffc3ebda3e9f74c420a046e3.PNG",
@@ -4522,6 +4709,11 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "names": [
+     "robophili"
+    ]
+   },
    "droppedNew": [
     {
      "file": "common/species_classes/00_species_classes.txt",
@@ -4593,6 +4785,7 @@
     ],
     "portraits": 340
    },
+   "latestVersion": "1.1",
    "download": {
     "file": "790605194_Robofilia1.1.zip"
    },
@@ -4686,6 +4879,14 @@
       "tone": "problem",
       "text": "On 2/2/2022 at 7:45 PM, Wiki Fox said: Seems like the link is broken, but looks like you mean this Strange why the link broke. Must have something to do with when the website went down. Yeah that's the one I meant."
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "se human 2 lv patch + nudity"
+    ],
+    "names": [
+     "se human 2 lv patch + nudity"
     ]
    },
    "staticCheck": {
@@ -4864,6 +5065,14 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "elves of stellaris lv patch + nudity"
+    ],
+    "names": [
+     "elves of stellaris lv patch + nudity"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -5087,6 +5296,11 @@
       "tone": "problem",
       "text": "18 hours ago, ModderWhoModsThings said: The post you quoted is very out of date, there was a recently major update that took Stellaris to version 4.0 and VF version 3.0 was made to be compatible with it. If you look at more recent posts, yo"
      }
+    ]
+   },
+   "match": {
+    "names": [
+     "vanilla framework 2.0.5d"
     ]
    },
    "droppedNew": [
@@ -6042,6 +6256,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "modded_in_vanilla"
+    ],
+    "names": [
+     "modded in vanilla"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -6212,6 +6434,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "se humanoid plus lv patch + nudity"
+    ],
+    "names": [
+     "se humanoid plus lv patch + nudity"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -6370,6 +6600,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "dryads"
+    ],
+    "names": [
+     "tsar's animated dryads"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -6508,6 +6746,14 @@
     "postsAfterUpdate": 1,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "se helltaker nudity"
+    ],
+    "names": [
+     "se helltaker nudity"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -6654,6 +6900,14 @@
       "tone": "problem",
       "text": "crashes for me."
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "all you need is loving"
+    ],
+    "names": [
+     "all you need is loving"
     ]
    },
    "staticCheck": {
@@ -6867,6 +7121,7 @@
      "common/policies:trade_policy"
     ]
    },
+   "latestVersion": "2.8.1",
    "download": {
     "file": "All You Need Is Loving.rar",
     "size": "132.83 kB / March 3, 2021"
@@ -6953,6 +7208,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "monstergirl_race"
+    ],
+    "names": [
+     "monstergirl_race"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -7003,6 +7266,7 @@
     ],
     "portraits": 57
    },
+   "latestVersion": "2021.2",
    "download": {
     "file": "MonsterGirl_race_mod v2.rar",
     "size": "1.48 MB / April 30, 2021"
@@ -7205,6 +7469,14 @@
       "tone": "problem",
       "text": "V1.1.2 does not work with other mods. Its the only mod that causes crashes. I even purged all mods from my files, and redownloaded all the mods that I use."
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "kinky void"
+    ],
+    "names": [
+     "kinky void"
     ]
    },
    "staticCheck": {
@@ -7483,6 +7755,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "wt-flags"
+    ],
+    "names": [
+     "wt flags"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -7511,6 +7791,7 @@
     "copy": "LoversLab download 'Womb Tattoo Flags (WT-Flags.rar)', declares 3.0.2",
     "copyIsCurrent": true
    },
+   "latestVersion": "1",
    "download": {
     "file": "WT-Flags.rar"
    }
@@ -7832,6 +8113,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "ssen"
+    ],
+    "names": [
+     "ssen"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -7929,6 +8218,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "replaceroriginll"
+    ],
+    "names": [
+     "replacer origin ll"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -7957,6 +8254,7 @@
     "copy": "LoversLab download 'Origin Image Replacer (ReplacerOriginLL.zip)', declares 3.6.1",
     "copyIsCurrent": true
    },
+   "latestVersion": "3.6.1",
    "download": {
     "file": "ReplacerOriginLL.zip"
    }
@@ -8022,6 +8320,14 @@
     "postsAfterUpdate": 4,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "empires for lv"
+    ],
+    "names": [
+     "empires for lv"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -8101,6 +8407,7 @@
      "xalelv"
     ]
    },
+   "latestVersion": "0.6.2",
    "download": {
     "file": "Empires for LV 0.6.2.zip",
     "size": "7.42 kB / July 24, 2021"
@@ -8212,6 +8519,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "space_amazone"
+    ],
+    "names": [
+     "space_amazone"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -8261,6 +8576,7 @@
     ],
     "portraits": 41
    },
+   "latestVersion": "0.1",
    "download": {
     "file": "Amazone.7z",
     "size": "2.4 MB / July 11, 2021",
@@ -8349,6 +8665,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "calcifires_portrait_pack"
+    ],
+    "names": [
+     "calcifire's portrait pack"
+    ]
+   },
    "latestVersion": "4.4",
    "download": {
     "file": "Calcifires Portrait Pack v4.4.zip",
@@ -8403,6 +8727,9 @@
    "match": {
     "folders": [
      "calcifires_trait_pack"
+    ],
+    "names": [
+     "calcifire's trait pack for lv"
     ]
    },
    "verdict": {
@@ -8510,6 +8837,14 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "ll-18559__humanfemboy"
+    ],
+    "names": [
+     "humanfemboy"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -8731,6 +9066,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "se human plus lv patch + nudity"
+    ],
+    "names": [
+     "se human plus lv patch + nudity"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -8791,6 +9134,7 @@
     "copy": "SE Human Plus LV Patch + Nudity (SE Human Plus LV Patch + Nudity.rar)",
     "portraits": 69
    },
+   "latestVersion": "1.0.0",
    "download": {
     "file": "SE Human Plus LV Patch + Nudity.rar"
    },
@@ -8871,6 +9215,14 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "mass effect civilizations asari se nude patch"
+    ],
+    "names": [
+     "mass effect civilizations asari se nude patch"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -8958,6 +9310,14 @@
     "postsAfterUpdate": 4,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "lustfulinterface (1)"
+    ],
+    "names": [
+     "lustfulinterface (1)"
+    ]
    },
    "merger": {
     "mergePatch": "no",
@@ -9066,6 +9426,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "iniciation"
+    ],
+    "names": [
+     "maxim"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -9156,6 +9524,7 @@
      "common/scripted_effects:generate_start_pops"
     ]
    },
+   "latestVersion": "3.01",
    "download": {
     "file": "iniciation.rar"
    },
@@ -9306,6 +9675,14 @@
       "tone": "problem",
       "text": "On 1/3/2023 at 2:52 PM, StarchildKiss said: I do not have the time to work on this anymore due to work. I have given Lithia (and only her) permission to integrate my mod (or parts of it) into her Lustful Void mod. damn i like the stuff in h"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "lv_expansion"
+    ],
+    "names": [
+     "lv_expansion"
     ]
    },
    "staticCheck": {
@@ -9595,6 +9972,7 @@
     ],
     "portraits": 5
    },
+   "latestVersion": "1",
    "download": {
     "file": "LV Expansion-1.5-Beta.rar",
     "size": "18.97 MB / May 27, 2022",
@@ -9714,6 +10092,14 @@
       "tone": "problem",
       "text": "Soooo, i took a bit of time and tweaked the files with the best of my abilities to work with Stellaris 4.0 Major changes: Pop-Job-Counts (multiplied by 10x or 100x) Tradition values (smoother numbers 3% to 5%) Planetary Decisions (yes its s"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "lv additional things"
+    ],
+    "names": [
+     "lv additional things"
     ]
    },
    "staticCheck": {
@@ -10027,6 +10413,14 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "se portraits alo patch"
+    ],
+    "names": [
+     "se portraits alo patch"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -10359,6 +10753,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "lv extras"
+    ],
+    "names": [
+     "lv extras"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -10549,6 +10951,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "32piss"
+    ],
+    "names": [
+     "3.2 the piss update"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -10583,6 +10993,7 @@
      "gfx/particles/deluge_planet_laser_muzzle.asset"
     ]
    },
+   "latestVersion": "69.420",
    "download": {
     "file": "32Piss.zip"
    },
@@ -10692,6 +11103,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "se_restyled_plus_plus"
+    ],
+    "names": [
+     "se - restyled - plus plus"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -10724,6 +11143,7 @@
     "copy": "SE - Restyled - Plus Plus (se_restyled_plus_plus.zip)",
     "portraits": 194
    },
+   "latestVersion": "1.0.4",
    "download": {
     "file": "se_restyled_plus_plus.zip"
    },
@@ -10803,6 +11223,14 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "new_robots"
+    ],
+    "names": [
+     "lewdrobots"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -10947,6 +11375,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "autsmo's nsfw portraits"
+    ],
+    "names": [
+     "autsmo's portraits"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -11006,6 +11442,7 @@
     ],
     "portraits": 1107
    },
+   "latestVersion": "1",
    "download": {
     "file": "1935129785_AutsmosNSFWPortraits.zip",
     "size": "134.85 MB / July 26, 2022",
@@ -11096,6 +11533,14 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "lustful void image replacer"
+    ],
+    "names": [
+     "lv image replacer"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -11209,6 +11654,14 @@
     "postsAfterUpdate": 2,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "ssx salacious machine patch for lv-kv and submods"
+    ],
+    "names": [
+     "ssx salacious machine patch for lv-kv and submods"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -11382,6 +11835,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "lewdsharks"
+    ],
+    "names": [
+     "futa sharks"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -11432,6 +11893,7 @@
     ],
     "portraits": 50
    },
+   "latestVersion": "1",
    "download": {
     "file": "FutaSharksModV2.7z"
    },
@@ -11530,6 +11992,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "gray images"
+    ],
+    "names": [
+     "gray images"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -11581,6 +12051,7 @@
     ],
     "portraits": 1010
    },
+   "latestVersion": "3",
    "download": {
     "file": "Mod 3.4.7z",
     "size": "35.63 MB / July 17, 2022",
@@ -11703,6 +12174,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "lv extras - system scale patch"
+    ],
+    "names": [
+     "lv extras - system scale patch"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -11818,6 +12297,14 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "relief"
+    ],
+    "names": [
+     "stellarpiss"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -11995,6 +12482,7 @@
      "sprites:GFX_relics_panel_bg_wide"
     ]
    },
+   "latestVersion": "2.8",
    "download": {
     "file": "Stellarpiss v4.4.6.zip",
     "size": "11.26 MB / September 13"
@@ -12221,6 +12709,14 @@
     "postsAfterUpdate": 1,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "biggerportraits34"
+    ],
+    "names": [
+     "biggerportraits34"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -12479,7 +12975,11 @@
    "relations": [],
    "match": {
     "folders": [
-     "lustful void loading screens monsters (random)"
+     "lustful void loading screens monsters (random)",
+     "lv loading screens (deathmask)"
+    ],
+    "names": [
+     "lv loading screens (deathmask)"
     ]
    },
    "thread": {
@@ -12662,6 +13162,12 @@
     "postsAfterUpdate": 3,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "parts": [
+     "drixian",
+     "lite lv"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -13608,6 +14114,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "falfaction"
+    ],
+    "names": [
+     "falfaction"
+    ]
+   },
    "droppedNew": [
     {
      "file": "common/random_names/00_pop_faction_names.txt",
@@ -13765,6 +14279,7 @@
      "localisation/english/pop_factions_l_english.yml"
     ]
    },
+   "latestVersion": "1.1",
    "download": {
     "file": "FALFaction 1.2 2023'01'25.zip"
    },
@@ -13847,6 +14362,14 @@
       "tone": "problem",
       "text": "Starting a game with the sex-hegemonic country origin crashes on turn one as soon as I unpause. Before unpausing, I have made all of the selections for research and for the vassal state being either large breasted or futanari. An error log "
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "xxworld"
+    ],
+    "names": [
+     "xxworld"
     ]
    },
    "staticCheck": {
@@ -14007,6 +14530,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "tentaseed"
+    ],
+    "names": [
+     "tentaseed"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -14150,6 +14681,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "serestyled portraits lv patch"
+    ],
+    "names": [
+     "serestyled portraits lv patch"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -14186,6 +14725,7 @@
     "copy": "LoversLab download 'SE Restyled Lustful Void patch 3.5 (SE Restyled LV patch.zip)'",
     "copyIsCurrent": true
    },
+   "latestVersion": "0.4.9",
    "download": {
     "file": "SE Restyled LV patch.zip"
    },
@@ -14248,6 +14788,14 @@
     "postsAfterUpdate": 2,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "robotboobs"
+    ],
+    "names": [
+     "robo-boobs"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -14336,6 +14884,9 @@
    "relations": [],
    "match": {
     "folders": [
+     "erotic name list"
+    ],
+    "names": [
      "erotic name list"
     ]
    },
@@ -14457,6 +15008,7 @@
     "kinds": [],
     "withMergePatch": true
    },
+   "latestVersion": "0.1",
    "download": {
     "file": "Erotic Name List.7z"
    },
@@ -14546,6 +15098,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "se_restyled_sharp"
+    ],
+    "names": [
+     "se - restyled - sharp"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -14578,6 +15138,7 @@
     "copy": "SE - Restyled - Sharp (se_restyled_sharp.7z)",
     "portraits": 194
    },
+   "latestVersion": "1.0.0",
    "download": {
     "file": "se_restyled_sharp.7z"
    },
@@ -14652,6 +15213,14 @@
     "postsAfterUpdate": 4,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "cyborglv"
+    ],
+    "names": [
+     "cyborglv"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -14747,6 +15316,7 @@
      "common/scripted_triggers:has_budding_trait"
     ]
    },
+   "latestVersion": "0.6.0",
    "download": {
     "file": "CyborgLV0_66.7z"
    },
@@ -14819,6 +15389,14 @@
       "tone": "problem",
       "text": "just to let everyone know mod appears to be broken in update 3.9"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "sexysxenostraits light"
+    ],
+    "names": [
+     "sexys xenos traits and more light"
     ]
    },
    "staticCheck": {
@@ -15602,6 +16180,7 @@
      "sprites:GFX_federation_type_default_bg"
     ]
    },
+   "latestVersion": "1",
    "tags": [
     "adds-buildings",
     "adds-civics",
@@ -15689,6 +16268,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "stableelves"
+    ],
+    "names": [
+     "stable elves"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -15741,6 +16328,7 @@
     ],
     "portraits": 152
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "stableElves_v1.0.6.zip",
     "size": "11.4 MB / May 23, 2024"
@@ -16012,6 +16600,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "steller_legions_lustful_void_patch"
+    ],
+    "names": [
+     "steller legions lustful void patch"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -16044,6 +16640,7 @@
     "copy": "Steller Legions Lustful Void Portrait Patch (Steller_Legions_Lustful_Void_Patch_1.2.1.zip)",
     "portraits": 88
    },
+   "latestVersion": "1.2.1",
    "download": {
     "file": "Steller_Legions_Lustful_Void_Patch_1.2.1.zip"
    },
@@ -16122,6 +16719,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "dragon females"
+    ],
+    "names": [
+     "dragon females"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -16173,6 +16778,7 @@
     ],
     "portraits": 214
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "Dragon females.rar"
    },
@@ -16331,6 +16937,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "bow"
+    ],
+    "names": [
+     "sexy bow xenos"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -16408,6 +17022,7 @@
     ],
     "portraits": 2288
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "bowmod.7z"
    },
@@ -16508,6 +17123,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "lewdloader"
+    ],
+    "names": [
+     "lewdloader"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -16565,6 +17188,7 @@
     ],
     "portraits": 243
    },
+   "latestVersion": "0.2.1",
    "download": {
     "file": "LewdLoader0.2.1.rar"
    },
@@ -16740,6 +17364,14 @@
     ]
    },
    "relations": [],
+   "match": {
+    "folders": [
+     "canid male"
+    ],
+    "names": [
+     "canid male"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -16792,6 +17424,7 @@
     ],
     "portraits": 1143
    },
+   "latestVersion": "0.1",
    "download": {
     "file": "canid male species.rar"
    },
@@ -16874,6 +17507,14 @@
     "postsAfterUpdate": 1,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "cows"
+    ],
+    "names": [
+     "cows"
+    ]
    },
    "droppedNew": [
     {
@@ -17155,6 +17796,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "lum extra traditions"
+    ],
+    "names": [
+     "lum's extra traditions"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -17240,6 +17889,7 @@
      "common/on_actions:on_tradition_picked"
     ]
    },
+   "latestVersion": "0.4.0",
    "download": {
     "file": "lumex_tr_0.4.0.zip",
     "size": "638.49 kB / December 2, 2023"
@@ -17445,6 +18095,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "deep deep space lustful void patch"
+    ],
+    "names": [
+     "deep deep space lustful void patch"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -17553,6 +18211,14 @@
     "postsAfterUpdate": 8,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "lustful void building limit 16"
+    ],
+    "names": [
+     "lustful void building limit 16"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -17676,6 +18342,9 @@
    "match": {
     "folders": [
      "ptp_lv"
+    ],
+    "names": [
+     "portrait trigger pack - lustful void"
     ]
    },
    "thread": {
@@ -17728,6 +18397,7 @@
     "copy": "LoversLab download 'Portrait Trigger Pack - Lustful Void (PTP_LV.7z)', declares 3.10.*",
     "copyIsCurrent": true
    },
+   "latestVersion": "1.0.1",
    "download": {
     "file": "PTP_LV.7z"
    }
@@ -17794,6 +18464,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "lv_extensions"
+    ],
+    "names": [
+     "lv extensions"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -17833,6 +18511,7 @@
      "common/random_names:empire_name_format"
     ]
    },
+   "latestVersion": "1.0.0",
    "download": {
     "file": "LV_Extensions.7z",
     "size": "1.88 kB / October 29, 2023",
@@ -18036,6 +18715,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "lv + technology ascendant compatibility patch"
+    ],
+    "names": [
+     "lv + technology ascendant compatibility patch"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -18096,6 +18783,7 @@
     "copy": "LoversLab download 'LV + Technology Ascendant Compatibility Patch (LV + Technology Ascendant Compatibility Patch 1.1.0.7z)', declares 3.9.*",
     "copyIsCurrent": true
    },
+   "latestVersion": "1.1.0",
    "download": {
     "file": "LV + Technology Ascendant Compatibility Patch 1.1.0.7z",
     "size": "5.11 kB / October 19, 2023"
@@ -18203,6 +18891,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "lv fixes"
+    ],
+    "names": [
+     "lv fixes"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -18267,6 +18963,7 @@
      "lv_pop_events"
     ]
    },
+   "latestVersion": "1.0.0",
    "download": {
     "file": "LV Fixes.7z"
    },
@@ -18353,6 +19050,10 @@
    ],
    "match": {
     "folders": [
+     "lustful gigastructures",
+     "lustful gigastructures 4.0"
+    ],
+    "names": [
      "lustful gigastructures"
     ]
    },
@@ -18493,6 +19194,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "latex_mod_1.5"
+    ],
+    "names": [
+     "latex mod - 1.5"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -18549,6 +19258,7 @@
     ],
     "portraits": 151
    },
+   "latestVersion": "1",
    "download": {
     "file": "latex_mod_1.5.rar"
    },
@@ -18674,6 +19384,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "vanillaframeworkportraitsplus"
+    ],
+    "names": [
+     "vanilla framework portraits plus"
+    ]
+   },
    "droppedNew": [
     {
      "file": "common/species_classes/00_species_classes.txt",
@@ -18789,6 +19507,7 @@
     ],
     "portraits": 336
    },
+   "latestVersion": "0.1",
    "download": {
     "file": "Vanilla Framework Portraits Plus.rar"
    },
@@ -18856,6 +19575,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "pornhub"
+    ],
+    "names": [
+     "pornhub"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -18905,6 +19632,7 @@
     ],
     "portraits": 55
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "Pornhub.zip"
    },
@@ -18975,6 +19703,14 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "vanilla framework events updated"
+    ],
+    "names": [
+     "vanilla framework events updated"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -19728,6 +20464,7 @@
      "events:unique.95"
     ]
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "Vanilla Framework Events Updated 1.1.zip",
     "size": "114.57 kB / February 11, 2024"
@@ -19801,6 +20538,26 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "parts": [
+     "aislin",
+     "andreina",
+     "aniedarling",
+     "annatatu",
+     "belka",
+     "caprice",
+     "elis",
+     "elsa",
+     "heidi",
+     "isizzu",
+     "katyaclover",
+     "ladydee",
+     "leonamia",
+     "miasollis",
+     "niemira",
+     "sabrisse"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -19866,6 +20623,7 @@
     ],
     "portraits": 489
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "Modpack.zip"
    },
@@ -19941,6 +20699,14 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "eos_wa"
+    ],
+    "names": [
+     "!elves of stellaris - without apparel"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -20066,6 +20832,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "meruccubus race"
+    ],
+    "names": [
+     "meruccubus race"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -20135,6 +20909,7 @@
     ],
     "portraits": 150
    },
+   "latestVersion": "1.31",
    "download": {
     "file": "Meruccubus Race 1.32 (Stellaris 3.12).zip",
     "size": "19.19 MB / May 21, 2024"
@@ -20222,6 +20997,12 @@
     "postsAfterUpdate": 5,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "parts": [
+     "vanilla framework",
+     "vf portraits"
+    ]
    },
    "droppedNew": [
     {
@@ -20499,6 +21280,7 @@
     ],
     "portraits": 9027
    },
+   "latestVersion": "3.6.0",
    "download": {
     "file": "VF Standard 3.6.0.zip",
     "size": "246.4 MB / November 24",
@@ -20593,6 +21375,9 @@
    "updated": "2026-10-13",
    "match": {
     "folders": [
+     "stable portraits"
+    ],
+    "names": [
      "stable portraits"
     ]
    },
@@ -20745,6 +21530,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "lol ai all screen"
+    ],
+    "names": [
+     "lol ai all screen"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -20892,6 +21685,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "lol ai nsfw portrait"
+    ],
+    "names": [
+     "lol ai nsfw portrait"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -21022,6 +21823,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "realhumanslaves"
+    ],
+    "names": [
+     "real human slaves"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -21139,6 +21948,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "thiccwoman"
+    ],
+    "names": [
+     "sexy bow xenos2"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -21188,6 +22005,7 @@
     ],
     "portraits": 58
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "thiccwomanmod.7z"
    },
@@ -21485,6 +22303,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "stable-renamon"
+    ],
+    "names": [
+     "stable renamon"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -21540,6 +22366,7 @@
     ],
     "portraits": 208
    },
+   "latestVersion": "0.0.1",
    "download": {
     "file": "stable-renamon.zip"
    },
@@ -22175,6 +23002,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "aroused galaxy"
+    ],
+    "names": [
+     "aroused galaxy"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -22203,6 +23038,7 @@
     "copy": "LoversLab download 'Aroused Galaxy (WIP) (Aroused Galaxy 0.2.7z)', declares 3.12.2",
     "copyIsCurrent": true
    },
+   "latestVersion": "0.2",
    "download": {
     "file": "Aroused Galaxy 0.2.7z",
     "size": "341.31 kB / May 24, 2024",
@@ -22500,6 +23336,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "realhumanoidslaves"
+    ],
+    "names": [
+     "real humanoid slaves"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -22622,6 +23466,14 @@
     "postsAfterUpdate": 5,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "futarooms"
+    ],
+    "names": [
+     "futanari rooms"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -22899,6 +23751,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "the abyss above - hyper"
+    ],
+    "names": [
+     "the abyss above - hyper"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -23049,6 +23909,14 @@
     "postsAfterUpdate": 6,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "unified_ponies_mod"
+    ],
+    "names": [
+     "unified_ponies_mod"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -23244,6 +24112,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "dominatrix race"
+    ],
+    "names": [
+     "dominatrix race"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -23295,6 +24171,7 @@
     ],
     "portraits": 111
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "Dominatrix race.zip"
    },
@@ -23371,6 +24248,14 @@
     "postsAfterUpdate": 3,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "lvjtp"
+    ],
+    "names": [
+     "lustful void jobs&traits patch"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -23609,6 +24494,7 @@
      "common/traits:@tertiary"
     ]
    },
+   "latestVersion": "0.1",
    "download": {
     "file": "lvjtp.zip"
    },
@@ -23680,6 +24566,14 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "latexspaceelf"
+    ],
+    "names": [
+     "latex space elf"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -23766,6 +24660,7 @@
     ],
     "portraits": 167
    },
+   "latestVersion": "1.2",
    "download": {
     "file": "LatexSpaceElf v1.2.1.zip",
     "size": "16.67 MB / May 23, 2025"
@@ -24012,6 +24907,14 @@
       "tone": "problem",
       "text": "There appears to be an issue with the vore_leader_events file? Or at least Irony mod manager complains a lot about an inline script failing. Quote Error at file: events\\vore_leader_events.txt. Please report this error to the author of the m"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "vorous_galaxy"
+    ],
+    "names": [
+     "the vorous galaxy"
     ]
    },
    "staticCheck": {
@@ -24262,6 +25165,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "sog"
+    ],
+    "names": [
+     "test"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -24379,6 +25290,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "vf inspired themes - pirates"
+    ],
+    "names": [
+     "vf inspired themes - pirates"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -24429,6 +25348,7 @@
     ],
     "portraits": 57
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "VF Inspired Themes - Pirates 1.1.zip",
     "size": "2.09 MB / June 20, 2025",
@@ -24524,6 +25444,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "amazons"
+    ],
+    "names": [
+     "amazons"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -24600,6 +25528,7 @@
     ],
     "portraits": 1
    },
+   "latestVersion": "1.5.0",
    "download": {
     "file": "(GL)Amazons1_12_0.zip",
     "size": "27.18 MB / March 5, 2025"
@@ -24668,6 +25597,14 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "succubi"
+    ],
+    "names": [
+     "galatic succubi"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -24796,6 +25733,14 @@
     "postsAfterUpdate": 1,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "sexysxenos"
+    ],
+    "names": [
+     "sexys xenos"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -24956,6 +25901,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "dadicholewdxenos"
+    ],
+    "names": [
+     "dadicho's lewd xenos"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -25009,6 +25962,7 @@
     ],
     "portraits": 4145
    },
+   "latestVersion": "2",
    "download": {
     "file": "lewdXenosUpdated.7z"
    },
@@ -25085,6 +26039,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "gynoid"
+    ],
+    "names": [
+     "gynoids"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -25140,6 +26102,7 @@
     ],
     "portraits": 114
    },
+   "latestVersion": "4.1",
    "download": {
     "file": "gynoidUpdated.7z"
    },
@@ -25203,6 +26166,14 @@
     "postsAfterUpdate": 1,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "futa"
+    ],
+    "names": [
+     "futa"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -25397,6 +26368,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "hucow portraits - v1.1"
+    ],
+    "names": [
+     "hucow portrait mod"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -25450,6 +26429,7 @@
     ],
     "portraits": 73
    },
+   "latestVersion": "1",
    "download": {
     "file": "Hucow Portraits - V1.1.rar"
    },
@@ -25528,6 +26508,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "slave2"
+    ],
+    "names": [
+     "slave2"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -25584,6 +26572,7 @@
     ],
     "portraits": 23
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "mod2.zip",
     "size": "2.15 MB / September 28, 2025"
@@ -25709,6 +26698,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "sehuman2"
+    ],
+    "names": [
+     "se human 2 updated"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -25797,6 +26794,7 @@
     "copy": "SE Human 2 Updated (SE_HUMAN_2_Updated.zip)",
     "portraits": 65
    },
+   "latestVersion": "1.22576543",
    "download": {
     "file": "SE_HUMAN_2_Updated.zip"
    },
@@ -25890,6 +26888,14 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "singlepurposes_futa_pack"
+    ],
+    "names": [
+     "singlepurpose's futa pack"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -26031,6 +27037,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "galaxy-of_futa"
+    ],
+    "names": [
+     "galaxy of futa"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -26105,6 +27119,7 @@
     ],
     "portraits": 537
    },
+   "latestVersion": "3.10.4",
    "download": {
     "file": "Galaxy-Of_Futa.zip"
    },
@@ -26201,6 +27216,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "aj_lewd arachnids"
+    ],
+    "names": [
+     "aj_lewd arachnids"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -26239,6 +27262,7 @@
     ],
     "portraits": 20
    },
+   "latestVersion": "3",
    "download": {
     "file": "AJ_LewdArachnidsUpdated.7z"
    },
@@ -26304,6 +27328,14 @@
     "postsAfterUpdate": 6,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "man pack"
+    ],
+    "names": [
+     "man pack"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -26392,6 +27424,7 @@
     ],
     "portraits": 4288
    },
+   "latestVersion": "1.1",
    "download": {
     "file": "Man Pack 3.0.zip.001",
     "size": "240 MB / July 12",
@@ -26534,6 +27567,14 @@
       "tone": "works",
       "text": "On 10/17/2026 at 8:20 PM, dung3624 said: Hi @Nidehogg_VMG, Thank you for contributing an amazing mod! But I have a question: - Why are the \"Lewd Princess Maker\" jobs left vacant? The vacancy rate across the entire planet is approximately 70"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "monster-girl-h-galaxy"
+    ],
+    "names": [
+     "varied monster girls"
     ]
    },
    "staticCheck": {
@@ -27581,6 +28622,7 @@
     ],
     "portraits": 2123
    },
+   "latestVersion": "1.9.0.4",
    "download": {
     "file": "Monster-Girl-H-Galaxy.001",
     "size": "250 MB / 21 hours ago",
@@ -27780,6 +28822,7 @@
     ],
     "portraits": 340
    },
+   "latestVersion": "1.1",
    "download": {
     "file": "Robophilia MA compatible.zip"
    },
@@ -27851,6 +28894,11 @@
      }
     ]
    },
+   "match": {
+    "names": [
+     "lustful xenophilia"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -27905,6 +28953,7 @@
     ],
     "portraits": 64
    },
+   "latestVersion": "1",
    "download": {
     "file": "LX.rar",
     "size": "6.33 MB / April 11, 2025"
@@ -27981,6 +29030,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "lv_races"
+    ],
+    "names": [
+     "lv races"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -28044,6 +29101,7 @@
     ],
     "portraits": 166
    },
+   "latestVersion": "0.2",
    "download": {
     "file": "LV_Races.zip"
    },
@@ -28126,6 +29184,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "sexsl"
+    ],
+    "names": [
+     "sexsl"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -28181,6 +29247,7 @@
      "slave_sex"
     ]
    },
+   "latestVersion": "1",
    "download": {
     "file": "mod.7z"
    },
@@ -28237,6 +29304,9 @@
      "apollo's parasite traits v1.1",
      "apollo's parasite portrait pack v1.6.0",
      "apollo's parasite loading screens v1.2"
+    ],
+    "names": [
+     "apollo's parasite portrait pack v1.6.0"
     ]
    },
    "images": [
@@ -28340,6 +29410,7 @@
     ],
     "portraits": 467
    },
+   "latestVersion": "1.6.0",
    "download": {
     "file": "Apollo's Parasite Portrait Pack V1.6.0.zip",
     "size": "23.46 MB / July 6, 2025",
@@ -28622,6 +29693,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "kagami"
+    ],
+    "names": [
+     "kagami humans"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -28853,6 +29932,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "deluxe_species"
+    ],
+    "names": [
+     "deluxe species"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -28935,6 +30022,7 @@
     ],
     "portraits": 540
    },
+   "latestVersion": "1.2",
    "download": {
     "file": "deluxe_speciesV1.2.zip"
    },
@@ -29012,6 +30100,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "spacevampires"
+    ],
+    "names": [
+     "space vampires"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -29070,6 +30166,7 @@
     ],
     "portraits": 175
    },
+   "latestVersion": "1",
    "download": {
     "file": "SpaceVampires_v1.1.zip",
     "size": "22.93 MB / October 28, 2025",
@@ -29342,6 +30439,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "hornii"
+    ],
+    "names": [
+     "hornii"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -29408,6 +30513,7 @@
     ],
     "portraits": 50
    },
+   "latestVersion": "1.0.5",
    "download": {
     "file": "hornii.zip"
    },
@@ -30085,6 +31191,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "kongyo ai  loadingscreen"
+    ],
+    "names": [
+     "kongyo ai  loadingscreen"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -30122,6 +31236,7 @@
     "kinds": [],
     "withMergePatch": true
    },
+   "latestVersion": "1",
    "download": {
     "file": "mod.zip"
    }
@@ -30192,6 +31307,14 @@
       "tone": "problem",
       "text": "Something is broken chief, i got only mammalian portraits and only 1 of each type."
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "deluxe_species_reforged"
+    ],
+    "names": [
+     "deluxe species reforged"
     ]
    },
    "latestVersion": "2.5",
@@ -30335,6 +31458,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "rnc humanoid mammal only"
+    ],
+    "names": [
+     "rnc humanoid mammal only"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -30393,6 +31524,7 @@
      "common/species_classes:TOX"
     ]
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "RnC Humanoid Mammal Only.zip",
     "size": "1.46 kB / August 13"
@@ -30518,6 +31650,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "huffslove mod"
+    ],
+    "names": [
+     "huffslove mod"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -30565,6 +31705,7 @@
     ],
     "portraits": 159
    },
+   "latestVersion": "2.0.0",
    "download": {
     "file": "HuffMod2.0(BREAKING_CHANGES!).7z"
    },
@@ -30659,6 +31800,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "spaceandroids"
+    ],
+    "names": [
+     "space androids"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -30713,6 +31862,7 @@
     ],
     "portraits": 238
    },
+   "latestVersion": "1",
    "download": {
     "file": "Space Androids v2.zip"
    },
@@ -31035,6 +32185,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "lustful_portraits"
+    ],
+    "names": [
+     "lustful portraits"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -31102,6 +32260,7 @@
     ],
     "portraits": 92
    },
+   "latestVersion": "0.9",
    "download": {
     "file": "Lustful_Portraits 0.9.zip"
    },
@@ -31257,6 +32416,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "robophilia"
+    ],
+    "names": [
+     "robophilia"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -31326,6 +32493,7 @@
     ],
     "portraits": 340
    },
+   "latestVersion": "1.2",
    "download": {
     "file": "Robophilia - 4.3 quick edit.7z"
    },
@@ -31467,6 +32635,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "all_tentacles"
+    ],
+    "names": [
+     "all_tentacles"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -31517,6 +32693,7 @@
     ],
     "portraits": 54
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "All_Tentacles.zip",
     "size": "2.28 MB / May 16",
@@ -31674,6 +32851,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "lustful void tech inspector"
+    ],
+    "names": [
+     "lustful void tech inspector"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -31794,6 +32979,14 @@
       "tone": "problem",
       "text": "Minor note, science ship automation is currently bugged, here is the fixed file. If someone else wants to use it you have to rename it to fleet_view.gui (loverslab doesn't allow linking of .gui files) and then place it into the interface fo"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "imperial fiefdom"
+    ],
+    "names": [
+     "imperial fiefdom"
     ]
    },
    "droppedNew": [
@@ -32611,6 +33804,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "lewd asari reborn"
+    ],
+    "names": [
+     "!mass effect civilizations - asari - lewd patch"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -32711,6 +33912,11 @@
     "postsAfterUpdate": 2,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "names": [
+     "family oriented"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -32818,6 +34024,14 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "portraitleaguensfw"
+    ],
+    "names": [
+     "portraitleaguensfw"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -32929,6 +34143,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "deluxe_species_animated"
+    ],
+    "names": [
+     "deluxe species animated"
+    ]
+   },
    "latestVersion": "1.1",
    "download": {
     "file": "deluxe_species_animated_V1.1.zip"
@@ -33011,6 +34233,11 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "names": [
+     "calcifires_citizens_sex_rights"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -33118,6 +34345,11 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "names": [
+     "calcifires_trait_pack"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -33220,6 +34452,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "maidandroid"
+    ],
+    "names": [
+     "maid android"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -33277,6 +34517,7 @@
     ],
     "portraits": 70
    },
+   "latestVersion": "1",
    "download": {
     "file": "Maid Android.rar",
     "size": "5.53 MB / July 1",
@@ -33367,6 +34608,14 @@
     "postsAfterUpdate": 4,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "mango's lewd diplomacy (1.3.3)"
+    ],
+    "names": [
+     "mango's lewd diplomacy (1.3.3)"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -33465,6 +34714,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "thiccangels"
+    ],
+    "names": [
+     "thicc angels"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -33546,6 +34803,7 @@
     ],
     "portraits": 162
    },
+   "latestVersion": "1.0.0",
    "download": {
     "file": "ThiccAngels.zip"
    },
@@ -33634,6 +34892,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "thiccslimes"
+    ],
+    "names": [
+     "thicc slimes"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -33713,6 +34979,7 @@
     ],
     "portraits": 121
    },
+   "latestVersion": "1.0.0",
    "download": {
     "file": "ThiccSlimes.zip"
    },
@@ -33792,6 +35059,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "toxoidmultitit"
+    ],
+    "names": [
+     "toxoid multitit"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -33842,6 +35117,7 @@
     ],
     "portraits": 137
    },
+   "latestVersion": "1.0.0",
    "download": {
     "file": "ToxoidMultitit.zip"
    },
@@ -34062,6 +35338,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "space_bunnies_futa"
+    ],
+    "names": [
+     "space bunnies futa"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -34112,6 +35396,7 @@
     ],
     "portraits": 48
    },
+   "latestVersion": "1",
    "download": {
     "file": "Space_Bunnies_FUTA.rar"
    },
@@ -34182,6 +35467,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "ripe_plantoid"
+    ],
+    "names": [
+     "ripe_plantoid"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -34217,6 +35510,7 @@
     ],
     "portraits": 2
    },
+   "latestVersion": "0.1",
    "download": {
     "file": "ripe_plantoid.rar"
    },
@@ -34308,6 +35602,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "lustful void nomads"
+    ],
+    "names": [
+     "lustful void nomads"
+    ]
+   },
    "latestVersion": "1.0.0",
    "tags": [
     "adds-buildings",
@@ -34389,6 +35691,14 @@
       "tone": "problem",
       "text": "On 8/24/2026 at 5:11 PM, edge420 said: when I try the mod for some reason all of the specimens just never appear in my grand archive or the storage, maybe being nomad made it worse but I don't knw for sure No, the mod basically doesn't work"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "[taa] hyper science v1.0.0 (4.4.6)"
+    ],
+    "names": [
+     "hyper science v1.0 (4.4.6)"
     ]
    },
    "droppedNew": [
@@ -34535,6 +35845,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "915432220"
+    ],
+    "names": [
+     "915432220"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -34652,6 +35970,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "machine_lewd"
+    ],
+    "names": [
+     "machine_lewd"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -34701,6 +36027,7 @@
     ],
     "portraits": 154
    },
+   "latestVersion": "1.1",
    "download": {
     "file": "Machine_Lewd.zip"
    },
@@ -34775,6 +36102,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "asari_lewd"
+    ],
+    "names": [
+     "asari_lewd"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -34830,6 +36165,7 @@
     ],
     "portraits": 77
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "Asari_Lewd.zip"
    },
@@ -34902,6 +36238,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "slimey_lewd"
+    ],
+    "names": [
+     "slimey_lewd"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -34956,6 +36300,7 @@
     ],
     "portraits": 77
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "Slimey_Lewd.zip"
    },
@@ -35030,6 +36375,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "lewd_avian"
+    ],
+    "names": [
+     "lewd_avian"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -35084,6 +36437,7 @@
     ],
     "portraits": 326
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "Avian_Lewd.zip"
    },
@@ -35194,6 +36548,14 @@
       "tone": "problem",
       "text": "8 hours ago, Xenodragon54 said: It's probably a bug with this mod. But fret not! It should be patched in the upcoming update I'm planning to release later today aight, i'll keep an eye out for it, thanks!"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "hive mods"
+    ],
+    "names": [
+     "xenomorph domain"
     ]
    },
    "staticCheck": {
@@ -35899,6 +37261,7 @@
     ],
     "portraits": 244
    },
+   "latestVersion": "6.3",
    "download": {
     "file": "Hive_mods_6_3.zip",
     "size": "67.35 MB / October 31",
@@ -36329,6 +37692,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "verbena"
+    ],
+    "names": [
+     "verbena"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -36390,6 +37761,7 @@
     ],
     "portraits": 180
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "VERBENAS.zip"
    },
@@ -36530,6 +37902,14 @@
       "tone": "problem",
       "text": "On 7/4/2020 at 4:25 PM, darkspleen said: Its out of date and should be considered unplayable. Lithia's Lustful Void is what you want. Its a combination of MASSA and a few other mods, plus a lot of features added by Lithia and is not only ju"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "massa"
+    ],
+    "names": [
+     "make space sexy again"
     ]
    },
    "staticCheck": {
@@ -36818,6 +38198,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "lv+bpvr"
+    ],
+    "names": [
+     "lv+bpvr"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -36979,6 +38367,14 @@
     "postsAfterUpdate": 0,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "ultimate lewd artworks"
+    ],
+    "names": [
+     "ultimate lewd artworks"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -37164,6 +38560,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "slaanesh_forge"
+    ],
+    "names": [
+     "slaanesh forge"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -37212,6 +38616,7 @@
     ],
     "portraits": 88
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "slaanesh_forge.rar"
    },
@@ -37380,6 +38785,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "comfy-portraits"
+    ],
+    "names": [
+     "comfy portraits"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -37430,6 +38843,7 @@
     ],
     "portraits": 12
    },
+   "latestVersion": "1.0",
    "download": {
     "file": "comfy-portraits_v1.2.zip"
    },
@@ -37517,6 +38931,11 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "names": [
+     "lustful gigastructures 4.0"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -37616,6 +39035,14 @@
     "postsAfterUpdate": 1,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "ll-52109__copious_cocks_fix"
+    ],
+    "names": [
+     "ll-52109__copious_cocks_fix"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -37775,7 +39202,15 @@
     "files": [],
     "reports": []
    },
-   "latestVersion": "1.4.3.2",
+   "match": {
+    "folders": [
+     "family oriented"
+    ],
+    "names": [
+     "family oriented 1.1",
+     "family oriented 1.4.3.2"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -38108,6 +39543,11 @@
       "tone": "problem",
       "text": "If anyone else has issues with building the mega structures, getting an error such as \"Cannot build in a multi star-\" etc etc when obv it is not. Just head to: mod\\Mango's Lewd Diplomacy\\common\\scripted_triggers And rename the file: 00_scri"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "mango's lewd diplomacy"
     ]
    },
    "playerSignal": {
@@ -38532,6 +39972,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "eea"
+    ],
+    "names": [
+     "eerily erotic aliens"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -38602,6 +40050,7 @@
     ],
     "portraits": 62
    },
+   "latestVersion": "1",
    "download": {
     "file": "EEA.zip"
    },
@@ -38701,6 +40150,14 @@
     "postsAfterUpdate": 3,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "milkcow"
+    ],
+    "names": [
+     "milkcow"
+    ]
    },
    "droppedNew": [
     {
@@ -38890,6 +40347,7 @@
     ],
     "portraits": 458
    },
+   "latestVersion": "1.7.0",
    "download": {
     "file": "milkcow.zip",
     "size": "187.92 MB / November 2",
@@ -38965,6 +40423,14 @@
     "postsAfterUpdate": 2,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "tgiadp"
+    ],
+    "names": [
+     "the galaxy is a dark place"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -39223,6 +40689,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "tot"
+    ],
+    "names": [
+     "tons of tits"
+    ]
+   },
    "droppedNew": [
     {
      "file": "common/species_classes/00_species_classes.txt",
@@ -39290,6 +40764,7 @@
     ],
     "portraits": 735
    },
+   "latestVersion": "2.6.3",
    "download": {
     "file": "mod_2.6.3.zip",
     "size": "91.5 MB / April 6, 2020",
@@ -39362,6 +40837,14 @@
     "postsAfterUpdate": 8,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "sexys_personalities"
+    ],
+    "names": [
+     "sexys personalities"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -39651,6 +41134,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "stellar_lewds"
+    ],
+    "names": [
+     "stellar lewds"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -39818,6 +41309,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "stellaris nn"
+    ],
+    "names": [
+     "stellaris nn"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -39920,6 +41419,14 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "mslmecasarill"
+    ],
+    "names": [
+     "mass effect civilizations - asari - lewd patch"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -40056,6 +41563,14 @@
       "tone": "problem",
       "text": "This mod is woefully outdated, at this stage it can probably cause all sorts of strange bugs... including the heat death of the universe."
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "nude_aliens"
+    ],
+    "names": [
+     "nude aliens"
     ]
    },
    "droppedNew": [
@@ -40309,6 +41824,14 @@
       "tone": "problem",
       "text": "On 3/22/2020 at 7:09 AM, Content Consumer said: I have no idea why it would be breaking the mod. The only thing I can think to update is the version number, and all that would do is get rid of the note on the launcher saying it's incompatib"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "coco"
+    ],
+    "names": [
+     "content consumer's mod"
     ]
    },
    "staticCheck": {
@@ -40638,6 +42161,7 @@
     ],
     "portraits": 4145
    },
+   "latestVersion": "2",
    "download": {
     "file": "701781277_DadichosLewdXenosV30.rar",
     "size": "240.93 MB / April 21, 2021",
@@ -40843,6 +42367,9 @@
    "match": {
     "folders": [
      "lustful void dominant advisor"
+    ],
+    "names": [
+     "lustful void dominant advisor"
     ]
    },
    "verdict": {
@@ -40932,6 +42459,9 @@
    ],
    "match": {
     "folders": [
+     "lustful void lewd advisor"
+    ],
+    "names": [
      "lustful void lewd advisor"
     ]
    },
@@ -41043,6 +42573,9 @@
    ],
    "match": {
     "folders": [
+     "lv base game overwrites"
+    ],
+    "names": [
      "lv base game overwrites"
     ]
    },
@@ -41162,6 +42695,9 @@
    ],
    "match": {
     "folders": [
+     "lv lewd rooms"
+    ],
+    "names": [
      "lv lewd rooms"
     ]
    },
@@ -41476,6 +43012,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "smuttyspaceponies"
+    ],
+    "names": [
+     "-!smutty space ponies!-"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -41719,6 +43263,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "lood diplomacy"
+    ],
+    "names": [
+     "lood diplomacy"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -41753,6 +43305,7 @@
      "localisation/english/dip_messages_l_english.yml"
     ]
    },
+   "latestVersion": "3.2",
    "download": {
     "file": "Lood Diplomacy.7z"
    },
@@ -41864,6 +43417,14 @@
      }
     ]
    },
+   "match": {
+    "folders": [
+     "hcgportraits"
+    ],
+    "names": [
+     "hcg portraits"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -41915,6 +43476,7 @@
     ],
     "portraits": 1638
    },
+   "latestVersion": "2",
    "download": {
     "file": "hcgportraits path fix.7z",
     "size": "38.91 MB / January 18, 2021"
@@ -41997,6 +43559,11 @@
       "tone": "problem",
       "text": "mod broken, portraits don't manifest for selection."
      }
+    ]
+   },
+   "match": {
+    "names": [
+     "!sluts of the galaxy"
     ]
    },
    "staticCheck": {
@@ -42119,6 +43686,14 @@
       "tone": "problem",
       "text": "On 4/19/2021 at 10:31 PM, Bonnie Lass said: For archival purposes, here is the last version of the mod (made available February of last year) that was ever only posted to their now defunct Discord server: https://multifilemirror.com/f33aid2"
      }
+    ]
+   },
+   "match": {
+    "parts": [
+     "--xenophilia--",
+     "--xenophiliamenu1--",
+     "--xenophiliamenu2--",
+     "--xenophiliamenu3--"
     ]
    },
    "staticCheck": {
@@ -42244,6 +43819,14 @@
     "postsAfterUpdate": 4,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "gachaportrait"
+    ],
+    "names": [
+     "gachaportrait"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -42378,6 +43961,11 @@
      }
     ]
    },
+   "match": {
+    "names": [
+     "futa by smasaki"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -42502,6 +44090,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "breeder"
+    ],
+    "names": [
+     "breeder flag"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -42613,6 +44209,14 @@
     ],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "![ll] empires for lv"
+    ],
+    "names": [
+     "![ll] empires for lv"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -42723,6 +44327,14 @@
     "files": [],
     "reports": []
    },
+   "match": {
+    "folders": [
+     "![ll] event replacer"
+    ],
+    "names": [
+     "![ll] event replacer"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -42827,6 +44439,14 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "![ll] slave patch for hv"
+    ],
+    "names": [
+     "![ll] slave patch for hv"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -42946,6 +44566,14 @@
     "postsAfterUpdate": 1,
     "files": [],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "hcgroom"
+    ],
+    "names": [
+     "hcgroom"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -43202,6 +44830,14 @@
       "tone": "problem",
       "text": "On 1/2/2026 at 6:40 AM, AnonymousStellarisModder said: I've attached a .zip file to this post containing the updated mod + a small patch for Planetary Exploration. The patch requires Planetary Exploration and the patch mod is not required f"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "wild_lascivity"
+    ],
+    "names": [
+     "wild lascivity"
     ]
    },
    "staticCheck": {
@@ -43486,6 +45122,14 @@
     ]
    },
    "relations": [],
+   "match": {
+    "folders": [
+     "zallinone"
+    ],
+    "names": [
+     "zallinone"
+    ]
+   },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.1",
@@ -43656,6 +45300,14 @@
      }
     ],
     "reports": []
+   },
+   "match": {
+    "folders": [
+     "lustfulaliens1"
+    ],
+    "names": [
+     "lustful aliens 1.0"
+    ]
    },
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
@@ -43835,6 +45487,14 @@
       "tone": "problem",
       "text": "this is like the only male Stellaris mod i found but it doesnt work with the lastest version :c Lustful Void seems to be mostly adding female character content which is a turn off, so if this isnt working then theres no point to download th"
      }
+    ]
+   },
+   "match": {
+    "folders": [
+     "sexymalesxenos"
+    ],
+    "names": [
+     "sexy male xenos"
     ]
    },
    "droppedNew": [
@@ -45220,34 +46880,6 @@
     "mammalian",
     "molluscoid"
    ]
-  },
-  {
-   "id": "local:lv_extensions",
-   "name": "LV Extensions",
-   "lewd": true,
-   "categories": [
-    "feature"
-   ],
-   "creators": [],
-   "sources": [],
-   "hidden": true,
-   "match": {
-    "folders": [
-     "lv_extensions"
-    ]
-   },
-   "verdict": {
-    "kind": "check",
-    "note": "No game version declared. For 4.5.4: LV add-on declaring 3.9; no page found in the Stellaris category.",
-    "checked": "2026-12-05",
-    "evidence": [
-     {
-      "kind": "maintainer",
-      "text": "LV add-on declaring 3.9; no page found in the Stellaris category."
-     }
-    ]
-   },
-   "relations": []
   },
   {
    "id": "local:stablepupdated",

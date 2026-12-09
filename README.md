@@ -98,3 +98,11 @@ npm run dist:appimage                   # Linux AppImage (on Linux)
 ```
 
 Every release gets its Linux AppImage from GitHub Actions (`.github/workflows/release-linux.yml`).
+
+## License
+
+The app's code (`app/`, `core/`) is © 2026 Platinphoenixx and licensed under the
+[GNU General Public License v3.0](LICENSE): you may use, change and share it, as long as what you share stays open under
+the same licence. The catalog's own work (verdicts, relations, tags, tests) is licensed under CC BY 4.0; the mods' names,
+descriptions and pictures belong to their authors – see [`catalog/LICENSE.md`](catalog/LICENSE.md). The bundled
+`7zr.exe` is 7-Zip by Igor Pavlov (see `app/resources/7zip/README.txt`).

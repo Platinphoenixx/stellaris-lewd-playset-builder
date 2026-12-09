@@ -8,8 +8,8 @@ and features you want, together with the general mods you play with. The app fil
 what clashes and why, puts them in a working load order and checks them against the current game version.
 
 > **Beta.** Tested on the maintainer's PC and by the first players of the alpha; please report what breaks. Only the
-> newest Stellaris version (4.6.1, since app 0.5.0; 0.4.9 stays on 4.5.4) is supported. Made for Windows; since 0.4.5 there is a **Linux beta** – the
-> "Potentially Shitty Vibecoded Version", not tested on Linux by the maintainer. Where the app does not find the game,
+> newest Stellaris version (4.6.1, since app 0.5.0; 0.4.9 stays on 4.5.4) is supported. Made for Windows; there is also a **Linux beta** (an AppImage since 0.5.5), not tested on
+> Linux by the maintainer. Where the app does not find the game,
 > the Workshop or the Stellaris user folder by itself, choose them under **Game**.
 
 ## What it does
@@ -45,12 +45,13 @@ Workshop comments and LoversLab support threads were read for problem reports.
 1. Download the latest version from [Releases](../../releases): the **Setup** file installs the app (for your
    Windows user, no admin rights), the **portable** file runs without installing (keep the **portable-uninstall** file
    next to it, for removing it cleanly later).
-   **Linux beta** ("Potentially Shitty Vibecoded Version", untested): the **linux.tar.gz** – unpack it and run
-   `./start.sh`; README-LINUX.txt inside says what it needs (bsdtar for LoversLab downloads) and where it looks.
+   **Linux beta** (untested): the **x86_64.AppImage** – make it executable (`chmod +x`) and start it. For LoversLab
+   downloads it needs `bsdtar` (Debian / Ubuntu: libarchive-tools).
 2. The app is not code-signed, so Windows SmartScreen may warn on first start: *More info → Run anyway*.
 3. Start it. It finds Steam, the game and your Paradox launcher by itself.
 
-A new version is announced inside the app; nothing updates or installs by itself.
+Since 0.5.5 the installed app (and the Linux AppImage) updates itself: a new version is downloaded in the background
+and installed when you close the app, or at once with *Restart now*. The portable exe shows a link to the new version.
 
 ## What the app does on your PC
 
@@ -68,7 +69,7 @@ A new version is announced inside the app; nothing updates or installs by itself
 
 ## What the app talks to
 
-- **GitHub**: once a day whether a new app version exists, and (since 0.4.7) every two hours whether the catalog is
+- **GitHub**: every few hours whether a new app version exists (the installed app downloads it from the release), and (since 0.4.7) every two hours whether the catalog is
   newer – then it is downloaded and used from the next start, without a new app version – and (since 0.4.9) for short
   news lines from the maintainer, shown under the top bar.
 - **Steam** only when you subscribe mods (through your running Steam client), **LoversLab** only when you log in or
@@ -81,6 +82,19 @@ A new version is announced inside the app; nothing updates or installs by itself
 If the app helps you, you can support it on [Ko-fi](https://ko-fi.com/platinphoenix31043) – there is also a button in
 the app. All mods belong to their authors: the app links to their pages; please support them there too.
 
-## Source
+## Source and building
 
-This repository holds the releases. The source code is not public (yet).
+The app's source is here (since 0.5.5): `app/` (Electron, React, TypeScript), `core/` (reading the game's and the mods'
+script files, the merge patch), `catalog/` (the catalog the app reads; it is made by the maintainer's curation tools,
+which are not published).
+
+```
+cd app
+npm ci
+npm run build && npm run start          # run from source
+npm test
+npm run dist                            # Windows installer + portable exe in app/release/
+npm run dist:appimage                   # Linux AppImage (on Linux)
+```
+
+Every release gets its Linux AppImage from GitHub Actions (`.github/workflows/release-linux.yml`).

@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "types": ["node"],
+    "paths": { "@catalog/*": ["../catalog/*"], "@core/*": ["../core/*"], "@shared/*": ["./src/shared/*"] }
+  },
+  "include": ["electron.vite.config.ts", "vitest.config.mts", "src/main/**/*", "src/preload/**/*", "src/shared/**/*", "../catalog/schema.ts", "../core/**/*"],
+  "exclude": ["../core/**/*.test.ts"]
+}

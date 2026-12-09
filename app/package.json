@@ -1,0 +1,139 @@
+{
+  "name": "stellaris-lewd-playset-builder",
+  "version": "0.5.5",
+  "private": true,
+  "description": "Build one playset of Stellaris lewd mods, checked for dependencies, conflicts and the current game version",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "dist": "electron-vite build && electron-builder --win --publish never && node scripts/portable-uninstaller.cjs",
+    "dist:linux": "electron-vite build && electron-builder --linux dir --publish never && node scripts/linux-tar.cjs",
+    "dist:appimage": "electron-vite build && electron-builder --linux AppImage --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "electron": "45.2.0",
+    "electron-builder": "26.17.0",
+    "electron-vite": "6.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  },
+  "author": "Platinphoenixx",
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "steamworks.js": "0.4.0"
+  },
+  "build": {
+    "appId": "app.stellaris-lewd-playset-builder",
+    "productName": "Stellaris Lewd Playset Builder",
+    "copyright": "Catalog and app: community project; mods belong to their creators",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**",
+      "package.json",
+      "!node_modules/steamworks.js/dist/osx/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../catalog/catalog.json",
+        "to": "catalog.json"
+      },
+      {
+        "from": "../catalog/old-game-objects.json",
+        "to": "old-game-objects.json"
+      },
+      {
+        "from": "../catalog/game-names.json",
+        "to": "game-names.json"
+      },
+      {
+        "from": "../catalog/announcements.json",
+        "to": "announcements.json"
+      },
+      {
+        "from": "resources/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/steamworks.js/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.ico",
+      "files": [
+        "!node_modules/steamworks.js/dist/linux64/**"
+      ],
+      "extraResources": [
+        {
+          "from": "resources/7zip",
+          "to": "7zip"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "resources/installer.nsh",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Stellaris Lewd Playset Builder",
+      "artifactName": "Stellaris-Lewd-Playset-Builder-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Stellaris-Lewd-Playset-Builder-${version}-portable.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.png",
+      "category": "Game",
+      "files": [
+        "!node_modules/steamworks.js/dist/win64/**"
+      ],
+      "executableName": "stellaris-lewd-playset-builder",
+      "synopsis": "Build a Stellaris lewd mod playset",
+      "artifactName": "Stellaris-Lewd-Playset-Builder-${version}-x86_64.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Platinphoenixx",
+        "repo": "stellaris-lewd-playset-builder"
+      }
+    ]
+  },
+  "homepage": "https://github.com/Platinphoenixx/stellaris-lewd-playset-builder"
+}

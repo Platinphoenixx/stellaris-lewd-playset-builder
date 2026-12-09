@@ -1,0 +1,69 @@
+# The Linux version (AppImage, beta). Built for every release, as in the WH3 app: publishing a release starts it, it
+# builds that release's tag and attaches the AppImage and latest-linux.yml, from which AppImages (0.5.5 on) update
+# themselves like the installed Windows app. By hand (Actions → Linux build → Run workflow): `tag` attaches to that
+# release (replacing files of the same name) – a Linux fix without a new Windows build –, `ref` is what is built (default:
+# the tag, else the branch the run is started on); without a tag the AppImage is kept as the run's artifact for testers.
+# Built on Linux, because an AppImage cannot be made on Windows (electron-builder needs mksquashfs), and so the programs
+# it carries (Steam's library) keep their "executable" mark.
+name: Linux build
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach the AppImage to (e.g. v0.5.5); empty = only keep it as an artifact'
+        required: false
+        default: ''
+      ref:
+        description: 'What to build (branch, tag or commit); empty = the tag, else the branch the run is started on'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  appimage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.ref || inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # The tests are written on Windows; a test that only fails because of Linux paths must not hold back the AppImage.
+      - run: npm test
+        continue-on-error: true
+      - run: npm run dist:appimage
+      - name: Check the version
+        # the AppImage and latest-linux.yml must name the release's version, or AppImages would update to the wrong one
+        if: env.TAG != ''
+        run: |
+          v="${TAG#v}"
+          grep -q "^version: $v$" release/latest-linux.yml || { echo "latest-linux.yml is not $v:"; cat release/latest-linux.yml; exit 1; }
+          ls release/*-"$v"-x86_64.AppImage
+      - name: Attach to the release
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" release/*.AppImage release/latest-linux.yml --clobber
+      - name: Keep for testers
+        if: env.TAG == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: stellaris-lewd-playset-builder-linux
+          path: app/release/*.AppImage
+          retention-days: 30

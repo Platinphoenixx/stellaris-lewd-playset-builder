@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "paths": { "@catalog/*": ["../catalog/*"], "@core/*": ["../core/*"], "@shared/*": ["./src/shared/*"] }
+  },
+  "include": ["src/renderer/**/*", "src/preload/*.d.ts", "src/shared/**/*", "../catalog/schema.ts", "../core/version.ts", "../core/gui.ts", "../core/paradox.ts", "../core/inline.ts", "../core/loadorder.ts"]
+}

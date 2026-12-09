@@ -99,6 +99,14 @@ export function fitsGame(m: Mod, game: string): boolean {
   return !m.forGame || compareGameVersions(game.replace(/^v/i, '').split('.').slice(0, 2).join('.'), m.forGame) >= 0
 }
 
+/** The entry to use for an id: an outdated entry's successor (`verdict.use`, followed up to five steps), else the id itself.
+ *  Saved ids from an older catalog (a pick, an accepted suggestion) count as their successor. */
+export function currentId(byId: Map<string, Mod>, t: string): string {
+  let x = byId.get(t)
+  for (let i = 0; x && !selectable(x) && x.verdict?.use && byId.has(x.verdict.use) && i < 5; i++) x = byId.get(x.verdict.use)
+  return x?.id ?? t
+}
+
 export function selectable(m: Mod): boolean {
   if (m.hidden || has(m, 'tool') || m.outOfScope) return false
   return !['dead', 'gone', 'updated', 'replaced'].includes(m.verdict?.kind ?? '')
@@ -211,7 +219,7 @@ export function resolvePlayset(catalog: Catalog, picked: string[], acceptedPatch
   const issues: PlaysetIssue[] = []
   // an outdated entry counts as its successor (a pick kept from an older catalog, a requirement on a replaced mod,
   // a translation "for Extra Events 4.2" that fits Extra Events 4.5)
-  const current = (t: string) => { let x = byId.get(t); for (let i = 0; x && !selectable(x) && x.verdict?.use && byId.has(x.verdict.use) && i < 5; i++) x = byId.get(x.verdict.use); return x?.id ?? t }
+  const current = (t: string) => currentId(byId, t)
   // Lustful Void is the base of every playset
   if (byId.has(CENTER)) reason.set(CENTER, { kind: 'base' })
   for (const raw of picked) {

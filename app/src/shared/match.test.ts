@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Catalog, Mod } from '@catalog/schema'
 import type { InstalledMod } from './api'
-import { catalogIndex, ownCopies, versionless } from './match'
+import { catalogIndex, loadSorted, ownCopies, versionless } from './match'
 
 const mod = (id: string, match: Mod['match']): Mod => ({ id, name: id, lewd: true, categories: [], sources: [], match } as unknown as Mod)
 const local = (folder: string, name: string): InstalledMod => ({ id: `local:${folder.toLowerCase()}`, name, source: 'local' } as unknown as InstalledMod)
@@ -59,5 +59,20 @@ describe('ownCopies', () => {
     const own = [copy('Lustful Void', '0.7.7'), copy('Lustful Void (0.8.0.2)', '0.8.0.2')]
     expect(ownCopies(lv, own, new Map()).map((m) => m.id)).toEqual(['local:lustful void (0.8.0.2)'])
     expect(ownCopies({ ...lv, latestVersion: undefined } as Mod, own, new Map([['local:lustful void', 3]])).map((m) => m.id)).toEqual(['local:lustful void'])
+  })
+})
+
+describe('loadSorted (2026-12-09: "VF Portraits above Vanilla Framework")', () => {
+  const vf = { id: 'll:31244', match: { parts: ['vanilla framework', 'vf portraits'], before: ['vf portraits'] } } as unknown as Mod
+  const inst = (folder: string) => ({ id: `local:${folder}`, name: folder, source: 'local' }) as InstalledMod
+  it('puts a hand-installed required part before the main mod', () => {
+    expect(loadSorted(vf, [inst('vanilla framework'), inst('vf portraits')], () => undefined).map((m) => m.id)).toEqual(['local:vf portraits', 'local:vanilla framework'])
+  })
+  it('puts what the app installed as required before the main file, extras last', () => {
+    const roles: Record<string, string> = { 'local:a': 'main', 'local:b': 'required', 'local:c': 'extra' }
+    expect(loadSorted(undefined, [inst('c'), inst('a'), inst('b')], (m) => roles[m.id]).map((m) => m.id)).toEqual(['local:b', 'local:a', 'local:c'])
+  })
+  it('keeps the order of anything else', () => {
+    expect(loadSorted(undefined, [inst('x'), inst('y')], () => undefined).map((m) => m.id)).toEqual(['local:x', 'local:y'])
   })
 })

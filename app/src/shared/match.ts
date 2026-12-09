@@ -60,3 +60,16 @@ export function ownCopies(entry: Mod | undefined, own: InstalledMod[], startPos:
   const start = own.filter((m) => startPos.has(m.id)).sort(byStart)
   return fresh.length ? fresh.slice(0, 1) : start.length ? start : own.slice(0, 1)
 }
+
+/** The copies of one entry in the order they load: files the page marks as required first (an app install's role
+ *  "required", or a hand-installed part named in `match.before` – "VF Portraits above Vanilla Framework", a player's
+ *  report 2026-12-09), then the main mod, then extras. Otherwise the order stays as given. */
+export function loadSorted(entry: Mod | undefined, copies: InstalledMod[], role: (m: InstalledMod) => string | undefined): InstalledMod[] {
+  const before = new Set(entry?.match?.before ?? [])
+  const rank = (m: InstalledMod) => {
+    const r = role(m)
+    if (r === 'required' || (!r && (before.has(m.id.replace(/^local:/, '')) || [...before].some((b) => versionless(b) === versionless(m.id.replace(/^local:/, '')))))) return 0
+    return r === 'extra' ? 2 : 1
+  }
+  return copies.map((m, i) => ({ m, i })).sort((a, b) => rank(a.m) - rank(b.m) || a.i - b.i).map((x) => x.m)
+}

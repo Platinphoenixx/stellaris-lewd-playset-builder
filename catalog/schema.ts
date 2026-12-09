@@ -137,9 +137,11 @@ export interface Mod {
    * How to recognise a local (non-Workshop) install of this mod: folder names and descriptor names seen in the
    * wild, lower case. Workshop installs are matched by their id. `parts`: the folders the current download is made of when
    * it is several mods (a main mod and a required portrait mod, a pack of loading screens) – each is recognised as this
-   * entry, and the app puts one installed copy per part into the playset (since app 0.5.1; 0.5.0 ignores them).
+   * entry, and the app puts one installed copy per part into the playset (since app 0.5.1; 0.5.0 ignores them). `before`:
+   * the parts that come from a file the page marks as required (VF Portraits) – loaded before the others, as a requirement
+   * is ("VF Portraits above Vanilla Framework"; app 0.5.6 on).
    */
-  match?: { folders?: string[]; names?: string[]; parts?: string[] };
+  match?: { folders?: string[]; names?: string[]; parts?: string[]; before?: string[] };
   /** As read from the mod's own descriptor.mod (latest copy the curator saw). */
   descriptor?: { name?: string; version?: string; supportedVersion?: string; tags?: string[] };
   /** Last update of the download (Workshop time_updated / LL "Updated"), ISO date. */

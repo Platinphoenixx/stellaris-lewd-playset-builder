@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Catalog, Mod } from '@catalog/schema'
-import { loadOrder, resolvePlayset, stepOptions } from './wizard'
+import { currentId, loadOrder, resolvePlayset, stepOptions } from './wizard'
 
 const mod = (id: string, extra: Partial<Mod> = {}): Mod => ({
   id, name: id.toUpperCase(), lewd: true, categories: ['feature'], creators: [], sources: [], relations: [],
@@ -279,5 +279,17 @@ describe('mods made for a newer game (Mod.forGame, 2026-11-25)', () => {
       expect(r.issues.filter((i) => i.mods.includes('fix')).map((i) => i.text)).toEqual(['FIX is made for Stellaris 4.6 – your game is 4.5.4, so it was left out of your playset.'])
     }
     expect(resolvePlayset(cat, ['a'], ['fix'], undefined, '4.6.0').entries.map((e) => e.mod.id)).toEqual(['a', 'fix'])
+  })
+})
+
+describe('currentId (review 2026-12-09: an accepted suggestion saved under a replaced id)', () => {
+  it('follows replaced entries to the one offered today, else keeps the id', () => {
+    const old = mod('old', { verdict: { kind: 'replaced', use: 'mid', note: '', checked: '', evidence: [] } })
+    const mid = mod('mid', { verdict: { kind: 'updated', use: 'new', note: '', checked: '', evidence: [] } })
+    const now = mod('new')
+    const byId = new Map([old, mid, now].map((m) => [m.id, m]))
+    expect(currentId(byId, 'old')).toBe('new')
+    expect(currentId(byId, 'new')).toBe('new')
+    expect(currentId(byId, 'unknown')).toBe('unknown')
   })
 })

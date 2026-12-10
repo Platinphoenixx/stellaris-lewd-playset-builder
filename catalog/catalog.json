@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-09T09:50:56.230Z",
+ "generatedAt": "2026-12-10T23:03:17.920Z",
  "minAppVersion": "0.5.0",
  "game": {
   "version": "4.6.1",
@@ -56621,7 +56621,7 @@
    "name": "ASB Addon: More Particles",
    "lewd": false,
    "categories": [
-    "gameplay"
+    "ships"
    ],
    "creators": [
     {
@@ -56762,7 +56762,7 @@
    "name": "ASB Addon: Shorter Trails",
    "lewd": false,
    "categories": [
-    "gameplay"
+    "ships"
    ],
    "creators": [
     {
@@ -60701,7 +60701,7 @@
    "name": "ASB Addon: More Particles (Light)",
    "lewd": false,
    "categories": [
-    "gameplay"
+    "ships"
    ],
    "creators": [
     {
@@ -112944,7 +112944,7 @@
    "name": "Full Tiny Outliner",
    "lewd": false,
    "categories": [
-    "gameplay"
+    "ui"
    ],
    "creators": [],
    "summary": "This is a fork and merge of the 3.6 versions of the Tiny Outliner v2 and Tiny Fleets mods by Ivam . Lots of improvements over the original version, including making Situations and Megastructures \"tiny\" also. Compatible with version v4.5.x. Compatible with Ironman-mode, multiplayer, achievements and ",
@@ -128426,7 +128426,7 @@
    "name": "BPV Reborn - Zone Double Row Mode",
    "lewd": false,
    "categories": [
-    "gameplay"
+    "ui"
    ],
    "creators": [],
    "summary": "BPV Reborn – Double-Row Version This version of the mod displays zones in two rows, allowing each zone to show up to 12 building slots. If you prefer to use no more than 6 slots, it’s recommended to use the single-row version instead. For more details about the mod, including usage instructions and ",

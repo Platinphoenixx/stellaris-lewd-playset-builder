@@ -7,12 +7,14 @@ const SEEN = 'app.gameUpdateSeen'
  * The game was updated past the version the catalog is checked against (2026-11-20, the maintainer: very prominent, with
  * how to go back; once dismissed it stays away until the next game update). Steam keeps Stellaris' older versions as beta
  * branches named by their number (2.1.3 … 4.0.23, 4.4.6, 4.5.2 – read from Steam's app info on the maintainer's PC).
+ * Only for a new game version (4.6 against a 4.5 catalog), not for a patch of the supported one (4.6.2 against 4.6.1 –
+ * the maintainer, 2026-12-10: too loud for a patch; the top bar still says "your game ✓" for the same major.minor).
  */
 export function GameUpdateWarning({ installed, target }: { installed?: string; target?: string }) {
   const [seen, setSeen] = useState(() => { try { return localStorage.getItem(SEEN) ?? '' } catch { return '' } })
   if (!installed || !target || compareGameVersions(installed, target) <= 0 || seen === installed) return null
   const compat = target.split('.').slice(0, 2).join('.')
-  const patchOnly = installed.split('.').slice(0, 2).join('.') === compat
+  if (installed.split('.').slice(0, 2).join('.') === compat) return null
   const hide = () => { setSeen(installed); try { localStorage.setItem(SEEN, installed) } catch { /* shown again next start */ } }
   return (
     <div className="gate" role="alertdialog" aria-modal="true" aria-labelledby="gu-title">
@@ -23,12 +25,10 @@ export function GameUpdateWarning({ installed, target }: { installed?: string; t
         </div>
         <p className="gu-lead">
           This app, its catalog, the merge patch and its repairs are checked against <strong>Stellaris {target}</strong>.{' '}
-          {patchOnly
-            ? <>{installed} is a patch for {compat}: most mods keep working, but patches have renamed things before (4.5.2 renamed the upkeep variables) – until the catalog is checked against it, nobody knows which mods it breaks.</>
-            : <>After a game update many mods break until their authors update them – crashes, endless pop-ups, missing texts and buttons – and the app cannot tell which yet.</>}
+          After a game update many mods break until their authors update them – crashes, endless pop-ups, missing texts and buttons – and the app cannot tell which yet.
         </p>
         <p className="gu-lead">Saves made in {installed} cannot be loaded in {target}.</p>
-        {!patchOnly && <p className="gu-lead">Until then the app holds back the merge patch: it is made for {target} and is not written again for {installed} unless you say so.</p>}
+        <p className="gu-lead">Until then the app holds back the merge patch: it is made for {target} and is not written again for {installed} unless you say so.</p>
         <h2>Go back to {target} (recommended until the catalog is updated)</h2>
         <ol className="gu-steps">
           <li>Close the game and the Paradox launcher.</li>

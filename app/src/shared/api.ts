@@ -158,6 +158,12 @@ export interface Api {
   onUpdateReady(cb: (u: { version: string }) => void): () => void
   /** The app's own version (package.json). */
   appVersion(): Promise<string>
+  /** The app's own title bar (the window has no system frame): minimize, maximize / restore, close, and whether it is maximized. */
+  winMinimize(): Promise<void>
+  winToggleMax(): Promise<void>
+  winClose(): Promise<void>
+  winIsMax(): Promise<boolean>
+  onWinMax(cb: (max: boolean) => void): () => void
   scan(): Promise<Scan>
   /** Lets the player pick a folder the app could not find (or found wrongly); `reset` goes back to the automatic search. */
   chooseFolder(kind: 'gameDir' | 'workshopDir' | 'userDir', reset?: boolean): Promise<{ dir?: string; error?: string; canceled?: boolean }>

@@ -173,7 +173,8 @@ export interface PlaysetIssue {
   /** what the player can do about it: take a mod out of the playset, or add one (a pick, or a suggested patch) */
   actions?: IssueAction[]
 }
-export interface IssueAction { do: 'remove' | 'add'; id: string }
+/** what the player can do about a note: take a mod out, add one, or put a mod they moved back to the app's place for it */
+export interface IssueAction { do: 'remove' | 'add' | 'unmove'; id: string }
 const rm = (...ids: string[]): IssueAction[] => ids.map((id) => ({ do: 'remove', id }))
 const add = (...ids: string[]): IssueAction[] => ids.map((id) => ({ do: 'add', id }))
 export interface ResolvedPlayset {
@@ -382,20 +383,50 @@ function rank(m: Mod): number {
  * new takes the place just before the first old mod that needs it), then by name. Rules that contradict each other
  * are reported and the circle is opened at one mod – the other rules stay.
  */
-export function loadOrder(mods: Mod[], issues: PlaysetIssue[] = [], prefer?: Map<string, number>): Mod[] {
+/**
+ * The rules of the load order between the given mods: id → the ids that must come before it, each with why (an explicit
+ * loadBefore / loadAfter beats the implied "a patch / a mod after what it requires" for that pair).
+ */
+export function orderConstraints(mods: Mod[]): Map<string, Map<string, 'requires' | 'patches' | 'order'>> {
   const byId = new Map(mods.map((m) => [m.id, m]))
-  const before = new Map(mods.map((m) => [m.id, new Set<string>()])) // id → ids that must come before it
+  const before = new Map(mods.map((m) => [m.id, new Map<string, 'requires' | 'patches' | 'order'>()]))
   const explicit = new Set<string>() // "a|b": a must come before b, said in so many words
   for (const m of mods) for (const r of m.relations) for (const t of targets(r)) {
     if (!byId.has(t) || t === m.id) continue
     if (r.type === 'loadAfter') explicit.add(`${t}|${m.id}`)
     if (r.type === 'loadBefore') explicit.add(`${m.id}|${t}`)
   }
-  for (const pair of explicit) { const [a, b] = pair.split('|'); before.get(b)!.add(a) }
+  for (const pair of explicit) { const [a, b] = pair.split('|'); before.get(b)!.set(a, 'order') }
   for (const m of mods) for (const r of m.relations) for (const t of targets(r)) {
     if (!byId.has(t) || t === m.id) continue
-    if ((r.type === 'requires' || r.type === 'patches') && !explicit.has(`${m.id}|${t}`)) before.get(m.id)!.add(t)
+    if ((r.type === 'requires' || r.type === 'patches') && !explicit.has(`${m.id}|${t}`) && !before.get(m.id)!.has(t)) before.get(m.id)!.set(t, r.type)
   }
+  return before
+}
+
+/**
+ * A load order the player changed by hand, against the rules (2026-12-11, as in the WH3 app): per broken rule a warning
+ * that names both mods and why, with "put it back" for the mod the player moved. Only pairs with a moved mod are
+ * reported – a rule the app itself could not keep (a circle) is reported by loadOrder already.
+ */
+export function orderWarnings(ordered: Mod[], moved: string[]): PlaysetIssue[] {
+  const pos = new Map(ordered.map((m, i) => [m.id, i]))
+  const byId = new Map(ordered.map((m) => [m.id, m]))
+  const out: PlaysetIssue[] = []
+  for (const [id, set] of orderConstraints(ordered)) for (const [b, why] of set) {
+    if (pos.get(b)! < pos.get(id)! || !(moved.includes(id) || moved.includes(b))) continue
+    const m = byId.get(id)!, t = byId.get(b)!
+    const text = why === 'requires' ? `${m.name} now loads before ${t.name}, which it needs – it should load after it.`
+      : why === 'patches' ? `${m.name} now loads before ${t.name}, which it patches – the patch should load after it, or its changes are overwritten.`
+      : `${m.name} now loads before ${t.name}, but should load after it (a load-order note on their pages).`
+    out.push({ tone: 'warn', text, mods: [id, b], actions: [...new Set([id, b].filter((x) => moved.includes(x)))].map((x) => ({ do: 'unmove' as const, id: x })) })
+  }
+  return out
+}
+
+export function loadOrder(mods: Mod[], issues: PlaysetIssue[] = [], prefer?: Map<string, number>): Mod[] {
+  const byId = new Map(mods.map((m) => [m.id, m]))
+  const before = new Map([...orderConstraints(mods)].map(([id, set]) => [id, new Set(set.keys())])) // id → ids that must come before it
   // a mod without a place in the old playset (a new requirement) goes just before the first old mod that needs it
   const place = new Map<string, number>()
   if (prefer) {

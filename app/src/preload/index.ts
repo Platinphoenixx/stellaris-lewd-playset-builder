@@ -24,6 +24,15 @@ const api: Api = {
     return () => { ipcRenderer.removeListener('update:ready', f) }
   },
   appVersion: () => ipcRenderer.invoke('app:version'),
+  winMinimize: () => ipcRenderer.invoke('win:minimize'),
+  winToggleMax: () => ipcRenderer.invoke('win:toggleMax'),
+  winClose: () => ipcRenderer.invoke('win:close'),
+  winIsMax: () => ipcRenderer.invoke('win:isMax'),
+  onWinMax: (cb) => {
+    const h = (_e: unknown, max: boolean) => cb(max)
+    ipcRenderer.on('win:max', h)
+    return () => { ipcRenderer.removeListener('win:max', h) }
+  },
   scan: () => ipcRenderer.invoke('game:scan'),
   chooseFolder: (kind, reset) => ipcRenderer.invoke('folders:choose', kind, reset === true),
   openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),

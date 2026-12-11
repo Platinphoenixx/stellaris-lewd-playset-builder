@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Catalog, Mod } from '@catalog/schema'
-import { currentId, loadOrder, resolvePlayset, stepOptions } from './wizard'
+import { currentId, loadOrder, orderWarnings, resolvePlayset, stepOptions } from './wizard'
+import { applyMoves, movedKeys } from './moves'
 
 const mod = (id: string, extra: Partial<Mod> = {}): Mod => ({
   id, name: id.toUpperCase(), lewd: true, categories: ['feature'], creators: [], sources: [], relations: [],
@@ -291,5 +292,39 @@ describe('currentId (review 2026-12-09: an accepted suggestion saved under a rep
     expect(currentId(byId, 'old')).toBe('new')
     expect(currentId(byId, 'new')).toBe('new')
     expect(currentId(byId, 'unknown')).toBe('unknown')
+  })
+})
+
+describe('a load order changed by hand (2026-12-11)', () => {
+  const base = mod('base', { categories: ['framework'] })
+  const content = mod('content', { relations: [{ type: 'requires', target: 'base' }] })
+  const patch = mod('patch', { categories: ['patch'], relations: [{ type: 'patches', target: 'content' }] })
+  const other = mod('other')
+  const recommended = loadOrder([base, content, patch, other])
+  const entries = recommended.map((m) => ({ key: m.id, mod: m }))
+
+  it('the recommended order breaks no rule', () => {
+    expect(orderWarnings(recommended, recommended.map((m) => m.id))).toEqual([])
+  })
+  it('warns about a patch moved above what it patches, with "put it back" for the moved mod', () => {
+    const moves = { patch: 'content' }
+    const ordered = applyMoves(entries, moves).map((e) => e.mod)
+    expect(ordered.map((m) => m.id).indexOf('patch')).toBeLessThan(ordered.map((m) => m.id).indexOf('content'))
+    const moved = movedKeys(ordered.map((m) => m.id), recommended.map((m) => m.id), moves)
+    const w = orderWarnings(ordered, moved)
+    expect(w).toHaveLength(1)
+    expect(w[0].text).toMatch(/patches/)
+    expect(w[0].actions).toEqual([{ do: 'unmove', id: 'patch' }])
+  })
+  it('warns when a requirement is moved below the mod that needs it', () => {
+    const moves = { base: null }
+    const ordered = applyMoves(entries, moves).map((e) => e.mod)
+    const w = orderWarnings(ordered, movedKeys(ordered.map((m) => m.id), recommended.map((m) => m.id), moves))
+    expect(w.map((x) => x.text).join(' ')).toMatch(/content now loads before base, which it needs/i)
+  })
+  it('a move that breaks no rule gives no warning', () => {
+    const moves = { other: 'base' }
+    const ordered = applyMoves(entries, moves).map((e) => e.mod)
+    expect(orderWarnings(ordered, ['other'])).toEqual([])
   })
 })

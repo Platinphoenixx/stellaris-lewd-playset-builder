@@ -1,47 +1,53 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Catalog, Mod, TagGroup } from '@catalog/schema'
-import { blocked, currentId, fallbackLook, forWhat, type IssueAction, isLvAddon, isOwn, lvRelation, referenceCounts, resolvePlayset, shipClassList, shipClassName, STEPS, stepOptions, type References, type ResolvedPlayset } from '@shared/wizard'
-import type { InstalledMod, MergeDecision, MergedModAsk, MergedModCheck, MergePlan, MergeWriteResult, Scan, WritePlaysetResult } from '@shared/api'
+import { applyMoves, freezeMoves, movedKeys, moveTarget, type Moves } from '@shared/moves'
+import { blocked, currentId, fallbackLook, forWhat, type IssueAction, isLvAddon, isOwn, lvRelation, orderWarnings, referenceCounts, resolvePlayset, shipClassList, shipClassName, STEPS, stepOptions, type References, type ResolvedPlayset } from '@shared/wizard'
+import { SUPPORT_URL, type InstalledMod, type MergeDecision, type MergedModAsk, type MergedModCheck, type MergePlan, type MergeWriteResult, type Scan, type WritePlaysetResult } from '@shared/api'
 import { catalogIndex, loadSorted, ownCopies } from '@shared/match'
 import { currentChoice } from '@shared/llfile'
 import { gameAhead } from '@core/version'
 import { ModName, SourceLinks, VERDICT, VerdictBadge } from './labels'
-import { hadMods, InstalledStep, installedRows, type Had } from './InstalledStep'
+import { defaultSource, hadMods, InstalledStep, installedRows, type Had } from './InstalledStep'
 import { OtherApps } from './OtherApps'
 import { SupportCreators } from './Creators'
+import { StartPage } from './StartPage'
+import type { Section } from './App'
 
 // Per-viewer memory of the picks (a convenience: the app works without it)
 const load = (k: string): string[] => { try { return JSON.parse(localStorage.getItem(k) ?? '[]') } catch { return [] } }
 const save = (k: string, v: string[]) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* not available */ } }
 
-/** The player's view: a guided, illustrated setup – one question per step, multi-select cards, then the player's own
- * installed mods (which to keep), then a summary. */
-export function WizardView({ catalog, scan, initial, onRescan }: { catalog: Catalog; scan?: Scan; initial?: { step?: string; picks?: string[] }; onRescan?: () => Promise<void> }) {
+/**
+ * The player's view: building a playset in four steps – Start · Choose mods (one page per kind of mod) · Check ·
+ * Install & play –, with the menu at the bottom like a game's (new look 2026-12-11, mocks/m1–m4). The Library and the
+ * Settings (`other`) are shown in this frame too, so the menu and the playset's state stay where they are.
+ */
+export function WizardView({ catalog, scan, initial, onRescan, section, setSection, other, appVersion }: { catalog: Catalog; scan?: Scan; initial?: { step?: string; picks?: string[] }; onRescan?: () => Promise<void>; section: Section; setSection: (s: Section) => void; other?: React.ReactNode; appVersion?: string }) {
   const options = useMemo(() => stepOptions(catalog), [catalog])
   const refs = useMemo(() => referenceCounts(catalog), [catalog])
   const allNames = useMemo(() => new Map(catalog.mods.map((m) => [m.id, m.name])), [catalog])
+  const catNames = useMemo(() => new Map(catalog.categories.map((c) => [c.id, c.name])), [catalog])
   const steps = STEPS.filter((s) => options.get(s.id)!.length)
-  // with a scan, the player's own mods come first (start from the playset they played with), then the steps
-  const offset = scan ? 1 : 0
-  // the page is kept by its key, not its number: the scan arrives after the first render and puts "Start" in front.
-  // Four steps (redesign 2026-11-18, direction A): Start · Choose mods (one page per kind of mod) · Check · Install & play
-  const pages = [...(scan ? ['start'] : []), ...steps.map((s) => s.id), 'check', 'install']
-  const [pageKey, setPageKey] = useState<string>(() => {
+  // the page is kept by its key: Start · the kinds of mods · Check · Install & play
+  const pages = ['start', ...steps.map((s) => s.id), 'check', 'install']
+  const [pageKey, setPageKeyState] = useState<string>(() => {
     const s = initial?.step === 'mine' ? 'start' : initial?.step === 'review' ? 'check' : initial?.step
     return s && (s === 'check' || s === 'install' || s === 'start' || steps.some((x) => x.id === s)) ? s : 'start'
   })
+  // the last page worked on (Start's "Continue" goes back there)
+  const setPageKey = (k: string) => { setPageKeyState(k); setSection('build'); if (k !== 'start') { try { localStorage.setItem('wizard.page', k) } catch { /* not kept */ } } }
+  const lastPage = (() => { try { const k = localStorage.getItem('wizard.page'); return k && pages.includes(k) ? k : undefined } catch { return undefined } })()
   const stepIndex = pages.indexOf(pageKey) < 0 ? 0 : pages.indexOf(pageKey)
-  const setStepIndex = (i: number) => setPageKey(pages[Math.max(0, Math.min(i, pages.length - 1))])
-  const page: 'start' | 'step' | 'check' | 'install' = pages[stepIndex] === 'start' ? 'start' : pages[stepIndex] === 'check' ? 'check' : pages[stepIndex] === 'install' ? 'install' : 'step'
-  // the playset to start from (launcher playset id, '' = all installed mods), kept between starts
+  const page: 'start' | 'step' | 'check' | 'install' = pageKey === 'start' ? 'start' : pageKey === 'check' ? 'check' : pageKey === 'install' ? 'install' : 'step'
   // 'none' (the default): built from scratch – the app's main use; a launcher playset id or '' (all installed mods): start from those
   const [source, setSource] = useState<string>(() => { try { return localStorage.getItem('wizard.source') ?? 'none' } catch { return 'none' } })
   useEffect(() => { try { localStorage.setItem('wizard.source', source) } catch { /* not available */ } }, [source])
+  // Start shows the two ways to begin; "From a playset you have" opens the list of its mods
+  const [startView, setStartView] = useState<'home' | 'playset'>(() => (initial?.step === 'mine' ? 'playset' : 'home'))
   const had = useMemo(() => (scan && source !== 'none' ? hadMods(installedRows(catalog, scan, source)) : new Map<string, Had>()), [catalog, scan, source])
   // only a launcher playset has an order worth keeping ("all installed mods" are in no order)
   const startPlayset = scan?.playsets.find((p) => p.id === source && source !== 'none')
-  const at = stepIndex
   const [picked, setPicked] = useState<string[]>(() => initial?.picks ?? load('wizard.picked'))
   // accepted suggestions as the catalog's current entries: one accepted under an id a later catalog replaced (MLD 4.5.x → MLD
   // 1.4) was in the playset as its successor but could be unticked nowhere (review 2026-12-09)
@@ -65,26 +71,59 @@ export function WizardView({ catalog, scan, initial, onRescan }: { catalog: Cata
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
   const togglePatch = (id: string) => setPatches((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
   const recommend = (id: string) => setMine((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
-  const resolved = useMemo(() => resolvePlayset(catalog, picked, patches, had.size && startPlayset ? new Map([...had].map(([id, h]) => [id, h.pos])) : undefined, scan?.game.version?.raw), [catalog, picked, patches, had, startPlayset, scan?.game.version?.raw])
+  // the order the app recommends (its rules), and the order as the player has it: mods they moved by hand stay where they
+  // put them (`moved`: id → the id it sits directly above, null = at the bottom; as in the WH3 app, 2026-12-11)
+  const recommended = useMemo(() => resolvePlayset(catalog, picked, patches, had.size && startPlayset ? new Map([...had].map(([id, h]) => [id, h.pos])) : undefined, scan?.game.version?.raw), [catalog, picked, patches, had, startPlayset, scan?.game.version?.raw])
+  const [moved, setMovedState] = useState<Moves>(() => { try { return JSON.parse(localStorage.getItem('wizard.moved') ?? '{}') ?? {} } catch { return {} } })
+  const setMoved = (m: Moves) => { setMovedState(m); try { localStorage.setItem('wizard.moved', JSON.stringify(m)) } catch { /* not kept */ } }
+  const recEntries = useMemo(() => recommended.entries.map((e) => ({ ...e, key: e.mod.id })), [recommended])
+  const ordered = useMemo(() => applyMoves(recEntries, moved), [recEntries, moved])
+  const movedNow = useMemo(() => movedKeys(ordered.map((e) => e.key), recEntries.map((e) => e.key), moved), [ordered, recEntries, moved])
+  // everything after this sees the player's order, with a warning for each rule a move breaks
+  const resolved = useMemo<ResolvedPlayset>(() => ({ ...recommended, entries: ordered, issues: [...recommended.issues, ...orderWarnings(ordered.map((e) => e.mod), movedNow)] }), [recommended, ordered, movedNow])
+  // After each change every moved mod keeps the place it has on screen, and a mod that stands where the app would put it
+  // anyway is no move to remember (the WH3 app's settleMoves)
+  const settle = (list: string[], keys: string[]) => {
+    const m = freezeMoves(list, keys)
+    const still = movedKeys(applyMoves(recEntries, m).map((e) => e.key), recEntries.map((e) => e.key), m)
+    return Object.fromEntries(Object.entries(m).filter(([k]) => still.includes(k)))
+  }
+  const order = {
+    moved: movedNow,
+    /** puts `id` at position `to` of the current order (indexes before the move) */
+    moveTo: (id: string, to: number) => {
+      const keys = ordered.map((e) => e.key)
+      const target = moveTarget(keys, id, to)
+      const list = keys.filter((k) => k !== id)
+      list.splice(target === null ? list.length : list.indexOf(target), 0, id)
+      setMoved(settle(list, [...new Set([...movedNow, id])]))
+    },
+    /** back to its place in the recommended order, every other moved mod where it stands now */
+    putBack: (id: string) => {
+      const others = movedNow.filter((k) => k !== id)
+      const list = applyMoves(recEntries, freezeMoves(ordered.map((e) => e.key).filter((k) => k !== id), others)).map((e) => e.key)
+      setMoved(settle(list, others))
+    },
+    reset: () => setMoved({}),
+    recommendedAt: (id: string) => recEntries.findIndex((e) => e.key === id) + 1
+  }
   // a mod taken in from the suggestions (a recommendation the player accepted) is in the playset like a pick: its card is
   // ticked, and unticking it takes it out – before, the card looked unticked and a click only added a pick, so the mod and
   // what it pulls in came back (a player, 2026-12-09: "the loader keeps putting Family Oriented and MLD back in")
   const acceptedIn = useMemo(() => patches.filter((id) => resolved.entries.some((e) => e.mod.id === id)), [patches, resolved])
-  // empty playset: no picks, no accepted suggestions, no kept mods; back to Start (also in the panel – a player looked for it,
-  // 2026-12-09). The merge patch's record stays: its folder stays, and the same playset built again finds it
-  const startOver = () => { setPicked([]); setPatches([]); setKept([]); setStepIndex(0) }
+  // empty playset: no picks, no accepted suggestions, no kept mods; back to Start. The merge patch's record stays: its
+  // folder stays, and the same playset built again finds it
+  const startOver = () => { setPicked([]); setPatches([]); setKept([]); setMoved({}); setStartView('home'); setPageKey('start'); try { localStorage.removeItem('wizard.page') } catch { /* not kept */ } }
   const stepToggle = (id: string) => {
     // ticked (a pick, an accepted suggestion or both): one click takes it out entirely
     if (picked.includes(id) || acceptedIn.includes(id)) { setPatches((p) => p.filter((x) => x !== id)); setPicked((p) => p.filter((x) => x !== id)) } else toggle(id)
   }
-  const tagName = useMemo(() => new Map((catalog.tagGroups ?? []).flatMap((g) => g.tags.map((t) => [t.id, t.name] as const))), [catalog])
   // mods the catalog does not know, kept by the player: in the order of the start playset (else as scanned)
   const keptMods = useMemo(() => {
     const pos = new Map((startPlayset?.mods ?? []).map((e, i) => [e.id, i]))
     return (scan?.mods ?? []).filter((m) => kept.includes(m.id) && !m.made).sort((a, b) => (pos.get(a.id) ?? 1e9) - (pos.get(b.id) ?? 1e9))
   }, [scan, kept, startPlayset])
-  const step = page === 'step' ? steps[at - offset] : undefined
-  // the merge patch written for this playset: the mod and the mods it was made from (another playset needs another patch)
+  const step = page === 'step' ? steps.find((s) => s.id === pageKey) : undefined
   // the merge patch written last: for which mods and when – kept, so a restart does not leave a written patch out
   const [patch, setPatchState] = useState<{ id: string; made: string; at?: number; name?: string } | undefined>(() => { try { return JSON.parse(localStorage.getItem('wizard.mergePatch') ?? 'null') ?? undefined } catch { return undefined } })
   const setPatch = (p?: { id: string; made: string; at?: number; name?: string }) => { setPatchState(p); try { if (p) localStorage.setItem('wizard.mergePatch', JSON.stringify(p)); else localStorage.removeItem('wizard.mergePatch') } catch { /* not kept */ } }
@@ -93,71 +132,91 @@ export function WizardView({ catalog, scan, initial, onRescan }: { catalog: Cata
   const setDismissed = (d: string[]) => { setDismissedState(d); save('wizard.dismissedNotes', d) }
   const openNotes = resolved.issues.filter((i) => i.tone !== 'info' && !(i.tone === 'warn' && dismissed.includes(i.text))).length
   const total = resolved.entries.length + keptMods.length
-  const added = resolved.entries.filter((e) => e.reason.kind !== 'picked' && e.reason.kind !== 'base').length
+  const toGet = scan ? inst.missing + inst.olderN : 0
   const stepNo = page === 'start' ? 1 : page === 'step' ? 2 : page === 'check' ? 3 : 4
-  // the four steps; "Choose mods" holds the kinds of mods as its sub-items
-  const phases: { key: string; no: number; title: string; sub: string }[] = [
-    ...(scan ? [{ key: 'start', no: 1, title: 'Start', sub: startPlayset ? `from ${startPlayset.name}` : source === 'none' ? 'from scratch' : 'from all your mods' }] : []),
-    { key: steps[0]?.id ?? 'check', no: 2, title: 'Choose mods', sub: `${picked.length} picked` },
-    { key: 'check', no: 3, title: 'Check', sub: openNotes ? `${openNotes} note${openNotes > 1 ? 's' : ''} to look at` : 'nothing needs you' },
-    { key: 'install', no: 4, title: 'Install & play', sub: !scan ? 'needs the game' : inst.missing + inst.olderN ? `${inst.missing + inst.olderN} still to get` : 'every mod is there' }
+  // the playset in progress: more than Lustful Void and what it needs
+  const inProgress = picked.length > 0 || acceptedIn.length > 0 || kept.length > 0
+  // the playset's name (it names the launcher playset, and the merge patch and merged mod made first): kept here, so the
+  // menu, Start and Install & play show the same one. Until the player types one: the name in the merged mod's or merge
+  // patch's folder
+  const [typedName, setTypedName] = useState(() => stored<string>('wizard.playsetName'))
+  const playsetName = typedName ?? madeName(scan, stored<MergedState>('wizard.mergedMod')?.id) ?? madeName(scan, patch?.id) ?? `Playset Builder ${new Date().toISOString().slice(0, 10)}`
+  const setPlaysetName = (n: string) => { setTypedName(n); store('wizard.playsetName', n) }
+  const next = pages[Math.min(stepIndex + 1, pages.length - 1)]
+  const primary = section !== 'build' ? { label: 'Back to your playset', go: () => setSection('build') }
+    : page === 'start' ? { label: inProgress ? 'Continue ▸' : 'Choose mods ▸', go: () => setPageKey(inProgress ? lastPage ?? steps[0]?.id ?? 'check' : steps[0]?.id ?? 'check') }
+      : page === 'step' ? { label: next === 'check' ? 'Check ▸' : `Next: ${steps.find((s) => s.id === next)?.title ?? ''} ▸`, go: () => setPageKey(next) }
+        : page === 'check' ? { label: 'Install & play ▸', go: () => setPageKey('install') }
+          : undefined
+  // a new playset from scratch or from one the player has; a playset in progress is cleared first (with a question)
+  const fresh = () => !inProgress || window.confirm('Start a new playset? Your picks, the suggestions you took and the kept mods the catalog does not know are cleared; installed mods, the merge patch and launcher playsets stay as they are.')
+  const onScratch = () => { if (!fresh()) return; startOver(); setSource('none'); setPageKey(steps[0]?.id ?? 'check') }
+  // a playset in progress that started from one of the player's playsets: back to its list, nothing is cleared (review
+  // 2026-12-11 – the list was reachable only by clearing the playset); else a new start from the last chosen playset
+  const onFromPlayset = () => {
+    if (!scan) return
+    if (inProgress && source !== 'none') { setStartView('playset'); return }
+    if (!fresh()) return
+    startOver(); setSource(source !== 'none' ? source : defaultSource(scan)); setStartView('playset')
+  }
+  const kinds = steps.map((s) => {
+    const n = options.get(s.id)!.filter((m) => picked.includes(m.id) || acceptedIn.includes(m.id)).length
+    return <button key={s.id} className={s.id === pageKey ? 'it on' : 'it'} onClick={() => setPageKey(s.id)}><span>{s.title}</span><span className="n">{n || ''}</span></button>
+  })
+  const catName = (m: Mod) => catNames.get(m.categories[0]) ?? m.categories[0] ?? ''
+
+  const menuSteps: { key: string; no: number; title: string; cnt?: string }[] = [
+    { key: 'start', no: 1, title: 'Start' },
+    { key: lastPage && steps.some((s) => s.id === lastPage) ? lastPage : steps[0]?.id ?? 'check', no: 2, title: 'Choose mods' },
+    { key: 'check', no: 3, title: 'Check', cnt: openNotes ? String(openNotes) : undefined },
+    { key: 'install', no: 4, title: 'Install & play', cnt: toGet ? String(toGet) : undefined }
   ]
-  const next = pages[Math.min(at + 1, pages.length - 1)]
-  const nextLabel = page === 'install' ? '' : next === 'check' ? 'Continue to Check' : next === 'install' ? 'Continue to Install & play' : page === 'start' ? 'Continue to Choose mods' : `Next: ${steps.find((s) => s.id === next)?.title ?? ''}`
+  const open = (url: string) => (e: React.MouseEvent) => { e.preventDefault(); void window.api.openExternal(url) }
 
   return (
-    <section className="wiz">
-      <nav className="wiz-nav" aria-label="Steps">
-        {phases.map((ph) => {
-          const now = ph.no === stepNo
-          const done = ph.no < stepNo
-          return (
-            <div key={ph.no} className="phase">
-              <button className={`phase-row${now ? ' now' : ''}`} onClick={() => setPageKey(ph.key)}>
-                <span className={`phase-dot${now ? ' now' : done ? ' done' : ''}`}>{done ? '✓' : scan ? ph.no : ph.no - 1}</span>
-                <span className="phase-text"><span className="phase-title">{ph.title}</span><span className="phase-sub">{ph.sub}</span></span>
-              </button>
-              {ph.no === 2 && stepNo === 2 && (
-                <div className="phase-cats">
-                  {steps.map((s) => {
-                    const n = options.get(s.id)!.filter((m) => picked.includes(m.id) || acceptedIn.includes(m.id)).length
-                    return <button key={s.id} className={s.id === pageKey ? 'cat on' : 'cat'} onClick={() => setPageKey(s.id)}><span>{s.title}</span><span className="cat-n">{n || ''}</span></button>
-                  })}
+    <>
+      <div className="wiz-body">
+        {section !== 'build' ? other
+          : page === 'start'
+            ? (startView === 'playset' && scan
+              ? <div className="cols" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
+                  <div className="col-main start-list">
+                    <button className="link small" onClick={() => setStartView('home')}>‹ Back to Start</button>
+                    <InstalledStep catalog={catalog} scan={scan} picked={picked} setPicked={setPicked} kept={kept} setKept={setKept} playsetId={source} setPlaysetId={(id) => { setSource(id); if (id === 'none') setStartView('home') }} onDone={() => setPageKey(steps[0]?.id ?? 'check')} />
+                  </div>
                 </div>
-              )}
-            </div>
-          )
-        })}
-      </nav>
-      <div className="wiz-main">
-        {page === 'check' || page === 'install'
-          ? <Review mode={page} setKept={setKept} catalog={catalog} scan={scan} onRescan={onRescan} resolved={resolved} kept={keptMods} patches={patches} togglePatch={togglePatch} picked={picked} setPicked={setPicked} mine={mine} choices={choices} had={had} startPlayset={startPlayset} patch={patch} setPatch={setPatch}
-              inst={inst} dismissed={dismissed} setDismissed={setDismissed} goTo={setPageKey}
-              reset={startOver} />
-          : page === 'start' && scan
-            ? <InstalledStep catalog={catalog} scan={scan} picked={picked} setPicked={setPicked} kept={kept} setKept={setKept} playsetId={source} setPlaysetId={setSource} onDone={() => setPageKey(next)} />
-            : step && <StepPage allNames={allNames} key={step.id} title={step.title} question={step.question} help={step.help} mods={options.get(step.id)!} picked={[...picked, ...acceptedIn]} toggle={stepToggle} required={resolved}
-                groups={(step.groups ?? []).map((g) => catalog.tagGroups?.find((x) => x.id === g)).filter((g): g is TagGroup => !!g)} tagName={tagName} refs={refs}
-                mine={mine} recommend={recommend} choices={choices} setChoice={setChoice} had={had} />}
+              : <StartPage catalog={catalog} scan={scan} resolved={resolved} name={playsetName} toGet={toGet} notes={openNotes} patchStale={!!scan && !!patch && !inst.patchId} appVersion={appVersion} inProgress={inProgress}
+                  onContinue={() => setPageKey(lastPage ?? steps[0]?.id ?? 'check')} onCheck={() => setPageKey('check')} onScratch={onScratch} onFromPlayset={onFromPlayset} onStartOver={() => { if (window.confirm('Start over with an empty playset? Your picks, the suggestions you took and the kept mods the catalog does not know are cleared; installed mods, the merge patch and launcher playsets stay as they are.')) startOver() }} />)
+            : page === 'check' || page === 'install'
+              ? <Review mode={page} setKept={setKept} catalog={catalog} scan={scan} onRescan={onRescan} resolved={resolved} kept={keptMods} patches={patches} togglePatch={togglePatch} picked={picked} setPicked={setPicked} mine={mine} choices={choices} had={had} startPlayset={startPlayset} patch={patch} setPatch={setPatch}
+                  inst={inst} dismissed={dismissed} setDismissed={setDismissed} goTo={setPageKey} reset={startOver} playsetName={playsetName} setPlaysetName={setPlaysetName} order={order} />
+              : step && <StepPage allNames={allNames} key={step.id} title={step.title} question={step.question} help={step.help} mods={options.get(step.id)!} picked={[...picked, ...acceptedIn]} toggle={stepToggle} required={resolved}
+                  groups={(step.groups ?? []).map((g) => catalog.tagGroups?.find((x) => x.id === g)).filter((g): g is TagGroup => !!g)} refs={refs}
+                  mine={mine} recommend={recommend} choices={choices} setChoice={setChoice} had={had} kinds={kinds} catName={catName} />}
       </div>
-      <aside className="wiz-aside" aria-label="Your playset">
-        <div className="aside-head">
-          <span className="muted small">Your playset</span>
-          <span className="aside-count">{total} mods</span>
-          <span className="muted small">{picked.length} picked{added ? ` · ${added} added because they are needed or suggested` : ''}</span>
+      <nav className="menu" aria-label="Menu">
+        {menuSteps.map((m) => (
+          <button key={m.no} className={`m${section === 'build' && m.no === stepNo ? ' on' : ''}${m.no < stepNo ? ' done' : ''}`} onClick={() => setPageKey(m.key)} title={m.title}>
+            <span className="no">{m.no < stepNo ? '✓' : m.no}</span><span className="lbl">{m.title}</span>{m.cnt && <span className="cnt">{m.cnt}</span>}
+          </button>
+        ))}
+        <span className="sep" />
+        <button className={`m${section === 'library' ? ' on' : ''}`} onClick={() => setSection('library')} title="Library: every mod, your installed mods, game changes, the game">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 19V5M9 19V5M14 19l-2-14M19 19l-3-14" /></svg><span className="lbl">Library</span>
+        </button>
+        <button className={`m${section === 'settings' ? ' on' : ''}`} onClick={() => setSection('settings')} title="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg><span className="lbl">Settings</span>
+        </button>
+        <div className="right">
+          <a className="support" href={SUPPORT_URL} onClick={open(SUPPORT_URL)} title="Support the app on Ko-fi"><span className="heart">♥</span><span className="lbl">Support</span></a>
+          <div className="cont">
+            <small>{playsetName}</small>
+            <b>{total} mods{toGet ? <span className="warn-text"> · {toGet} to get</span> : ''}</b>
+          </div>
+          {primary && <button className="btn primary" onClick={primary.go}>{primary.label}</button>}
         </div>
-        <div className="health">
-          {scan && <div className="health-row"><span className={`dot ${inst.missing + inst.olderN ? 'warn' : 'good'}`} /><span><span>{inst.missing + inst.olderN ? `${inst.missing + inst.olderN} mod${inst.missing + inst.olderN > 1 ? 's' : ''} still to get` : 'Every mod is installed'}</span><span className="muted small">{inst.missing + inst.olderN ? [inst.missing && `${inst.missing} not installed`, inst.olderN && `${inst.olderN} in an older copy`].filter(Boolean).join(' · ') : `${resolved.entries.length} of ${resolved.entries.length}`}</span></span></div>}
-          <div className="health-row"><span className={`dot ${openNotes ? 'warn' : 'good'}`} /><span><span>{openNotes ? `${openNotes} note${openNotes > 1 ? 's' : ''} to look at` : 'No notes'}</span><span className="muted small">{openNotes ? 'under Check' : 'nothing contradicts itself'}</span></span></div>
-          {scan && patch && <div className="health-row"><span className={`dot ${inst.patchId ? 'good' : 'warn'}`} /><span><span>{inst.patchId ? 'Merge patch written' : 'Merge patch out of date'}</span><span className="muted small">{inst.patchId ? 'for this playset' : 'your playset changed since – update it under Install & play'}</span></span></div>}
-        </div>
-        <div className="aside-foot">
-          <OtherApps />
-          {nextLabel && <button className="btn primary wide" onClick={() => setPageKey(next)}>{nextLabel}</button>}
-          {total > 1 && <button className="link small" onClick={() => { if (window.confirm('Start over with an empty playset? Your picks, the suggestions you took and the kept mods the catalog does not know are cleared; installed mods, the merge patch and launcher playsets stay as they are.')) startOver() }}>Start over</button>}
-        </div>
-      </aside>
-    </section>
+      </nav>
+    </>
   )
 }
 
@@ -214,7 +273,9 @@ function useInstalls(catalog: Catalog, scan: Scan | undefined, resolved: Resolve
 }
 type Installs = ReturnType<typeof useInstalls>
 
-function StepPage({ title, question, help, mods, picked, toggle, required, groups, tagName, refs, mine, recommend, choices, setChoice, had, allNames }: { allNames: Map<string, string>; title: string; question: string; help: string; mods: Mod[]; picked: string[]; toggle: (id: string) => void; required: ResolvedPlayset; groups: TagGroup[]; tagName: Map<string, string>; refs: ReturnType<typeof referenceCounts>; mine: string[]; recommend: (id: string) => void; choices: Record<string, FileChoice>; setChoice: (id: string, c: FileChoice) => void; had: Map<string, Had> }) {
+/** "Choose mods", one kind of mods (new look 2026-12-11, mocks/m2): the kinds and the filters on the left, the mods as
+ * picture tiles in the middle, the selected one on the right. */
+function StepPage({ title, question, help, mods, picked, toggle, required, groups, refs, mine, recommend, choices, setChoice, had, allNames, kinds, catName }: { allNames: Map<string, string>; title: string; question: string; help: string; mods: Mod[]; picked: string[]; toggle: (id: string) => void; required: ResolvedPlayset; groups: TagGroup[]; refs: ReturnType<typeof referenceCounts>; mine: string[]; recommend: (id: string) => void; choices: Record<string, FileChoice>; setChoice: (id: string, c: FileChoice) => void; had: Map<string, Had>; kinds: React.ReactNode; catName: (m: Mod) => string }) {
   const [onlyNew, setOnlyNew] = useState(false)
   // names of all mods (for "needed by …") and what is in the playset now (picks and what they need)
   const names = allNames
@@ -222,66 +283,89 @@ function StepPage({ title, question, help, mods, picked, toggle, required, group
   const [query, setQuery] = useState('')
   const [onlyConfirmed, setOnlyConfirmed] = useState(false)
   const [onlyRecommended, setOnlyRecommended] = useState(false)
+  const [onlyMine, setOnlyMine] = useState(false)
   const [chips, setChips] = useState<string[]>([])
+  const [sort, setSort] = useState<'default' | 'name' | 'updated'>('default')
   const toggleChip = (id: string) => setChips((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]))
   const q = query.trim().toLowerCase()
-  const base = mods.filter((m) => (!q || m.name.toLowerCase().includes(q) || m.creators.some((c) => c.name.toLowerCase().includes(q))) && (!onlyConfirmed || ['current', 'likely-ok'].includes(m.verdict?.kind ?? '')) && (!onlyRecommended || (m.recommendations?.count ?? 0) > 0) && (!onlyNew || !had.has(m.id)))
+  const base = mods.filter((m) => (!q || m.name.toLowerCase().includes(q) || m.creators.some((c) => c.name.toLowerCase().includes(q))) && (!onlyConfirmed || ['current', 'likely-ok'].includes(m.verdict?.kind ?? '')) && (!onlyRecommended || (m.recommendations?.count ?? 0) > 0) && (!onlyNew || !had.has(m.id)) && (!onlyMine || inPlayset.has(m.id)))
   // chips: any of the ticked tags within a group, all groups with ticked tags together
   const matches = (m: Mod, except?: string) => groups.every((g) => {
     if (g.id === except) return true
     const on = g.tags.filter((t) => chips.includes(t.id)).map((t) => t.id)
     return !on.length || on.some((t) => m.tags?.includes(t))
   })
-  const shown = base.filter((m) => matches(m))
+  const filtered = base.filter((m) => matches(m))
+  const shown = sort === 'name' ? [...filtered].sort((a, b) => a.name.localeCompare(b.name)) : sort === 'updated' ? [...filtered].sort((a, b) => (b.updated ?? '').localeCompare(a.updated ?? '')) : filtered
   const requiredBy = new Map(required.entries.filter((e) => e.reason.kind === 'required').map((e) => [e.mod.id, (e.reason as { by: string[] }).by]))
   // a requirement the player can drop by taking out what needs it (a pick, a suggestion they took) – not Lustful Void, not another requirement
   const kindOf = new Map(required.entries.map((e) => [e.mod.id, e.reason.kind]))
   const droppable = (by?: string[]) => !!by?.length && by.every((id) => ['picked', 'recommended', 'patch'].includes(kindOf.get(id) ?? ''))
+  // the mod shown on the right: the one clicked, else the first one shown
+  const [selId, setSelId] = useState<string>()
+  const sel = shown.find((m) => m.id === selId) ?? shown[0]
+  const filtersOn = chips.length > 0 || onlyConfirmed || onlyRecommended || onlyNew || onlyMine || !!q
+  const clear = () => { setChips([]); setOnlyConfirmed(false); setOnlyRecommended(false); setOnlyNew(false); setOnlyMine(false); setQuery('') }
   return (
-    <div className="page">
-      <header className="page-head">
-        <span className="eyebrow">Step 2 of 4 · Choose mods</span>
-        <h1 className="page-title">{title}</h1>
-        <p className="page-lead">{question}</p>
-        {help && <details className="more"><summary>What belongs here</summary><p>{help}</p></details>}
-      </header>
-      <div className="toolbar">
-        <label className="search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input type="search" placeholder={`Search ${mods.length} mods`} aria-label="Search by name or creator" value={query} onChange={(e) => setQuery(e.target.value)} />
-        </label>
+    <div className="cols three step-cols">
+      <nav className="col-side slist" aria-label="Kinds of mods and filters">
+        <div className="head"><span className="kicker">Kinds of mods</span></div>
+        {kinds}
         {groups.map((g) => {
           const counts = g.tags.map((t) => ({ t, n: base.filter((m) => matches(m, g.id) && m.tags?.includes(t.id)).length })).filter((x) => x.n > 0 || chips.includes(x.t.id))
-          if (!counts.length) return null
-          const on = counts.filter(({ t }) => chips.includes(t.id)).length
-          return (
-            <details key={g.id} className={`dropdown${on ? ' active' : ''}`}>
-              <summary>{g.name}{on ? <span className="dd-n">{on}</span> : null}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
-              <div className="dd-panel">
-                {counts.map(({ t, n }) => (
-                  <label key={t.id} className="dd-item"><input type="checkbox" checked={chips.includes(t.id)} onChange={() => toggleChip(t.id)} /><span>{t.name}</span><span className="muted small">{n}</span></label>
-                ))}
-              </div>
-            </details>
-          )
+          return counts.length ? <FilterGroup key={g.id} name={g.name} counts={counts} chips={chips} toggle={toggleChip} /> : null
         })}
-        <details className={`dropdown${onlyConfirmed || onlyRecommended || onlyNew ? ' active' : ''}`}>
-          <summary>Show only<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
-          <div className="dd-panel">
-            <label className="dd-item"><input type="checkbox" checked={onlyConfirmed} onChange={(e) => setOnlyConfirmed(e.target.checked)} /><span>Confirmed for this game version</span></label>
-            <label className="dd-item"><input type="checkbox" checked={onlyRecommended} onChange={(e) => setOnlyRecommended(e.target.checked)} /><span>Recommended</span></label>
-            {had.size > 0 && <label className="dd-item"><input type="checkbox" checked={onlyNew} onChange={(e) => setOnlyNew(e.target.checked)} /><span>New for me</span><span className="muted small">{mods.filter((m) => !had.has(m.id)).length}</span></label>}
-          </div>
-        </details>
-        <span className="muted small">{shown.length} of {mods.length}</span>
-        {(chips.length > 0 || onlyConfirmed || onlyRecommended || onlyNew || q) && <button className="link" onClick={() => { setChips([]); setOnlyConfirmed(false); setOnlyRecommended(false); setOnlyNew(false); setQuery('') }}>Clear filters</button>}
-      </div>
-      <div className="cards">
-        {shown.map((m) => <Card key={m.id} names={names} inPlayset={inPlayset} mod={m} on={picked.includes(m.id)} requiredBy={requiredBy.get(m.id)} droppable={droppable(requiredBy.get(m.id))} toggle={() => toggle(m.id)} refs={refs.get(m.id)} mine={mine.includes(m.id)} recommend={() => recommend(m.id)} choice={choices[m.id]} setChoice={(c) => setChoice(m.id, c)} had={had.size ? had.get(m.id) ?? null : undefined}
-          tags={(m.tags ?? []).filter((t) => groups.some((g) => g.tags.some((x) => x.id === t)) && !t.startsWith('adds-')).map((t) => tagName.get(t) ?? t)} />)}
+        <div className="head"><span className="kicker">Show only</span></div>
+        <label className="it check"><span><input type="checkbox" checked={onlyMine} onChange={(e) => setOnlyMine(e.target.checked)} />In my playset</span><span className="n">{mods.filter((m) => inPlayset.has(m.id)).length}</span></label>
+        <label className="it check"><span><input type="checkbox" checked={onlyConfirmed} onChange={(e) => setOnlyConfirmed(e.target.checked)} />Confirmed for this version</span></label>
+        <label className="it check"><span><input type="checkbox" checked={onlyRecommended} onChange={(e) => setOnlyRecommended(e.target.checked)} />Recommended</span></label>
+        {had.size > 0 && <label className="it check"><span><input type="checkbox" checked={onlyNew} onChange={(e) => setOnlyNew(e.target.checked)} />New for me</span><span className="n">{mods.filter((m) => !had.has(m.id)).length}</span></label>}
+      </nav>
+      <div className="col-main">
+        <header className="phead">
+          <span className="kicker">Step 2 of 4 · Choose mods</span>
+          <h1>{title}</h1>
+          <p className="lead">{question}</p>
+          {help && <details className="more"><summary>What belongs here</summary><p>{help}</p></details>}
+        </header>
+        <div className="step-tools">
+          <label className="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input type="search" placeholder={`Search ${mods.length} mods`} aria-label="Search by name or creator" value={query} onChange={(e) => setQuery(e.target.value)} />
+          </label>
+          <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} aria-label="Sort">
+            <option value="default">Most needed first</option>
+            <option value="name">By name</option>
+            <option value="updated">Newest update first</option>
+          </select>
+          <span className="muted small">{shown.length} of {mods.length}</span>
+          {filtersOn && <button className="link small" onClick={clear}>Clear filters</button>}
+        </div>
+        <div className="mtiles">
+          {shown.map((m) => <Tile key={m.id} mod={m} on={picked.includes(m.id)} implied={!picked.includes(m.id) && inPlayset.has(m.id)} sel={m.id === sel?.id} select={() => setSelId(m.id)} toggle={() => toggle(m.id)} kind={catName(m)} had={had.size ? had.get(m.id) ?? null : undefined} />)}
+        </div>
         {shown.length === 0 && <p className="muted">Nothing matches these filters.</p>}
       </div>
+      <aside className="col-right" aria-label="The selected mod">
+        {sel
+          ? <Details key={sel.id} names={names} inPlayset={inPlayset} mod={sel} on={picked.includes(sel.id)} requiredBy={requiredBy.get(sel.id)} droppable={droppable(requiredBy.get(sel.id))} toggle={() => toggle(sel.id)} refs={refs.get(sel.id)} mine={mine.includes(sel.id)} recommend={() => recommend(sel.id)} choice={choices[sel.id]} setChoice={(c) => setChoice(sel.id, c)} had={had.size ? had.get(sel.id) ?? null : undefined} />
+          : <p className="muted">Click a mod to see it here.</p>}
+      </aside>
     </div>
+  )
+}
+
+/** One filter group as rows (the first six, the rest on request). */
+function FilterGroup({ name, counts, chips, toggle }: { name: string; counts: { t: { id: string; name: string }; n: number }[]; chips: string[]; toggle: (id: string) => void }) {
+  const [all, setAll] = useState(false)
+  const on = counts.filter(({ t }) => chips.includes(t.id))
+  const list = all ? counts : [...on, ...counts.filter((c) => !chips.includes(c.t.id))].slice(0, Math.max(6, on.length))
+  return (
+    <>
+      <div className="head"><span className="kicker">{name}</span>{on.length > 0 && <button className="link small" onClick={() => on.forEach(({ t }) => toggle(t.id))}>clear</button>}</div>
+      {list.map(({ t, n }) => <label key={t.id} className={chips.includes(t.id) ? 'it check on' : 'it check'}><span><input type="checkbox" checked={chips.includes(t.id)} onChange={() => toggle(t.id)} />{t.name}</span><span className="n">{n}</span></label>)}
+      {counts.length > list.length && <button className="it more" onClick={() => setAll(true)}><span className="muted">{counts.length - list.length} more…</span></button>}
+    </>
   )
 }
 
@@ -294,8 +378,40 @@ function looks(m: Mod): string | undefined {
   return parts.length ? parts.slice(0, 3).join(' · ') : undefined
 }
 
-function Card({ mod, on, requiredBy, droppable, toggle, tags = [], refs, mine, recommend, choice, setChoice, had, names, inPlayset }: { names: Map<string, string>; inPlayset: Set<string>; mod: Mod; on: boolean; requiredBy?: string[]; droppable?: boolean; toggle: () => void; tags?: string[]; refs?: References; mine: boolean; recommend: () => void; choice?: FileChoice; setChoice: (c: FileChoice) => void; had?: Had | null }) {
-  // several pictures: arrows on the card, a large view with all of them; pictures that fail to load are skipped
+/** A mod in the grid (new look 2026-12-11): its picture, kind, status, name and creator; a click shows it on the right,
+ * the round button ticks it (Space too). */
+function Tile({ mod, on, implied, sel, select, toggle, kind, had }: { mod: Mod; on: boolean; implied: boolean; sel: boolean; select: () => void; toggle: () => void; kind: string; had?: Had | null }) {
+  const [failed, setFailed] = useState<string[]>([])
+  const img = (mod.images ?? []).find((u) => !failed.includes(u))
+  const isBlocked = blocked(mod)
+  const v = mod.verdict?.kind ? VERDICT[mod.verdict.kind] : undefined
+  return (
+    <div className={`mtile${sel ? ' sel' : ''}${isBlocked ? ' blocked' : ''}`} role="button" tabIndex={0} aria-pressed={sel} aria-label={mod.name}
+      onClick={select} onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter') { e.preventDefault(); select() } else if (e.key === ' ' && !isBlocked) { e.preventDefault(); toggle() } }}>
+      <div className="pic">
+        {img ? <img src={img} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed((f) => [...f, img])} /> : <div className="ph">{mod.name.replace(/[^\p{L}\p{N} ]/gu, '').trim().slice(0, 2).toUpperCase()}</div>}
+        <div className="badges">
+          {on && <span className="badge in">✓ In playset</span>}
+          {implied && !on && <span className="badge in">+ Needed</span>}
+          {had === null && !on && <span className="badge new">New for you</span>}
+          {had && !on && <span className="badge">{had.ownVersion ? 'Your own version' : had.same ? 'You had this' : 'Newer than yours'}{had.off ? ' (disabled)' : ''}</span>}
+          {(mod.recommendations?.count ?? 0) > 0 && <span className="badge" title={mod.recommendations!.by.join(', ')}>★</span>}
+        </div>
+        {!isBlocked && <button className={`tick${on ? ' on' : implied ? ' implied' : ''}`} title={on ? 'In your playset – click to take it out' : implied ? 'In your playset because another mod needs it – click to pick it yourself' : 'Add to your playset'}
+          aria-label={on ? `Take ${mod.name} out` : `Add ${mod.name}`} onClick={(e) => { e.stopPropagation(); toggle() }}>{on || implied ? '✓' : '+'}</button>}
+      </div>
+      <div className="body">
+        <div className="kind"><span>{kind}</span>{v && <span className={`st ${v.tone}-text`}>● {v.label}</span>}</div>
+        <div className="nm">{mod.name}</div>
+        <div className="by">{mod.creators.map((c) => c.name).join(', ') || '–'}{mod.updated ? ` · ${mod.updated.slice(0, 7)}` : ''}</div>
+      </div>
+    </div>
+  )
+}
+
+/** The selected mod on the right: its pictures, how it stands, the button that puts it in or takes it out, what it adds. */
+function Details({ mod, on, requiredBy, droppable, toggle, refs, mine, recommend, choice, setChoice, had, names, inPlayset }: { names: Map<string, string>; inPlayset: Set<string>; mod: Mod; on: boolean; requiredBy?: string[]; droppable?: boolean; toggle: () => void; refs?: References; mine: boolean; recommend: () => void; choice?: FileChoice; setChoice: (c: FileChoice) => void; had?: Had | null }) {
+  // several pictures: arrows, thumbnails, a large view with all of them; pictures that fail to load are skipped
   const [failed, setFailed] = useState<string[]>([])
   const images = (mod.images ?? []).filter((u) => !failed.includes(u))
   const [idx, setIdx] = useState(0)
@@ -304,81 +420,87 @@ function Card({ mod, on, requiredBy, droppable, toggle, tags = [], refs, mine, r
   const step = (d: number) => (e: React.MouseEvent) => { e.stopPropagation(); setIdx((i) => (i + d + images.length) % images.length) }
   const isBlocked = blocked(mod)
   const status = mod.verdict?.kind
+  const what = looks(mod)
   return (
-    <div className={`card${on ? ' on' : ''}${requiredBy && !on ? ' implied' : ''}${isBlocked ? ' blocked' : ''}`} role="checkbox" aria-checked={on} aria-disabled={isBlocked} tabIndex={0}
-      onClick={() => !isBlocked && toggle()} onKeyDown={(e) => { if ((e.key === ' ' || e.key === 'Enter') && !isBlocked) { e.preventDefault(); toggle() } }}>
-      <div className="card-img">
-        {img ? <img src={img} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed((f) => [...f, img])} /> : <div className="card-ph">{mod.name.replace(/[^\p{L}\p{N} ]/gu, '').trim().slice(0, 2).toUpperCase()}</div>}
-        {images.length > 1 && (
-          <>
-            <button className="gal-btn prev" aria-label="Previous picture" onClick={step(-1)}>‹</button>
-            <button className="gal-btn next" aria-label="Next picture" onClick={step(1)}>›</button>
-            <span className="gal-count">{Math.min(idx, images.length - 1) + 1}/{images.length}</span>
-          </>
-        )}
-        {img && <button className="gal-zoom" aria-label="Show large" title="Show large" onClick={(e) => { e.stopPropagation(); setLarge(true) }}>⤢</button>}
-        <span className="card-check">{on ? '✓' : requiredBy ? '+' : ''}</span>
-        {large && <Lightbox title={mod.name} images={images} start={Math.min(idx, images.length - 1)} close={() => setLarge(false)} />}
-        {mod.lewd && <span className="card-18">18+</span>}
-        {had === null && <span className="card-new" title="Not in the playset you start from">New for you</span>}
-        {had && !had.ownVersion && <span className="card-had" title={(had.same ? 'In the playset you start from' : `You had ${had.name}; this is its newer version`) + (had.off ? ' – it was disabled there' : '')}>{had.same ? 'You had this' : 'Newer version of yours'}{had.off ? ' (disabled)' : ''}</span>}
-        {had?.ownVersion && <span className="card-had" title={`Your own version of it is in the playset you start from: ${had.name}`}>You have your own version</span>}
-        {(mod.recommendations?.count ?? 0) > 0 && <span className="card-rec" title={mod.recommendations!.by.join(', ')}>★ Recommended{mod.recommendations!.count > 1 ? ` ×${mod.recommendations!.count}` : ''}</span>}
-      </div>
-      <div className="card-body">
-        <strong className="card-title">{mod.name}</strong>
-        <div className="card-meta muted">{mod.creators.map((c) => c.name).join(', ')}</div>
-        {looks(mod) && <div className="card-provides">{looks(mod)}</div>}
-        {refs && (refs.required > 0 || refs.recommended > 0) && (() => {
-          // which mods need or recommend it – and whether one of them is in the playset (that is when it makes sense)
-          const mine = [...refs.requiredBy, ...refs.recommendedBy].filter((id) => inPlayset.has(id))
-          const list = (ids: string[]) => ids.slice(0, 3).map((id) => names.get(id) ?? id).join(', ') + (ids.length > 3 ? ` +${ids.length - 3}` : '')
-          return (
-            <div className={mine.length ? 'card-refs essential' : 'card-refs'}>
-              {mine.length
-                ? <>{refs.requiredBy.some((id) => inPlayset.has(id)) ? 'needed' : 'recommended'} by {list(mine)} – in your playset</>
-                : [refs.required && `needed by ${list(refs.requiredBy)}`, refs.recommended && `recommended by ${list(refs.recommendedBy)}`].filter(Boolean).join(' · ') + ' – not in your playset'}
-            </div>
-          )
-        })()}
-        {mod.merger && <MergerNote merger={mod.merger} />}
-        {mod.droppedNew?.length ? (() => {
-          const n = mod.droppedNew.reduce((s, f) => s + f.missing.length, 0)
-          return <div className="card-why warn-text" title={mod.droppedNew.map((f) => `${f.file}: ${f.missing.join(', ')}`).join('\n')}>Replaces {mod.droppedNew.length === 1 ? 'a game file' : `${mod.droppedNew.length} game files`} with an older copy – {n} thing{n > 1 ? 's' : ''} the game added would be missing. The merge patch at the end puts {n > 1 ? 'them' : 'it'} back.</div>
-        })() : null}
-        {(mod.shipClasses ?? []).map((sc) => {
-          // a shipset and the ship classes of NSC3: its own models, a patch, or the fallback's look – a warning only with NSC3 in
-          const withIt = inPlayset.has(sc.framework)
-          const patch = sc.patches.find((p) => inPlayset.has(p)) ?? sc.patches[0]
-          const title = `${sc.frameworkName} adds ${sc.classes.map(shipClassName).join(', ')}. The game looks for a model of each in the shipset; without one it shows the fallback culture's (${fallbackLook(sc.fallback)}).`
-          if (!sc.missing.length) return <div key={sc.framework} className="card-meta small" title={title}>✓ Own models for {sc.frameworkName}'s warship classes{patch ? <> · patch for {sc.frameworkName}: {names.get(patch) ?? patch}{withIt && !inPlayset.has(patch) ? ' (suggested at the end)' : ''}</> : null}</div>
-          return <div key={sc.framework} className={`card-why ${withIt ? 'warn-text' : 'muted'}`} title={title}>
-            No models for {sc.frameworkName}'s {shipClassList(sc.missing, sc.classes)}{patch
-              ? <> – {names.get(patch) ?? patch} brings them{withIt && !inPlayset.has(patch) ? ' (suggested at the end)' : ''}.</>
-              : <> – with {sc.frameworkName} they look like {fallbackLook(sc.fallback)}; no patch is known.</>}
-          </div>
-        })}
-        {mod.download?.required?.length ? <div className="card-meta small">comes with {mod.download.required.map((r) => fileLabel(r.file)).join(', ')}</div> : null}
-        {mod.download && (mod.download.alternatives?.length || mod.download.extras?.length) ? <FilePicker mod={mod} choice={choice} setChoice={setChoice} /> : null}
-        {(!isLvAddon(mod) || mod.olderThan) && <div className="card-lv"><LvBadge mod={mod} /></div>}
-        {mod.summary && <p className="card-summary">{mod.summary}</p>}
-        <div className="card-foot">
-          {status && <VerdictBadge kind={status} />}
-          <span onClick={(e) => e.stopPropagation()} className="card-actions">
-            <button className={mine ? 'rec-btn on' : 'rec-btn'} title={mine ? 'You recommend this mod' : 'Recommend this mod to other players'} onClick={recommend}>{mine ? '♥' : '♡'}</button>
-            <SourceLinks mod={mod} />
-          </span>
+    <div className="det">
+      <div className="det-pics">
+        <div className="det-big">
+          {img ? <img src={img} alt="" referrerPolicy="no-referrer" onClick={() => setLarge(true)} onError={() => setFailed((f) => [...f, img])} /> : <div className="ph">{mod.name.replace(/[^\p{L}\p{N} ]/gu, '').trim().slice(0, 2).toUpperCase()}</div>}
+          {images.length > 1 && (
+            <>
+              <button className="gal-btn prev" aria-label="Previous picture" onClick={step(-1)}>‹</button>
+              <button className="gal-btn next" aria-label="Next picture" onClick={step(1)}>›</button>
+              <span className="gal-count">{Math.min(idx, images.length - 1) + 1}/{images.length}</span>
+            </>
+          )}
+          {img && <button className="gal-zoom" aria-label="Show large" title="Show large" onClick={() => setLarge(true)}>⤢</button>}
         </div>
-        {isBlocked && <p className="card-why bad-text">{mod.unmet ? `Cannot be used: ${mod.unmet}` : `Broken on this game version${mod.verdict?.note ? `: ${mod.verdict.note}` : ''}`}</p>}
-        {requiredBy && !on && <p className="card-why muted">{droppable ? <>Added because {requiredBy.map((id) => names.get(id) ?? id).join(', ')} {requiredBy.length > 1 ? 'need' : 'needs'} it – take that out to remove this one.</> : <>Needed by {requiredBy.map((id) => names.get(id) ?? id).join(', ')}.</>}</p>}
-        {!isBlocked && mod.playerSignal && (() => {
-          // only when many players report problems in a short time (Mod.playerSignal, build-catalog.ts) – a single comment is no warning
-          const s = mod.playerSignal
-          const reports = [...(mod.comments?.reports ?? []), ...(mod.thread?.reports ?? [])].filter((r) => r.tone === 'problem' && r.date >= s.from && r.date <= s.to)
-          const hit = [...inPlayset].filter((id) => id !== mod.id).map((id) => names.get(id) ?? '').filter((n) => n.length >= 8).find((n) => { const short = n.replace(/\s*[[(].*$/, '').replace(/\s+\d[\d.x*]*$/, '').trim().toLowerCase(); return short.length >= 8 && reports.some((r) => r.text.toLowerCase().includes(short)) })
-          return <p className={`card-why ${hit ? 'bad-text' : 'warn-text'}`} title={reports.map((r) => `${r.date}: ${r.text}`).join('\n\n')}>{s.players} players reported problems within {s.days} days ({s.from} – {s.to}){hit ? `, some together with ${hit}, which is in your playset` : ''}</p>
-        })()}
+        {images.length > 1 && <div className="det-thumbs">{images.slice(0, 6).map((u, i) => <button key={u} className={i === Math.min(idx, images.length - 1) ? 'on' : ''} onClick={() => setIdx(i)} aria-label={`Picture ${i + 1}`}><img src={u} alt="" loading="lazy" referrerPolicy="no-referrer" /></button>)}</div>}
       </div>
+      {large && <Lightbox title={mod.name} images={images} start={Math.min(idx, images.length - 1)} close={() => setLarge(false)} />}
+      <div className="det-head">
+        <h2>{mod.name}</h2>
+        <div className="t2 small">{mod.creators.map((c) => c.name).join(', ')}{mod.updated ? ` · updated ${mod.updated.slice(0, 10)}` : ''}</div>
+        <div className="det-badges">
+          {status && <VerdictBadge kind={status} />}
+          {mod.lewd && <span className="badge">18+</span>}
+          {had === null && <span className="badge new" title="Not in the playset you start from">New for you</span>}
+          {had && !had.ownVersion && <span className="badge" title={(had.same ? 'In the playset you start from' : `You had ${had.name}; this is its newer version`) + (had.off ? ' – it was disabled there' : '')}>{had.same ? 'You had this' : 'Newer version of yours'}{had.off ? ' (disabled)' : ''}</span>}
+          {had?.ownVersion && <span className="badge" title={`Your own version of it is in the playset you start from: ${had.name}`}>You have your own version</span>}
+          {(mod.recommendations?.count ?? 0) > 0 && <span className="badge" title={mod.recommendations!.by.join(', ')}>★ Recommended{mod.recommendations!.count > 1 ? ` ×${mod.recommendations!.count}` : ''}</span>}
+        </div>
+        {(!isLvAddon(mod) || mod.olderThan) ? <div className="card-lv"><LvBadge mod={mod} /></div> : <div className="card-lv"><span className="good-text small">Made for Lustful Void</span></div>}
+      </div>
+      <div className="det-actions">
+        {isBlocked
+          ? <button className="btn" disabled>Cannot be used</button>
+          : <button className={on ? 'btn' : requiredBy ? 'btn' : 'btn primary'} onClick={toggle} title={on ? 'Click to take it out' : requiredBy ? 'Pick it yourself, so it stays when what needs it goes' : undefined}>{on ? '✓ In your playset' : requiredBy ? '✓ In – needed' : '+ Add to playset'}</button>}
+        <button className={mine ? 'btn ghost rec-btn on' : 'btn ghost rec-btn'} title={mine ? 'You recommend this mod' : 'Recommend this mod to other players'} onClick={recommend}>{mine ? '♥' : '♡'}</button>
+        <SourceLinks mod={mod} />
+      </div>
+      {isBlocked && <p className="card-why bad-text">{mod.unmet ? `Cannot be used: ${mod.unmet}` : `Broken on this game version${mod.verdict?.note ? `: ${mod.verdict.note}` : ''}`}</p>}
+      {requiredBy && !on && <p className="card-why muted">{droppable ? <>Added because {requiredBy.map((id) => names.get(id) ?? id).join(', ')} {requiredBy.length > 1 ? 'need' : 'needs'} it – take that out to remove this one.</> : <>Needed by {requiredBy.map((id) => names.get(id) ?? id).join(', ')}.</>}</p>}
+      {mod.download && (mod.download.alternatives?.length || mod.download.extras?.length) ? <FilePicker mod={mod} choice={choice} setChoice={setChoice} /> : null}
+      {mod.download?.required?.length ? <div className="card-meta small">comes with {mod.download.required.map((r) => fileLabel(r.file)).join(', ')}</div> : null}
+      {mod.summary && <p className="det-summary">{mod.summary}</p>}
+      {(what || refs?.required || refs?.recommended || mod.merger || mod.droppedNew?.length || mod.shipClasses?.length || mod.playerSignal) && <div className="kicker det-kicker">What it adds and how it stands</div>}
+      {what && <div className="card-provides">{what}</div>}
+      {refs && (refs.required > 0 || refs.recommended > 0) && (() => {
+        // which mods need or recommend it – and whether one of them is in the playset (that is when it makes sense)
+        const mine = [...refs.requiredBy, ...refs.recommendedBy].filter((id) => inPlayset.has(id))
+        const list = (ids: string[]) => ids.slice(0, 3).map((id) => names.get(id) ?? id).join(', ') + (ids.length > 3 ? ` +${ids.length - 3}` : '')
+        return (
+          <div className={mine.length ? 'card-refs essential' : 'card-refs'}>
+            {mine.length
+              ? <>{refs.requiredBy.some((id) => inPlayset.has(id)) ? 'needed' : 'recommended'} by {list(mine)} – in your playset</>
+              : [refs.required && `needed by ${list(refs.requiredBy)}`, refs.recommended && `recommended by ${list(refs.recommendedBy)}`].filter(Boolean).join(' · ') + ' – not in your playset'}
+          </div>
+        )
+      })()}
+      {mod.merger && <MergerNote merger={mod.merger} />}
+      {mod.droppedNew?.length ? (() => {
+        const n = mod.droppedNew.reduce((s, f) => s + f.missing.length, 0)
+        return <div className="card-why warn-text" title={mod.droppedNew.map((f) => `${f.file}: ${f.missing.join(', ')}`).join('\n')}>Replaces {mod.droppedNew.length === 1 ? 'a game file' : `${mod.droppedNew.length} game files`} with an older copy – {n} thing{n > 1 ? 's' : ''} the game added would be missing. The merge patch at the end puts {n > 1 ? 'them' : 'it'} back.</div>
+      })() : null}
+      {(mod.shipClasses ?? []).map((sc) => {
+        // a shipset and the ship classes of NSC3: its own models, a patch, or the fallback's look – a warning only with NSC3 in
+        const withIt = inPlayset.has(sc.framework)
+        const patch = sc.patches.find((p) => inPlayset.has(p)) ?? sc.patches[0]
+        const title = `${sc.frameworkName} adds ${sc.classes.map(shipClassName).join(', ')}. The game looks for a model of each in the shipset; without one it shows the fallback culture's (${fallbackLook(sc.fallback)}).`
+        if (!sc.missing.length) return <div key={sc.framework} className="card-meta small" title={title}>✓ Own models for {sc.frameworkName}'s warship classes{patch ? <> · patch for {sc.frameworkName}: {names.get(patch) ?? patch}{withIt && !inPlayset.has(patch) ? ' (suggested at the end)' : ''}</> : null}</div>
+        return <div key={sc.framework} className={`card-why ${withIt ? 'warn-text' : 'muted'}`} title={title}>
+          No models for {sc.frameworkName}'s {shipClassList(sc.missing, sc.classes)}{patch
+            ? <> – {names.get(patch) ?? patch} brings them{withIt && !inPlayset.has(patch) ? ' (suggested at the end)' : ''}.</>
+            : <> – with {sc.frameworkName} they look like {fallbackLook(sc.fallback)}; no patch is known.</>}
+        </div>
+      })}
+      {!isBlocked && mod.playerSignal && (() => {
+        // only when many players report problems in a short time (Mod.playerSignal, build-catalog.ts) – a single comment is no warning
+        const s = mod.playerSignal
+        const reports = [...(mod.comments?.reports ?? []), ...(mod.thread?.reports ?? [])].filter((r) => r.tone === 'problem' && r.date >= s.from && r.date <= s.to)
+        const hit = [...inPlayset].filter((id) => id !== mod.id).map((id) => names.get(id) ?? '').filter((n) => n.length >= 8).find((n) => { const short = n.replace(/\s*[[(].*$/, '').replace(/\s+\d[\d.x*]*$/, '').trim().toLowerCase(); return short.length >= 8 && reports.some((r) => r.text.toLowerCase().includes(short)) })
+        return <p className={`card-why ${hit ? 'bad-text' : 'warn-text'}`} title={reports.map((r) => `${r.date}: ${r.text}`).join('\n\n')}>{s.players} players reported problems within {s.days} days ({s.from} – {s.to}){hit ? `, some together with ${hit}, which is in your playset` : ''}</p>
+      })()}
     </div>
   )
 }
@@ -402,8 +524,8 @@ function installState(mod: Mod, installed?: InstalledMod, byApp = false, appFile
 
 /** Steps 3 and 4 – "Check" (notes with what to do, suggestions, the load order) and "Install & play" (get the mods, the
  * merge patch, one merged mod, the launcher playset); one component, so both share the install state. */
-function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, togglePatch, picked, setPicked, mine, choices, reset, had, startPlayset, patch, setPatch, inst, dismissed, setDismissed, goTo, setKept }: { mode: 'check' | 'install'; catalog: Catalog; scan?: Scan; onRescan?: () => Promise<void>; resolved: ResolvedPlayset; kept: InstalledMod[]; patches: string[]; togglePatch: (id: string) => void; picked: string[]; setPicked: (f: (p: string[]) => string[]) => void; mine: string[]; choices: Record<string, FileChoice>; reset: () => void; had: Map<string, Had>
-  startPlayset?: Scan['playsets'][number]; patch?: { id: string; made: string; at?: number; name?: string }; setPatch: (p?: { id: string; made: string; at?: number; name?: string }) => void; inst: Installs; dismissed: string[]; setDismissed: (d: string[]) => void; goTo: (page: string) => void; setKept: (f: (k: string[]) => string[]) => void }) {
+function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, togglePatch, picked, setPicked, mine, choices, reset, had, startPlayset, patch, setPatch, inst, dismissed, setDismissed, goTo, setKept, playsetName, setPlaysetName, order }: { mode: 'check' | 'install'; catalog: Catalog; scan?: Scan; onRescan?: () => Promise<void>; resolved: ResolvedPlayset; kept: InstalledMod[]; patches: string[]; togglePatch: (id: string) => void; picked: string[]; setPicked: (f: (p: string[]) => string[]) => void; mine: string[]; choices: Record<string, FileChoice>; reset: () => void; had: Map<string, Had>
+  startPlayset?: Scan['playsets'][number]; patch?: { id: string; made: string; at?: number; name?: string }; setPatch: (p?: { id: string; made: string; at?: number; name?: string }) => void; inst: Installs; dismissed: string[]; setDismissed: (d: string[]) => void; goTo: (page: string) => void; setKept: (f: (k: string[]) => string[]) => void; playsetName: string; setPlaysetName: (n: string) => void; order: OrderEdit }) {
   // the old playset's order against the new one: among the mods in both, the fewest that had to move – all except the
   // longest run that keeps its old order (longest increasing subsequence of the old positions in the new order)
   const moved = useMemo(() => {
@@ -427,9 +549,10 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
   // "Keep as it is" hides a warning (kept per viewer)
   const canRemove = (id: string) => picked.includes(id) || patches.includes(id)
   const suggested = (id: string) => resolved.suggestedPatches.some((m) => m.id === id) || resolved.recommended.some((r) => r.mod.id === id)
-  const possible = (a: IssueAction) => a.do === 'remove' ? canRemove(a.id) : !resolved.entries.some((e) => e.mod.id === a.id)
+  const possible = (a: IssueAction) => a.do === 'unmove' ? order.moved.includes(a.id) : a.do === 'remove' ? canRemove(a.id) : !resolved.entries.some((e) => e.mod.id === a.id)
   const doAction = (a: IssueAction) => {
-    if (a.do === 'remove') {
+    if (a.do === 'unmove') order.putBack(a.id)
+    else if (a.do === 'remove') {
       if (picked.includes(a.id)) setPicked((p) => p.filter((x) => x !== a.id))
       if (patches.includes(a.id)) togglePatch(a.id)
     } else if (suggested(a.id)) { if (!patches.includes(a.id)) togglePatch(a.id) }
@@ -500,9 +623,6 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
   // the playset's name is kept (it names the launcher playset, and the merge patch and merged mod made first): a name
   // that changed every day made new folders and new launcher playsets each time (2026-11-20)
   // until the player types one: the name of the merged mod or merge patch made before (their folders carry it)
-  const [typedName, setTypedName] = useState(() => stored<string>('wizard.playsetName'))
-  const playsetName = typedName ?? madeName(scan, stored<MergedState>('wizard.mergedMod')?.id) ?? madeName(scan, patch?.id) ?? `Playset Builder ${new Date().toISOString().slice(0, 10)}`
-  const setPlaysetName = (n: string) => { setTypedName(n); store('wizard.playsetName', n) }
   const [writing, setWriting] = useState(false)
   const [written, setWritten] = useState<WritePlaysetResult>()
   const [writeError, setWriteError] = useState<string>()
@@ -602,6 +722,8 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
     }
   }
   const [copied, setCopied] = useState(false)
+  // the item of the left column the player went to (Check, Install & play)
+  const [focus, setFocus] = useState<string>()
   // what a suggestion is for: of the mods it names, the ones in the playset (an outdated one counts as its successor)
   const inPlayset = useMemo(() => new Set(resolved.entries.map((e) => e.mod.id)), [resolved])
   const byId = useMemo(() => new Map(catalog.mods.map((m) => [m.id, m])), [catalog])
@@ -627,35 +749,65 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
   if (!resolved.entries.length && !kept.length) return <div className="page"><p className="muted">Nothing picked yet – go through the steps and tick what you want.</p></div>
   const infoNotes = resolved.issues.filter((i) => i.tone === 'info')
   const extrasN = multi.length + single.length + translations.length + resolved.recommended.length
+  // why a mod is in the playset, in a few words
+  const why = (e: ResolvedPlayset['entries'][number]) => e.reason.kind === 'base' ? 'the base of every playset' : e.reason.kind === 'picked' ? (() => {
+    // taken over from the start playset: say so – a newer version taken in place of an old one names the old one
+    const h = had.get(e.mod.id)
+    return !h || h.ownVersion ? 'your pick' : h.same ? 'from your old playset' : `newer version of ${h.name} (your old playset)`
+  })() : e.reason.kind === 'required' ? `needed by ${e.reason.by.map(name).join(', ')}` : e.reason.kind === 'recommended' ? `recommended by ${e.reason.by.map(name).join(', ') || 'a mod'}` : 'patch'
+  // the load order (the right column of Check)
   const loadOrder = (
-    <details className="panel">
-      <summary className="panel-summary"><span>The load order <span className="muted">· {resolved.entries.length + kept.length} mods</span></span><span className="muted small">{had.size > 0 ? `${fromOld} from your old playset, ${resolved.entries.length - fromOld} new${moved.size ? ` · ${moved.size} moved` : ''}` : 'built from what the mods need'}</span></summary>
-      <p className="muted small panel-text">Built from what the mods need: requirements first, patches after what they patch, frameworks → content → portraits → patches.{moved.size ? ` ${moved.size} of your old mods are in another order than before (marked "was #…").` : ''}</p>
-      <ol className="playset">
-        {resolved.entries.map((e, i) => (
-          <li key={e.mod.id} className={e.reason.kind}>
-            {e.mod.images?.[0] ? <img src={e.mod.images[0]} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className="thumb-ph" />}
-            <span className="playset-name"><ModName mod={e.mod} strong={false} />{moved.has(e.mod.id) && <span className="muted small" title="Its position in the playset you started from"> was #{moved.get(e.mod.id)}</span>}{had.size > 0 && (!had.has(e.mod.id) || had.get(e.mod.id)!.ownVersion) && <span className="small good-text"> new</span>}</span>
-            <span className="tag">{e.reason.kind === 'base' ? 'the base of every playset' : e.reason.kind === 'picked' ? (() => {
-              // taken over from the start playset: say so – a newer version taken in place of an old one names the old one
-              const h = had.get(e.mod.id)
-              return !h || h.ownVersion ? 'your pick' : h.same ? 'from your old playset' : `newer version of ${h.name} (your old playset)`
-            })() : e.reason.kind === 'required' ? `needed by ${e.reason.by.map(name).join(', ')}` : e.reason.kind === 'recommended' ? `recommended by ${e.reason.by.map(name).join(', ') || 'a mod'}` : 'patch'}</span>
-            {scan && (states[i].ok ? <span className="install ok">{states[i].text}</span> : <span className="install missing">{states[i].older ? 'older copy' : 'to get'}</span>)}
-            <VerdictBadge kind={e.mod.verdict?.kind} />
-          </li>
-        ))}
-        {kept.map((k) => <li key={k.id} className="kept"><span className="thumb-ph" /><span className="playset-name">{k.name}</span><span className="tag">{k.source === 'workshop' ? 'Workshop' : 'local'} · not in the catalog, not checked</span></li>)}
-      </ol>
+    <div className="lo">
+      <div className="lo-head"><span className="kicker">Load order</span><span className="muted small">{resolved.entries.length + kept.length} mods</span></div>
+      <p className="muted small">{had.size > 0 ? `${fromOld} from your old playset, ${resolved.entries.length - fromOld} new${moved.size ? ` · ${moved.size} moved (marked "was #…")` : ''}. ` : ''}Requirements first, patches after what they patch, frameworks → content → portraits → patches. A mod lower in the list wins. Drag a mod by ⠿ to change it.</p>
+      {order.moved.length > 0 && (
+        <div className="lo-moved">
+          <span className="warn-text small">{order.moved.length === 1 ? '1 mod moved by you' : `${order.moved.length} mods moved by you`}</span>
+          <button className="btn small" onClick={() => { if (window.confirm('Back to the recommended load order? Every mod you moved goes back to the place the app gives it.')) order.reset() }}>↺ Back to the recommended order</button>
+        </div>
+      )}
+      <LoadOrderList entries={resolved.entries} order={order} render={(e, i) => (
+        <>
+          {e.mod.images?.[0] ? <img src={e.mod.images[0]} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className="thumb-ph" />}
+          <span className="lo-name">
+            <ModName mod={e.mod} strong={false} />
+            {moved.has(e.mod.id) && <span className="muted small" title="Its position in the playset you started from"> was #{moved.get(e.mod.id)}</span>}
+            {had.size > 0 && (!had.has(e.mod.id) || had.get(e.mod.id)!.ownVersion) && <span className="small good-text"> new</span>}
+            {order.moved.includes(e.mod.id)
+              ? <span className="lo-why"><span className="warn-text">moved by you</span> (the app: #{order.recommendedAt(e.mod.id)}) · <button className="link small" onClick={() => order.putBack(e.mod.id)}>put back</button></span>
+              : <span className="lo-why">{why(e)}</span>}
+          </span>
+          {scan && !states[i].ok && <span className="dot warn" title={states[i].older ? 'older copy installed' : 'still to get'} />}
+        </>
+      )} />
+      {kept.length > 0 && (
+        <ol className="lo-list" start={resolved.entries.length + 1}>
+          {kept.map((k, i) => <li key={k.id} className="kept"><span className="lo-n">{resolved.entries.length + i + 1}</span><span className="thumb-ph" /><span className="lo-name">{k.name}<span className="lo-why">{k.source === 'workshop' ? 'Workshop' : 'local'} · not in the catalog, not checked – always last</span></span></li>)}
+        </ol>
+      )}
       <div className="row-actions">
         <button className="btn small" onClick={copy}>{copied ? 'Copied' : 'Copy the list'}</button>
         <button className="btn small" onClick={download}>Save as file</button>
       </div>
-    </details>
+    </div>
   )
+  // the left column of Check and Install & play: what is on the page, a click goes there
+  const jump = (id: string) => { setFocus(id); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+  const item = (id: string, label: React.ReactNode, n?: React.ReactNode) => <button key={id} className={focus === id ? 'it on' : 'it'} onClick={() => jump(id)}><span className="clamp">{label}</span>{n !== undefined && <span className="n">{n}</span>}</button>
+
 
   if (mode === 'check') return (
-    <div className="page review">
+    <div className="cols three review-cols">
+      <nav className="col-side slist" aria-label="On this page">
+        <div className="head"><span className="kicker">Needs you</span><span className="n">{shownIssues.length || ''}</span></div>
+        {shownIssues.map((i) => item(noteId(i.text), <><span className={`dot ${i.tone === 'bad' ? 'bad' : 'warn'}`} /> {i.text}</>))}
+        {!shownIssues.length && <div className="it"><span className="good-text">✓ Nothing</span></div>}
+        {extrasN > 0 && <><div className="head"><span className="kicker">Worth adding</span></div>{item('sec-extras', 'Optional extras and patches', extrasN)}</>}
+        <div className="head"><span className="kicker">Good to know</span></div>
+        {item('sec-know', 'Not confirmed yet, overlaps, unknown mods')}
+        {hiddenIssues.length > 0 && item('sec-hidden', 'Notes you keep as they are', hiddenIssues.length)}
+      </nav>
+      <div className="col-main page review">
       <header className="page-head">
         <span className="eyebrow">Step 3 of 4 · Check</span>
         <h1 className="page-title">{shownIssues.length ? `${shownIssues.length === 1 ? 'One thing needs' : `${shownIssues.length} things need`} you` : 'Nothing needs you'}</h1>
@@ -667,10 +819,10 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
           {shownIssues.map((i, k) => {
             const acts = (i.actions ?? []).filter(possible)
             return (
-              <div key={k} className={`note-card ${i.tone === 'bad' ? 'bad' : 'warn'}`}>
+              <div key={k} id={noteId(i.text)} className={`note-card ${i.tone === 'bad' ? 'bad' : 'warn'}${focus === noteId(i.text) ? ' focus' : ''}`}>
                 <div className="note-text"><span className={`dot ${i.tone === 'bad' ? 'bad' : 'warn'}`} /><span>{i.text}</span></div>
                 <div className="note-actions">
-                  {acts.map((a, n) => <button key={a.do + a.id} className={n === 0 ? 'btn primary small' : 'btn small'} onClick={() => doAction(a)}>{a.do === 'add' ? 'Add' : 'Remove'} {name(a.id)}</button>)}
+                  {acts.map((a, n) => <button key={a.do + a.id} className={n === 0 ? 'btn primary small' : 'btn small'} onClick={() => doAction(a)}>{a.do === 'add' ? 'Add' : a.do === 'unmove' ? 'Put back' : 'Remove'} {name(a.id)}</button>)}
                   {i.tone === 'warn' && <button className="btn ghost small" title="Hide this note – you keep the playset as it is" onClick={() => dismiss(i.text)}>Keep as it is</button>}
                   {!acts.length && i.tone === 'bad' && <span className="muted small">{i.mods.filter((x) => !canRemove(x)).length ? 'needed by another mod – remove that one' : ''}</span>}
                 </div>
@@ -679,10 +831,10 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
           })}
         </section>
       )}
-      {hiddenIssues.length > 0 && <p className="muted small">{hiddenIssues.length} note{hiddenIssues.length > 1 ? 's' : ''} you chose to keep as they are – <a href="#" onClick={(e) => { e.preventDefault(); setDismissed([]) }}>show again</a></p>}
+      {hiddenIssues.length > 0 && <p id="sec-hidden" className="muted small">{hiddenIssues.length} note{hiddenIssues.length > 1 ? 's' : ''} you chose to keep as they are – <a href="#" onClick={(e) => { e.preventDefault(); setDismissed([]) }}>show again</a></p>}
 
       {extrasN > 0 && (
-        <section className="section" aria-labelledby="extras">
+        <section id="sec-extras" className="section" aria-labelledby="extras">
           <div className="section-head">
             <h2 id="extras">Worth adding <span className="muted">· optional</span></h2>
             <span className="muted small">Your playset works without them. Take one only if you want what it does.</span>
@@ -711,12 +863,11 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
         </section>
       )}
 
-      <section className="section" aria-labelledby="know">
+      <section id="sec-know" className="section" aria-labelledby="know">
         <h2 id="know">Good to know</h2>
         {infoNotes.length > 0 && <div className="info-row"><span>{infoNotes.length} mod{infoNotes.length > 1 ? 's are' : ' is'} not confirmed for {catalog.game.version} yet</span><span className="muted small">{VERDICT.check.label} – they load; not tested in a game</span></div>}
         {resolved.overlaps > 0 && <div className="info-row"><span>{resolved.overlaps} pair{resolved.overlaps > 1 ? 's' : ''} of mods change the same files or objects</span><span className="muted small">the load order decides; the merge patch combines what it can</span></div>}
         {kept.length > 0 && <div className="info-row"><span>{kept.length} mod{kept.length > 1 ? 's' : ''} the catalog does not know</span><span className="muted small">kept at the end of the load order, not checked</span></div>}
-        {loadOrder}
         {mine.length > 0 && (
           <div className="info-row">
             <span>Your recommendations ({mine.length}): {mine.map(name).join(', ')}</span>
@@ -729,12 +880,29 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
         <button className="btn primary" onClick={() => goTo('install')}>Continue to Install &amp; play</button>
         <button className="btn ghost" onClick={reset}>Start over</button>
       </div>
+      </div>
+      <aside className="col-right" aria-label="Load order">{loadOrder}</aside>
     </div>
   )
 
   const getN = missing + olderN
+  const updatesShown = !!scan && (patchNeeds || mergedNeeds || mainNeeds || mergedSetNeeds || !!upd)
+  // what is downloading now (LoversLab installs, Steam downloads) – the right column
+  const busy = [...resolved.entries.filter((e) => llPhase[e.mod.id] && llPhase[e.mod.id] !== 'installed').map((e) => ({ mod: e.mod, phase: llPhase[e.mod.id] })),
+    ...wsMissing.filter((m) => steamPhase[wsIdOf(m)] && steamPhase[wsIdOf(m)] !== 'installed').map((m) => ({ mod: m, phase: steamPhase[wsIdOf(m)] }))]
+  const pct = (p: string) => Number(/(\d+)%/.exec(p)?.[1] ?? 0)
   return (
-    <div className="page review">
+    <div className="cols three review-cols">
+      <nav className="col-side slist" aria-label="On this page">
+        <div className="head"><span className="kicker">Install &amp; play</span></div>
+        {updatesShown && item('task-upd', <>↻ Updates for what you made</>)}
+        {scan && item('task-1', <><span className={`no-s${getN || choose.length || needLogin ? '' : ' done'}`}>{getN || choose.length || needLogin ? '1' : '✓'}</span> Get the mods</>, getN || undefined)}
+        {scan && item('task-2', <><span className={`no-s${patchId ? ' done' : ''}`}>{patchId ? '✓' : '2'}</span> Merge patch</>)}
+        {scan && item('task-3', <><span className={`no-s${mergedCurrent ? ' done' : ''}`}>{mergedCurrent ? '✓' : '3'}</span> One mod instead of {withPatch.length}</>)}
+        {scan && item('task-4', <><span className={`no-s${written || mainUpToDate ? ' done' : ''}`}>{written || mainUpToDate ? '✓' : '4'}</span> Into the launcher</>)}
+        {updatesShown && <div className="side-action"><button className="btn wide" disabled={!!upd?.busy} onClick={() => void updateAll()}>{upd?.busy ?? 'Update everything'}</button></div>}
+      </nav>
+      <div className="col-main page review">
       <header className="page-head">
         <span className="eyebrow">Step 4 of 4 · Install &amp; play</span>
         <h1 className="page-title">Four things, then you play</h1>
@@ -749,7 +917,7 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
         </p>
       )}
       {scan && (patchNeeds || mergedNeeds || mainNeeds || mergedSetNeeds || upd) && (
-        <div className="update-box">
+        <div id="task-upd" className="update-box">
           <div className="task-head">
             <span className="task-no now">↻</span>
             <span className="task-text">
@@ -785,7 +953,7 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
       )}
       {scan && (
         <ol className="tasks">
-          <li className="task">
+          <li id="task-1" className="task">
             <div className="task-head">
               <span className={`task-no${getN || choose.length || needLogin ? ' now' : ' done'}`}>{getN || choose.length || needLogin ? '1' : '✓'}</span>
               <span className="task-text">
@@ -859,7 +1027,7 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
             <OwnLocalMods catalog={catalog} scan={scan} picked={picked} setPicked={setPicked} kept={kept} setKept={setKept} inPlayset={new Set(resolved.entries.map((e) => e.mod.id))} />
           </li>
 
-          <li className="task">
+          <li id="task-2" className="task">
             <div className="task-head">
               <span className={`task-no${patchId ? ' done' : ''}`}>{patchId ? '✓' : '2'}</span>
               <span className="task-text">
@@ -872,12 +1040,12 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
             <UpdatedSince names={patchChanged} what="the merge patch was written" again="update it" />
           </li>
 
-          <li className="task">
+          <li id="task-3" className="task">
             <MergedModBox ids={withPatch} hasPatch={!!patchId} playsetName={playsetName} folderName={mergedName} onRescan={onRescan} state={merged} setState={setMerged} there={mergedThere} current={mergedCurrent} diff={mergedDiff}
               sets={madeSets} into={mergedInto} setInto={setMergedChoice} target={mergedTarget} onLauncher={(id) => setRec({ ...rec, merged: id })} />
           </li>
 
-          <li className="task">
+          <li id="task-4" className="task">
             <div className="task-head">
               <span className={`task-no${written || mainUpToDate ? ' done' : ''}`}>{written || mainUpToDate ? '✓' : '4'}</span>
               <span className="task-text">
@@ -910,8 +1078,15 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
         <span>Then open the Paradox launcher, pick <strong>{written?.name ?? playsetName}</strong> and play.</span>
       </div>
-      <SupportCreators mods={resolved.entries.map((e) => e.mod)} />
-      <OtherApps variant="wide" />
+      </div>
+      <aside className="col-right install-right">
+        <div className="kicker">Now downloading</div>
+        {busy.length
+          ? busy.map(({ mod: m, phase }) => <div key={m.id} className="mrow">{m.images?.[0] ? <img className="th" src={m.images[0]} alt="" referrerPolicy="no-referrer" /> : <span className="th" />}<div className="grow"><div className="small">{m.name}</div><div className="bar"><i style={{ width: `${pct(phase)}%` }} /></div><span className="st">{phase}</span></div></div>)
+          : <p className="muted small">{getN ? 'Nothing right now – step 1 gets the mods.' : 'Every mod of your playset is on your PC.'}</p>}
+        <SupportCreators mods={resolved.entries.map((e) => e.mod)} />
+        <OtherApps />
+      </aside>
     </div>
   )
 }
@@ -1441,5 +1616,80 @@ function OwnLocalMods({ catalog, scan, picked, setPicked, kept, setKept, inPlays
         })}
       </ul>
     </details>
+  )
+}
+
+/** A note's place on the Check page, by its text (an index would move to another note once one is kept as it is). */
+function noteId(text: string): string {
+  let h = 0
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0
+  return `note-${(h >>> 0).toString(36)}`
+}
+
+/** Changing the load order by hand (WizardView's `order`). */
+interface OrderEdit { moved: string[]; moveTo: (id: string, to: number) => void; putBack: (id: string) => void; reset: () => void; recommendedAt: (id: string) => number }
+
+/**
+ * The load order as a list the player can change (2026-12-11, as in the WH3 app): drag a mod by its grip – the pointer is
+ * followed directly (HTML drag and drop starts selecting text in a list), the row under it shows where the mod lands, the
+ * column scrolls near its edges – or move it one place with ▲ / ▼.
+ */
+function LoadOrderList({ entries, order, render }: { entries: ResolvedPlayset['entries']; order: OrderEdit; render: (e: ResolvedPlayset['entries'][number], i: number) => React.ReactNode }) {
+  const [dragging, setDragging] = useState<string | null>(null)
+  const [dropAt, setDropAt] = useState<{ id: string; after: boolean } | null>(null)
+  const dropRef = useRef<{ id: string; after: boolean } | null>(null)
+  const ids = entries.map((e) => e.mod.id)
+  const dragMove = (ev: React.PointerEvent<HTMLElement>) => {
+    if (!dragging) return
+    const row = (document.elementFromPoint(ev.clientX, ev.clientY) as HTMLElement | null)?.closest<HTMLElement>('li[data-id]')
+    let box: HTMLElement | null = ev.currentTarget.parentElement
+    while (box && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement
+    if (box) {
+      const r = box.getBoundingClientRect()
+      if (ev.clientY < r.top + 50) box.scrollTop -= 14
+      else if (ev.clientY > r.bottom - 50) box.scrollTop += 14
+    }
+    if (!row?.dataset.id) return
+    const r = row.getBoundingClientRect()
+    const at = { id: row.dataset.id, after: ev.clientY > r.top + r.height / 2 }
+    if (dropRef.current?.id !== at.id || dropRef.current.after !== at.after) { dropRef.current = at; setDropAt(at) }
+  }
+  const dragEnd = (drop: boolean) => {
+    const at = dropRef.current
+    if (drop && dragging && at && at.id !== dragging) order.moveTo(dragging, ids.indexOf(at.id) + (at.after ? 1 : 0))
+    dropRef.current = null
+    setDragging(null)
+    setDropAt(null)
+  }
+  return (
+    <ol className={`lo-list editable${dragging ? ' is-dragging' : ''}`}>
+      {entries.map((e, i) => {
+        const id = e.mod.id
+        const drop = dropAt?.id === id && dragging && dragging !== id ? (dropAt.after ? ' drop-after' : ' drop-before') : ''
+        return (
+          <li key={id} data-id={id} className={`${e.reason.kind}${order.moved.includes(id) ? ' moved' : ''}${dragging === id ? ' dragging' : ''}${drop}`}>
+            <span className="grip" title="Drag to move" aria-hidden="true"
+              onPointerDown={(ev) => {
+                if (ev.button !== 0) return
+                ev.preventDefault()
+                window.getSelection()?.removeAllRanges()
+                ev.currentTarget.setPointerCapture(ev.pointerId)
+                dropRef.current = null
+                setDragging(id)
+              }}
+              onPointerMove={dragMove}
+              onPointerUp={() => dragEnd(true)}
+              onPointerCancel={() => dragEnd(false)}
+              onLostPointerCapture={() => dragging && dragEnd(true)}>⠿</span>
+            <span className="lo-n">{i + 1}</span>
+            {render(e, i)}
+            <span className="lo-arrows">
+              <button aria-label={`Move ${e.mod.name} up`} title="One place up" disabled={i === 0} onClick={() => order.moveTo(id, i - 1)}>▲</button>
+              <button aria-label={`Move ${e.mod.name} down`} title="One place down" disabled={i === entries.length - 1} onClick={() => order.moveTo(id, i + 2)}>▼</button>
+            </span>
+          </li>
+        )
+      })}
+    </ol>
   )
 }

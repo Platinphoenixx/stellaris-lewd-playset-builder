@@ -20,6 +20,7 @@ import type { InstallInfo, Scan } from '@shared/api'
 import { fileKey, pickFile } from '@shared/llfile'
 import { catalogIndex } from '@shared/match'
 import { resolveOverlap } from '@core/loadorder'
+import { initialWindow, keepWindowState, MIN } from './windowState'
 
 // The app's own folder (picks, LoversLab login, what it installed, launcher backups): named after the package, as in
 // development – an installed app would otherwise take its product name and start without any of it.
@@ -32,12 +33,20 @@ function createWindow(hidden = false): BrowserWindow {
   // the window grows with the player's interface size (a larger size in a small window would leave little room)
   const area = screen.getPrimaryDisplay().workAreaSize
   const z = (() => { try { const s = JSON.parse(readFileSync(settingsFile(), 'utf8')); if (typeof s.zoom === 'number') return s.zoom } catch { /* none kept */ } return 1 })()
+  // where and how big it was last time (windowState.ts); the first start as before: 1680 × 1080 at the interface size
+  const place = hidden ? { width: Math.min(area.width, Math.round(1680 * z)), height: Math.min(area.height, Math.round(1080 * z)), maximized: false } : initialWindow({ width: Math.round(1680 * z), height: Math.round(1080 * z) })
   const win = new BrowserWindow({
-    width: Math.min(area.width, Math.round(1680 * z)),
-    height: Math.min(area.height, Math.round(1080 * z)),
+    ...(place.x !== undefined ? { x: place.x, y: place.y } : {}),
+    width: place.width,
+    height: place.height,
+    useContentSize: true,
+    minWidth: MIN.width,
+    minHeight: MIN.height,
+    // no system frame: the app draws its own title bar (renderer/src/TitleBar.tsx), as the WH3 app does
+    frame: false,
     show: !hidden,
     title: 'Stellaris Lewd Playset Builder',
-    backgroundColor: '#0f1218',
+    backgroundColor: '#0b0d10',
     icon: iconFile(),
     // the default File / Edit / View / Window menu has nothing for players; Alt still shows it
     autoHideMenuBar: true,
@@ -45,6 +54,15 @@ function createWindow(hidden = false): BrowserWindow {
     // screenshot runs (development) keep their picks apart from the player's own
     webPreferences: { preload: join(__dirname, '../preload/index.js'), sandbox: true, offscreen: hidden, ...(hidden ? { partition: 'persist:devtest' } : {}) }
   })
+  if (!hidden) {
+    if (place.maximized) win.maximize()
+    // Windows adds a few pixels when it makes a frameless window on a scaled screen: set the size once more
+    else { const c = win.getContentBounds(); if (c.width !== place.width || c.height !== place.height) win.setContentSize(place.width, place.height) }
+    keepWindowState(win, place)
+  }
+  const sendMax = () => win.webContents.send('win:max', win.isMaximized())
+  win.on('maximize', sendMax)
+  win.on('unmaximize', sendMax)
   // the window shows the app and nothing else: a dropped link or file must not load another page into it (it would
   // get the app's API)
   // the interface size: on every load (a reload resets it), and kept when the player zooms with Ctrl + wheel
@@ -150,6 +168,11 @@ ipcMain.handle('app:update', () => (app.isPackaged ? checkAppUpdate() : null))
 ipcMain.handle('update:auto', (e) => { const win = BrowserWindow.fromWebContents(e.sender); return win ? startAutoUpdate(win) : false })
 ipcMain.handle('update:install', () => installUpdateNow())
 ipcMain.handle('app:version', () => app.getVersion())
+// the app's own title bar: minimize, maximize or restore, close (of the window that asks)
+ipcMain.handle('win:minimize', (e) => { ownPage(e); BrowserWindow.fromWebContents(e.sender)?.minimize() })
+ipcMain.handle('win:toggleMax', (e) => { ownPage(e); const w = BrowserWindow.fromWebContents(e.sender); if (w) (w.isMaximized() ? w.unmaximize() : w.maximize()) })
+ipcMain.handle('win:close', (e) => { ownPage(e); BrowserWindow.fromWebContents(e.sender)?.close() })
+ipcMain.handle('win:isMax', (e) => !!BrowserWindow.fromWebContents(e.sender)?.isMaximized())
 ipcMain.handle('ui:getZoom', async (e) => { const win = BrowserWindow.fromWebContents(e.sender); return win ? applyZoom(win) : { zoom: 1, auto: true } })
 // a number: that size; null: back to the automatic size for the screen
 ipcMain.handle('ui:setZoom', async (e, zoom: number | null) => {
@@ -459,10 +482,13 @@ app.whenReady().then(async () => {
     } catch (e) { console.error(e); app.exit(1) }
     return
   }
-  // --screenshot=<file.png> [--open=wizard/looks?picks=…] [--wait=<ms>]: renders the window hidden, saves a picture, quits
+  // --screenshot=<file.png> [--open=wizard/species?picks=…] [--wait=<ms>] [--size=<w>x<h>]: renders the window hidden, saves a
+  // picture, quits (--size: the content's size, for checking narrow and wide windows)
   const shot = dev ? process.argv.find((a) => a.startsWith('--screenshot='))?.slice(13) : undefined
   if (shot) {
     const win = createWindow(true)
+    const size = /^(\d+)x(\d+)$/.exec(process.argv.find((a) => a.startsWith('--size='))?.slice(7) ?? '')
+    if (size) win.setContentSize(Number(size[1]), Number(size[2]))
     // a hidden window is throttled and stops painting: the picture would show an old frame
     win.webContents.setBackgroundThrottling(false)
     win.webContents.once('did-finish-load', async () => {

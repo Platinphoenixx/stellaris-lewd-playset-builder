@@ -1,18 +1,18 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-07T13:00:00Z",
+ "updated": "2026-12-12T14:00:00Z",
  "_doc": "Lines shown in the app without an app release (app/src/shared/announcements.ts has the format). Publish with node curator/publish-catalog.ts --push; apps from 0.4.9 on show them within two hours. A changed text needs a new id (dismissed ids stay hidden). Bump 'updated' with every change.",
  "items": [
   {
-   "id": "4.6-needs-app-0.5",
-   "text": "Stellaris 4.6 is supported now – from app version 0.5.0 on. This version stays on the 4.5.4 catalog: update the app to build playsets for 4.6.1.",
+   "id": "4.6.2-needs-app-0.5",
+   "text": "Stellaris 4.6 is supported now – from app version 0.5.0 on. This version stays on the 4.5.4 catalog: update the app to build playsets for 4.6.2.",
    "tone": "warn",
-   "link": { "label": "Get 0.5.0", "url": "https://github.com/Platinphoenixx/stellaris-lewd-playset-builder/releases/latest" },
+   "link": { "label": "Get the newest version", "url": "https://github.com/Platinphoenixx/stellaris-lewd-playset-builder/releases/latest" },
    "maxApp": "0.4.99"
   },
   {
-   "id": "4.6-supported",
-   "text": "Now for Stellaris 4.6.1 \"Corona Borealis\": every mod in the catalog was checked and started on 4.6.1. Lustful Void needs the Lustful Void - 4.6 Fix on 4.6 – the app adds it by itself. Most mods are still being updated by their authors, so many show \"Needs a test\".",
+   "id": "4.6.2-supported",
+   "text": "The catalog is checked against Stellaris 4.6.2 now. Updated for 4.6 since the last time, among others: Gigastructures, Ancient Empire 2.3, Scripted Trigger Undercoat, Better Performance, Xenomorph Species Expansion 6.5. About 120 mods show again what they add and which mods they overlap with – Lustful Void, Calcifire and Deluxe Species among them.",
    "tone": "good",
    "minApp": "0.5.0"
   }

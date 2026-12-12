@@ -130,6 +130,12 @@ export interface MergeWriteResult {
   parseErrors: number
 }
 
+/**
+ * How this version writes merge patches. Raised when patches of earlier versions are wrong, so that the app offers to write
+ * them again: 2 (0.5.9) – files that repeat a solar system come without the repetition (core/duplicate-systems.ts).
+ */
+export const PATCH_FORMAT = 2
+
 /** The maintainer's Ko-fi page (the same as the WH3 app's and the website's). */
 export const SUPPORT_URL = 'https://ko-fi.com/platinphoenix31043'
 

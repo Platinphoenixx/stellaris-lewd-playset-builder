@@ -6,7 +6,8 @@ import { catalogRelations, indexMod, oldGameFromFingerprints, OUTCOMES, planMerg
 import { parseDescriptor } from '@core/descriptor'
 import { FIX_RULES, fixText, playsetRepairs, playsetRules, type FixedFile, type FixRule } from '@core/fixes'
 import { lostTexts, type LostTexts } from '@core/lost-texts'
-import type { MergePlan, MergeWriteResult, Scan } from '@shared/api'
+import { cutDuplicateSystems } from '@core/duplicate-systems'
+import { PATCH_FORMAT, type MergePlan, type MergeWriteResult, type Scan } from '@shared/api'
 import { catalogIndex } from '@shared/match'
 import { descriptorText, registryPath } from './install'
 import { launcherRunning } from './launcher'
@@ -63,7 +64,7 @@ async function gameNames(catalog: Catalog) {
  * have, combines what can be combined and lists the rest. The app's own merge patch in the list is left out.
  */
 export async function planPlayset(catalog: Catalog, scan: Scan, modIds: string[], choices: Record<string, string>, progress: (done: number, total: number) => void):
-  Promise<{ results: PatchResult[]; indexes: ModIndex[]; problems: string[]; mods: number; fingerprints: boolean; repairs: { mod: string; files: FixedFile[] }[]; fixRules: FixRule[]; texts: LostTexts[]; gameCompat?: string }> {
+  Promise<{ results: PatchResult[]; indexes: ModIndex[]; problems: string[]; mods: number; fingerprints: boolean; repairs: { mod: string; files: FixedFile[] }[]; fixRules: FixRule[]; texts: LostTexts[]; gameCompat?: string; copies: { label: string; dir: string }[] }> {
   const problems: string[] = []
   if (!scan.game.gameDir) throw new Error('The Stellaris game folder was not found.')
   if (scan.game.version && scan.game.version.raw !== catalog.game.version)
@@ -98,8 +99,9 @@ export async function planPlayset(catalog: Catalog, scan: Scan, modIds: string[]
   const fixRules = playsetRules(usable.map((m) => m.dir), scan.game.gameDir)
   const repairs = playsetRepairs(usable.map((m) => m.dir), fixRules).map((files, i) => ({ mod: mods[i].label, files })).filter((r) => r.files.length)
   // texts that are gone because a mod ships a localisation file at the game's (or another mod's) path without them
-  const texts = lostTexts([{ label: 'the game', dir: scan.game.gameDir }, ...usable.map((m, i) => ({ label: mods[i].label, dir: m.dir }))])
-  return { results, indexes: [game, ...mods.map((m) => m.index)], problems, mods: mods.length, fingerprints: !!fp, repairs, fixRules, texts, gameCompat: scan.game.version?.compat }
+  const copies = [{ label: 'the game', dir: scan.game.gameDir }, ...usable.map((m, i) => ({ label: mods[i].label, dir: m.dir }))]
+  const texts = lostTexts(copies)
+  return { results, indexes: [game, ...mods.map((m) => m.index)], problems, mods: mods.length, fingerprints: !!fp, repairs, fixRules, texts, gameCompat: scan.game.version?.compat, copies }
 }
 
 export function summarize(p: Awaited<ReturnType<typeof planPlayset>>): MergePlan {
@@ -142,12 +144,20 @@ export async function writePatch(p: Awaited<ReturnType<typeof planPlayset>>, use
   await rm(dir, { recursive: true, force: true })
   await mkdir(dir, { recursive: true })
   // the merged objects come from the mods' own (unrepaired) versions: the same repairs apply to them
-  for (const f of files.files) {
+  const own = files.files.map((f) => ({ path: f.path, text: fixText(f.text, f.path, p.fixRules).text }))
+  for (const f of own) {
     await mkdir(join(dir, f.path.slice(0, f.path.lastIndexOf('/'))), { recursive: true })
-    await writeFile(join(dir, f.path), fixText(f.text, f.path, p.fixRules).text) // UTF-8 without BOM
+    await writeFile(join(dir, f.path), f.text) // UTF-8 without BOM
   }
   // repaired copies of the files the playset uses, at their own paths (they replace the mod's file: the patch loads last)
   for (const r of p.repairs) for (const f of r.files) {
+    await mkdir(join(dir, f.path.slice(0, f.path.lastIndexOf('/'))), { recursive: true })
+    await writeFile(join(dir, f.path), f.text)
+  }
+  // solar systems defined twice (the patch's merged ones and the original, or two mods'): since 4.6 the second definition
+  // costs the rest of its file, so those files come without it (core/duplicate-systems.ts)
+  const systems = cutDuplicateSystems(p.copies, [...own, ...p.repairs.flatMap((r) => r.files)])
+  for (const f of systems) {
     await mkdir(join(dir, f.path.slice(0, f.path.lastIndexOf('/'))), { recursive: true })
     await writeFile(join(dir, f.path), f.text)
   }
@@ -159,12 +169,13 @@ export async function writePatch(p: Awaited<ReturnType<typeof planPlayset>>, use
   const d = { ...parseDescriptor(files.descriptor), name: `App Merge Patch (${playsetName})` }
   await writeFile(join(dir, 'descriptor.mod'), descriptorText(d))
   const summary = Object.fromEntries(OUTCOMES.map((k) => [k, p.results.filter((r) => r.outcome === k).length]))
-  await writeFile(join(dir, MARKER), JSON.stringify({ playset: playsetName, written: new Date().toISOString(), summary,
+  await writeFile(join(dir, MARKER), JSON.stringify({ format: PATCH_FORMAT, playset: playsetName, written: new Date().toISOString(), summary,
     objects: p.results.filter((r) => r.at).map((r) => ({ key: r.key, outcome: r.outcome, mods: r.mods, at: r.at })),
     repairs: p.repairs.map((r) => ({ mod: r.mod, files: r.files.map((f) => ({ path: f.path, applied: f.applied })) })),
+    systems: systems.map((f) => ({ path: f.path, from: f.from, cut: f.cut })),
     texts: p.texts.map((t) => ({ path: t.path, keys: t.keys, from: t.from })) }, null, 1))
   await rm(final, { recursive: true, force: true })
   await rename(dir, final)
   await writeFile(join(modRoot, `${folder}.mod`), descriptorText(d, registryPath(modRoot, final)))
-  return { modId: `local:${folder.toLowerCase()}`, folder, files: files.files.length + p.repairs.reduce((n, r) => n + r.files.length, 0) + p.texts.length, objects: p.results.filter((r) => r.at).length, summary, reparsed: files.reparsed, parseErrors: files.parseErrors }
+  return { modId: `local:${folder.toLowerCase()}`, folder, files: files.files.length + p.repairs.reduce((n, r) => n + r.files.length, 0) + systems.length + p.texts.length, objects: p.results.filter((r) => r.at).length, summary, reparsed: files.reparsed, parseErrors: files.parseErrors }
 }

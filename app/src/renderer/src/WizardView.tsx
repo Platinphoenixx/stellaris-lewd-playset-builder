@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import type { Catalog, Mod, TagGroup } from '@catalog/schema'
 import { applyMoves, freezeMoves, movedKeys, moveTarget, type Moves } from '@shared/moves'
 import { blocked, currentId, fallbackLook, forWhat, type IssueAction, isLvAddon, isOwn, lvRelation, orderWarnings, referenceCounts, resolvePlayset, shipClassList, shipClassName, STEPS, stepOptions, type References, type ResolvedPlayset } from '@shared/wizard'
-import { SUPPORT_URL, type InstalledMod, type MergeDecision, type MergedModAsk, type MergedModCheck, type MergePlan, type MergeWriteResult, type Scan, type WritePlaysetResult } from '@shared/api'
+import { PATCH_FORMAT, SUPPORT_URL, type InstalledMod, type MergeDecision, type MergedModAsk, type MergedModCheck, type MergePlan, type MergeWriteResult, type Scan, type WritePlaysetResult } from '@shared/api'
 import { catalogIndex, loadSorted, ownCopies } from '@shared/match'
 import { currentChoice } from '@shared/llfile'
 import { gameAhead } from '@core/version'
@@ -125,8 +125,8 @@ export function WizardView({ catalog, scan, initial, onRescan, section, setSecti
   }, [scan, kept, startPlayset])
   const step = page === 'step' ? steps.find((s) => s.id === pageKey) : undefined
   // the merge patch written last: for which mods and when – kept, so a restart does not leave a written patch out
-  const [patch, setPatchState] = useState<{ id: string; made: string; at?: number; name?: string } | undefined>(() => { try { return JSON.parse(localStorage.getItem('wizard.mergePatch') ?? 'null') ?? undefined } catch { return undefined } })
-  const setPatch = (p?: { id: string; made: string; at?: number; name?: string }) => { setPatchState(p); try { if (p) localStorage.setItem('wizard.mergePatch', JSON.stringify(p)); else localStorage.removeItem('wizard.mergePatch') } catch { /* not kept */ } }
+  const [patch, setPatchState] = useState<{ id: string; made: string; at?: number; name?: string; v?: number } | undefined>(() => { try { return JSON.parse(localStorage.getItem('wizard.mergePatch') ?? 'null') ?? undefined } catch { return undefined } })
+  const setPatch = (p?: { id: string; made: string; at?: number; name?: string; v?: number }) => { setPatchState(p); try { if (p) localStorage.setItem('wizard.mergePatch', JSON.stringify(p)); else localStorage.removeItem('wizard.mergePatch') } catch { /* not kept */ } }
   const inst = useInstalls(catalog, scan, resolved, keptMods, startPlayset, choices, patch)
   const [dismissed, setDismissedState] = useState<string[]>(() => load('wizard.dismissedNotes'))
   const setDismissed = (d: string[]) => { setDismissedState(d); save('wizard.dismissedNotes', d) }
@@ -185,7 +185,7 @@ export function WizardView({ catalog, scan, initial, onRescan, section, setSecti
                     <InstalledStep catalog={catalog} scan={scan} picked={picked} setPicked={setPicked} kept={kept} setKept={setKept} playsetId={source} setPlaysetId={(id) => { setSource(id); if (id === 'none') setStartView('home') }} onDone={() => setPageKey(steps[0]?.id ?? 'check')} />
                   </div>
                 </div>
-              : <StartPage catalog={catalog} scan={scan} resolved={resolved} name={playsetName} toGet={toGet} notes={openNotes} patchStale={!!scan && !!patch && !inst.patchId} appVersion={appVersion} inProgress={inProgress}
+              : <StartPage catalog={catalog} scan={scan} resolved={resolved} name={playsetName} toGet={toGet} notes={openNotes} patchStale={!!scan && !!patch && (!inst.patchId || (patch.v ?? 1) < PATCH_FORMAT)} appVersion={appVersion} inProgress={inProgress}
                   onContinue={() => setPageKey(lastPage ?? steps[0]?.id ?? 'check')} onCheck={() => setPageKey('check')} onScratch={onScratch} onFromPlayset={onFromPlayset} onStartOver={() => { if (window.confirm('Start over with an empty playset? Your picks, the suggestions you took and the kept mods the catalog does not know are cleared; installed mods, the merge patch and launcher playsets stay as they are.')) startOver() }} />)
             : page === 'check' || page === 'install'
               ? <Review mode={page} setKept={setKept} catalog={catalog} scan={scan} onRescan={onRescan} resolved={resolved} kept={keptMods} patches={patches} togglePatch={togglePatch} picked={picked} setPicked={setPicked} mine={mine} choices={choices} had={had} startPlayset={startPlayset} patch={patch} setPatch={setPatch}
@@ -525,7 +525,7 @@ function installState(mod: Mod, installed?: InstalledMod, byApp = false, appFile
 /** Steps 3 and 4 – "Check" (notes with what to do, suggestions, the load order) and "Install & play" (get the mods, the
  * merge patch, one merged mod, the launcher playset); one component, so both share the install state. */
 function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, togglePatch, picked, setPicked, mine, choices, reset, had, startPlayset, patch, setPatch, inst, dismissed, setDismissed, goTo, setKept, playsetName, setPlaysetName, order }: { mode: 'check' | 'install'; catalog: Catalog; scan?: Scan; onRescan?: () => Promise<void>; resolved: ResolvedPlayset; kept: InstalledMod[]; patches: string[]; togglePatch: (id: string) => void; picked: string[]; setPicked: (f: (p: string[]) => string[]) => void; mine: string[]; choices: Record<string, FileChoice>; reset: () => void; had: Map<string, Had>
-  startPlayset?: Scan['playsets'][number]; patch?: { id: string; made: string; at?: number; name?: string }; setPatch: (p?: { id: string; made: string; at?: number; name?: string }) => void; inst: Installs; dismissed: string[]; setDismissed: (d: string[]) => void; goTo: (page: string) => void; setKept: (f: (k: string[]) => string[]) => void; playsetName: string; setPlaysetName: (n: string) => void; order: OrderEdit }) {
+  startPlayset?: Scan['playsets'][number]; patch?: { id: string; made: string; at?: number; name?: string; v?: number }; setPatch: (p?: { id: string; made: string; at?: number; name?: string; v?: number }) => void; inst: Installs; dismissed: string[]; setDismissed: (d: string[]) => void; goTo: (page: string) => void; setKept: (f: (k: string[]) => string[]) => void; playsetName: string; setPlaysetName: (n: string) => void; order: OrderEdit }) {
   // the old playset's order against the new one: among the mods in both, the fewest that had to move – all except the
   // longest run that keeps its old order (longest increasing subsequence of the old positions in the new order)
   const moved = useMemo(() => {
@@ -628,6 +628,8 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
   const [writeError, setWriteError] = useState<string>()
   const open_ = (url: string) => (ev: React.MouseEvent) => { ev.preventDefault(); void window.api.openExternal(url) }
   const patchStale = !!patch && !patchId
+  // written by a version of the app that made patches in a way that is wrong today (shared/api.ts PATCH_FORMAT)
+  const patchOld = !!patch && (patch.v ?? 1) < PATCH_FORMAT
   // what the app made before is updated in place: the merge patch and the merged mod keep the folder they were written
   // to (the name they were made with), the launcher playsets the app made are replaced (same id, the name stays)
   const patchName = patch?.name ?? madeName(scan, patch?.id) ?? playsetName
@@ -658,7 +660,7 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
   // back or the app's catalog catches up
   const installedGame = scan?.game.version?.raw
   const patchHeld = gameAhead(installedGame, catalog.game.version) === 'minor'
-  const patchWanted = !!patch && (patchStale || patchChanged.length > 0)
+  const patchWanted = !!patch && (patchStale || patchOld || patchChanged.length > 0)
   const patchNeeds = patchWanted && !patchHeld
   // mods of the playset whose installed copy is declared for a later game (updated for the new version by their authors)
   const newerCopies = resolved.entries.filter((e) => inst.usedOf.get(e.mod.id)?.copies.some((c) => c.status === 'newer')).map((e) => e.mod.name)
@@ -686,7 +688,7 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
         setUpd({ busy: 'Writing the merge patch…', done })
         const r = await window.api.mergeWrite(playsetIds, stored<Record<string, string>>('mergeChoices') ?? {}, patchName)
         await onRescan?.()
-        setPatch({ id: r.modId, made, at: Date.now(), name: patchName })
+        setPatch({ id: r.modId, made, at: Date.now(), name: patchName, v: PATCH_FORMAT })
         pid = r.modId
         done.push(`Merge patch written again: ${r.objects} objects in "${r.folder}".`)
       }
@@ -927,7 +929,7 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
           </div>
           {!(upd && !upd.busy && !upd.error) && (
             <ul className="update-list">
-              {patchNeeds && <li><strong>Merge patch</strong> <span className="muted small">– {patchStale ? 'your playset changed since it was written' : `updated since it was written: ${patchChanged.slice(0, 4).join(', ')}${patchChanged.length > 4 ? ` and ${patchChanged.length - 4} more` : ''}`}</span></li>}
+              {patchNeeds && <li><strong>Merge patch</strong> <span className="muted small">– {patchOld ? 'written by an older version of the app: on Stellaris 4.6 it can make solar systems disappear (guardians, precursors, fallen empires)' : patchStale ? 'your playset changed since it was written' : `updated since it was written: ${patchChanged.slice(0, 4).join(', ')}${patchChanged.length > 4 ? ` and ${patchChanged.length - 4} more` : ''}`}</span></li>}
               {(mergedNeeds || (patchNeeds && mergedThere)) && <li><strong>One mod instead of {withPatch.length}</strong> <span className="muted small">– {patchNeeds ? 'built again after the merge patch' : !mergedCurrent ? 'your playset changed since it was built' : `${mergedDiff!.mods.length ? `updated since it was built: ${mergedDiff!.mods.slice(0, 4).join(', ')}` : 'files were removed from your mods'}`}</span></li>}
               {mainNeeds && <li><strong>Launcher playset "{mainTarget!.name}"</strong> <span className="muted small">– {mainTarget!.name !== playsetName ? `becomes "${playsetName}"` : 'its mods are not those of your playset any more'}</span></li>}
               {(mergedSetNeeds) && <li><strong>Launcher playset "{mergedTarget!.name}"</strong> <span className="muted small">– points at another merged mod</span></li>}
@@ -1035,8 +1037,9 @@ function Review({ mode, catalog, scan, onRescan, resolved, kept, patches, toggle
                 <span className="muted">Combines what your mods change differently in the same game objects, so one mod does not silently undo another. Nothing has to be chosen.</span>
               </span>
             </div>
+            {patchOld && !patchHeld && <p className="warn-text small task-note">This merge patch was written by an older version of the app. On Stellaris 4.6 such a patch can make solar systems disappear (guardians, precursors, fallen empires) – update it. A game you started with it keeps the galaxy it has.</p>}
             {patchStale && <p className="warn-text small task-note">Your playset changed since the merge patch was written – update it; until then it is left out of the launcher playset.</p>}
-            <MergeBox ids={playsetIds} playsetName={patchName} update={patchWanted} held={patchHeld ? installedGame : undefined} target={catalog.game.version} onWritten={async (id) => { await onRescan?.(); setPatch({ id, made, at: Date.now(), name: patchName }) }} />
+            <MergeBox ids={playsetIds} playsetName={patchName} update={patchWanted} held={patchHeld ? installedGame : undefined} target={catalog.game.version} onWritten={async (id) => { await onRescan?.(); setPatch({ id, made, at: Date.now(), name: patchName, v: PATCH_FORMAT }) }} />
             <UpdatedSince names={patchChanged} what="the merge patch was written" again="update it" />
           </li>
 

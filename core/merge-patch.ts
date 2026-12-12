@@ -510,7 +510,7 @@ export function replacedCopies(game: ModIndex, mods: PatchMod[], options: PatchO
  * mod that ships a game file at its path replaces it completely, and everything in the replaced file that the new copy
  * lacks is gone from the game. Put back into the patch – only what was lost by accident (review 2026-11-20):
  * - game objects the current game added since the old version (`names.added`), into a copy of the OLDER file (it still
- *   has at least half of what that file held then; MLD 4.5.x's 00_scripted_triggers.txt misses is_multiple_star …:
+ *   has at least half of what that file held then – of a file the old game did not have: of what it holds now; MLD 4.5.x's 00_scripted_triggers.txt misses is_multiple_star …:
  *   "Cannot build in a multi star system"). Objects the old game had too are left out on purpose and stay out – also
  *   when another mod's copy of the file still has them (measured: ten of Real Space's removed Sol neighbours came back
  *   "from Undercoat"); a copy that keeps only a small part of the file is a deliberate cut;
@@ -544,7 +544,11 @@ function restoreLost(game: ModIndex, mods: PatchMod[], options: PatchOptions, pl
       if (i === 0) {
         // an object the old game had too is left out on purpose – unless something the game reads still refers to it (below)
         if (!added?.has(k)) { if (passive(k, d.node)) needed.set(k, { d, replacer }); continue; }
-        const before = [...(game.objects.get(d.file) ?? [])].filter((x) => !added.has(x));
+        // (a file that is new since the old versions has no older state – every object in it is "added"; it is measured as
+        // it is now: Undercoat's copies of 4.6.0's Willpower files lack the events 4.6.1 / 4.6.2 added, which the game's
+        // on_actions fire – 38 objects stayed lost, 2026-12-12)
+        const now = [...(game.objects.get(d.file) ?? [])], then = now.filter((x) => !added.has(x));
+        const before = then.length ? then : now;
         if (!before.length || before.filter((x) => theirs.has(x)).length * 2 < before.length) continue;
       } else {
         if (game.defs.has(k)) continue; // a mod's copy of a game object is not its own object: the game's rule above decides

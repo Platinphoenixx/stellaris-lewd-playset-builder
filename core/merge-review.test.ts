@@ -135,6 +135,20 @@ describe("objects lost to a replaced file: only what was lost by accident", () =
       expect(planMergePatch(game, [mod("stripped", stripped)], { ...catalogRelations([]), names }).filter((r) => r.outcome === "restored")).toEqual([]);
     });
   });
+  it("a file the game added since the older versions has no older state: measured against the game's own file (Undercoat on 4.6.2, 2026-12-12)", () => {
+    world((make) => {
+      // Undercoat copied 4.6.0's forceofwill_events.txt; 4.6.2 added events to it that the game's on_actions fire. Every
+      // event of the file is new since 4.5.4, so "half of what the file held then" had nothing to measure: 38 objects stayed lost
+      const game = make("game", { "events/will.txt": "namespace = will\ncountry_event = { id = will.1 a = 1 }\ncountry_event = { id = will.2 a = 1 }\ncountry_event = { id = will.3 a = 1 }\n" });
+      const names = NAMES(["events|event:will.1", "events|event:will.2", "events|event:will.3"]);
+      const copy = make("copy", { "events/will.txt": "namespace = will\ncountry_event = { id = will.1 a = 1 }\ncountry_event = { id = will.2 a = 2 }\n" });
+      const ids = (m: ReturnType<typeof make>) => planMergePatch(game, [mod("m", m)], { ...catalogRelations([]), names }).filter((r) => r.outcome === "restored").map((r) => r.id);
+      expect(ids(copy)).toEqual(["will.3"]);
+      // a copy that keeps only a small part of the file is a deliberate cut, as before; so is an emptied file
+      expect(ids(make("cut", { "events/will.txt": "namespace = will\ncountry_event = { id = will.1 a = 1 }\n" }))).toEqual([]);
+      expect(ids(make("empty", { "events/will.txt": "# off\n" }))).toEqual([]);
+    });
+  });
   it("a mod that overrides another mod's own file knows it: nothing is put back; two files that only share a name are both kept", () => {
     world((make) => {
       const game = make("game", { "common/buildings/00_b.txt": "b1 = { a = 1 }\n" });

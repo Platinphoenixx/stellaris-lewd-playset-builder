@@ -8,8 +8,8 @@ and features you want, together with the general mods you play with. The app fil
 what clashes and why, puts them in a working load order and checks them against the current game version.
 
 > **Beta.** Tested on the maintainer's PC and by the first players of the alpha; please report what breaks. Only the
-> newest Stellaris version (4.6.2, since app 0.5.0; 0.4.9 stays on 4.5.4) is supported. Made for Windows; there is also a **Linux beta**
-> (an AppImage since 0.5.5), not tested by the maintainer – where the app does not find the game,
+> newest Stellaris version (4.6.2, since app 0.5.0; 0.4.9 stays on 4.5.4) is supported. Made for Windows; there is also a **Linux beta** (an AppImage since 0.5.5), not tested on
+> Linux by the maintainer. Where the app does not find the game,
 > the Workshop or the Stellaris user folder by itself, choose them under **Game**.
 
 ## What it does
@@ -31,7 +31,10 @@ Four steps, with your playset always shown on the right:
    **Update everything** brings the merge patch, the merged mod and the launcher playset up to date in place.
 
 When Steam updates Stellaris past the version the catalog is checked against, the app warns you and shows how to go
-back to that version (Steam → Properties → Betas).
+back to that version (Steam → Properties → Betas). Until the catalog is checked against the new version, the merge patch
+is held back (it is made for the catalog's version), and mods already updated for the new game are named.
+Fixes made for the game – such as **Lustful Void - 4.6 Fix** – are suggested only once your game is that version; since
+0.5.0 the app puts them into the playset by itself when what they fix is in.
 
 Behind it, a **catalog** of ~650 mods: every mod's files were read and compared with the game (what it adds,
 which game objects it changes, what the game removed since), most were started in the game (launch tests), and the
@@ -42,6 +45,8 @@ Workshop comments and LoversLab support threads were read for problem reports.
 1. Download the latest version from [Releases](../../releases): the **Setup** file installs the app (for your
    Windows user, no admin rights), the **portable** file runs without installing (keep the **portable-uninstall** file
    next to it, for removing it cleanly later).
+   **Linux beta** (untested): the **x86_64.AppImage** – make it executable (`chmod +x`) and start it. For LoversLab
+   downloads it needs `bsdtar` (Debian / Ubuntu: libarchive-tools).
 2. The app is not code-signed, so Windows SmartScreen may warn on first start: *More info → Run anyway*.
 3. Start it. It finds Steam, the game and your Paradox launcher by itself.
 
@@ -56,7 +61,7 @@ and installed when you close the app, or at once with *Restart now*. The portabl
   while the launcher or the game runs), mods it downloads into
   your Stellaris mod folder (an older copy you have is never overwritten), the merge patch and the merged mod (each
   in its own folder, replaced only by the app's own next build).
-- **Never runs** anything from a downloaded archive; archives are unpacked with Windows' own `tar.exe`.
+- **Never runs** anything from a downloaded archive; archives are unpacked with Windows' own `tar.exe` (on Linux with `bsdtar`).
 - **Uninstalling** (Windows' settings → Apps, or for the portable app the `…-portable-uninstall.exe` next to it) asks,
   one question each, whether to remove what the app made outside its program folder too: the launcher playsets it made,
   merge patches and merged mods, the mods it downloaded from LoversLab, and its own data (picks, LoversLab login,
@@ -77,18 +82,22 @@ and installed when you close the app, or at once with *Restart now*. The portabl
 If the app helps you, you can support it on [Ko-fi](https://ko-fi.com/platinphoenix31043) – there is also a button in
 the app. All mods belong to their authors: the app links to their pages; please support them there too.
 
-## Building
+## Source and building
+
+The app's source is here (since 0.5.5): `app/` (Electron, React, TypeScript), `core/` (reading the game's and the mods'
+script files, the merge patch), `catalog/` (the catalog the app reads; it is made by the maintainer's curation tools,
+which are not published).
 
 ```
 cd app
-npm install
+npm ci
 npm run build && npm run start          # run from source
+npm test
 npm run dist                            # Windows installer + portable exe in app/release/
+npm run dist:appimage                   # Linux AppImage (on Linux)
 ```
 
-The catalog is built by `node curator/build-catalog.ts` from `curator/data/`. See
-[`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for how everything works and [`RELEASE.md`](RELEASE.md) for publishing a
-version.
+Every release gets its Linux AppImage from GitHub Actions (`.github/workflows/release-linux.yml`).
 
 ## License
 

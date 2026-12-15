@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-12T13:25:56.181Z",
+ "generatedAt": "2026-12-15T00:00:04.278Z",
  "minAppVersion": "0.5.0",
  "game": {
   "version": "4.6.2",
@@ -28043,10 +28043,10 @@
      "site": "loverslab",
      "fileId": 39934,
      "supportTopic": "https://www.loverslab.com/topic/246210-mod-man-pack/",
-     "fileName": "Man Pack 3.0.zip.001"
+     "fileName": "Man Pack 4.0.zip.001"
     }
    ],
-   "updated": "2026-07-12",
+   "updated": "2026-12-14",
    "images": [
     "https://static.loverslab.com/screenshots/monthly_2025_02/20250216172334_1.jpg.60d3cc3563aa6f2170210d6f2cbeaacc.jpg",
     "https://static.loverslab.com/screenshots/monthly_2025_02/20250216172608_1.jpg.3329b31756601e7883cd4039ae7d82f4.jpg",
@@ -28054,10 +28054,16 @@
     "https://static.loverslab.com/screenshots/monthly_2025_02/20250216172916_1.jpg.dece0a90cbc7856553b556a092203bbe.jpg"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares v3.14.*.",
-    "checked": "2026-12-05",
+    "kind": "current",
+    "note": "Declares v4.6.*.",
+    "checked": "2026-12-15",
     "evidence": [
+     {
+      "kind": "description",
+      "date": "2026-12-15",
+      "url": "https://www.loverslab.com/files/file/39934-man-pack/",
+      "text": "Declares v4.6.*."
+     },
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/39934-man-pack/",
@@ -28065,8 +28071,8 @@
      },
      {
       "kind": "launch-test",
-      "date": "2026-12-05",
-      "text": "Started with game 4.6.1: reached the main menu, 36 new error.log lines."
+      "date": "2026-12-14",
+      "text": "Started with game 4.6.2: reached the main menu, 5 new error.log lines."
      }
     ]
    },
@@ -28092,8 +28098,8 @@
    "staticCheck": {
     "from": "4.0.23 / 4.5.4",
     "to": "4.6.2",
-    "date": "2026-12-12",
-    "copy": "LoversLab download 'Man Pack (Man Pack 3.0.zip.001)', declares v3.14.*",
+    "date": "2026-12-14",
+    "copy": "LoversLab download 'Man Pack (Man Pack 4.0.zip.001)', declares v4.6.*",
     "copyIsCurrent": true,
     "usesRemoved": [],
     "changes": [],
@@ -28103,36 +28109,31 @@
     "parseProblems": 0
    },
    "launchTest": {
-    "game": "4.6.1",
-    "date": "2026-12-05",
+    "game": "4.6.2",
+    "date": "2026-12-14",
     "mainMenu": true,
     "crashed": false,
-    "startupSeconds": 16.8,
-    "newErrors": 36,
+    "startupSeconds": 44.3,
+    "newErrors": 5,
     "overrides": 0,
     "withMods": 0,
     "comparedWith": "baseline",
     "bySource": {
-     "flag_utils.cpp": 27,
-     "parser_util.h": 4,
      "trigger_impl.cpp": 4,
      "portraits.cpp": 1
     },
     "examples": [
-     "[portraits.cpp:2117]: Invalid portrait configuration specified for \"pirate_92\"[18:31:13][parser_util.h:48]: Failed to read key reference '' from database 'common/planet_classes' at ' file: user_empire_designs_v3.4.txt line: 79'",
-     "[flag_utils.cpp:73]: could not find normal-sized texture \"flags/IBS_flag_misc_1/z_flag_misc_1_32.dds\"  file: user_empire_designs_v3.4.txt line: 96",
-     "[flag_utils.cpp:79]: could not find map-sized texture \"flags/IBS_flag_misc_1/map/z_flag_misc_1_32.dds\"  file: user_empire_designs_v3.4.txt line: 96",
-     "[flag_utils.cpp:73]: could not find normal-sized texture \"flags/backgrounds/soleillevant.dds\"  file: user_empire_designs_v3.4.txt line: 102",
-     "[parser_util.h:48]: Failed to read key reference '' from database 'common/planet_classes' at ' file: user_empire_designs_v3.4.txt line: 229'",
-     "[flag_utils.cpp:73]: could not find normal-sized texture \"flags/backgrounds/twins_sun.dds\"  file: user_empire_designs_v3.4.txt line: 252",
-     "[flag_utils.cpp:73]: could not find normal-sized texture \"flags/IBS_flag_acg_1/z_flag_acg_1_79.dds\"  file: user_empire_designs_v3.4.txt line: 431",
-     "[flag_utils.cpp:79]: could not find map-sized texture \"flags/IBS_flag_acg_1/map/z_flag_acg_1_79.dds\"  file: user_empire_designs_v3.4.txt line: 431"
+     "[portraits.cpp:2117]: Invalid portrait configuration specified for \"noobot_96\"[00:59:22][portraits.cpp:2117]: Invalid portrait configuration specified for \"noobot_97\"[00:59:22][portraits.cpp:2117]: Invalid portrait configuration specified for \"noobot_98\"[00:59:22][portraits.cpp:2117]: Invalid portra",
+     "[trigger_impl.cpp:22247]: local_has_dlc trigger at  file: common/portrait_sets/manpack_portrait_sets.txt line: 13 is referencing an unknown DLC Humanoids Species Pack!",
+     "[trigger_impl.cpp:22247]: local_has_dlc trigger at  file: common/portrait_sets/manpack_portrait_sets.txt line: 254 is referencing an unknown DLC Humanoids Species Pack!",
+     "[trigger_impl.cpp:22175]: host_has_dlc trigger at  file: common/portrait_sets/manpack_portrait_sets.txt line: 251 is referencing an unknown DLC Humanoids Species Pack!",
+     "[trigger_impl.cpp:22175]: host_has_dlc trigger at  file: common/portrait_sets/manpack_portrait_sets.txt line: 10 is referencing an unknown DLC Humanoids Species Pack!"
     ],
-    "copy": "LoversLab download 'Man Pack (Man Pack 3.0.zip.001)', declares v3.14.*",
+    "copy": "LoversLab download 'Man Pack (Man Pack 4.0.zip.001)', declares v4.6.*",
     "copyIsCurrent": true
    },
    "provides": {
-    "copy": "Man Pack (Man Pack 3.0.zip.001)",
+    "copy": "Man Pack (Man Pack 4.0.zip.001)",
     "portraitSets": [
      "manpack_aquatics",
      "manpack_arthropoids",
@@ -28174,16 +28175,20 @@
      "common/portrait_categories:synthetics",
      "common/portrait_categories:toxoids"
     ],
-    "portraits": 4288
+    "portraits": 6392
    },
-   "latestVersion": "1.1",
+   "latestVersion": "4.0",
    "download": {
-    "file": "Man Pack 3.0.zip.001",
-    "size": "240 MB / July 12",
+    "file": "Man Pack 4.0.zip.001",
+    "size": "240 MB / 20 hours ago",
     "required": [
      {
-      "file": "Man Pack 3.0.zip.002",
-      "size": "234.21 MB / July 12"
+      "file": "Man Pack 4.0.zip.002",
+      "size": "240 MB / 20 hours ago"
+     },
+     {
+      "file": "Man Pack 4.0.zip.003",
+      "size": "216.11 MB / 20 hours ago"
      }
     ]
    },
@@ -49804,13 +49809,13 @@
      "id": "1100284147"
     }
    ],
-   "updated": "2026-12-11",
+   "updated": "2026-12-14",
    "images": [
     "https://images.steamusercontent.com/ugc/952979042607994271/5D32F8DFEFC56AF2E1702F1B0737735D4AF72222/"
    ],
    "verdict": {
     "kind": "check",
-    "note": "Declares v4.6.2. Replaces common/personalities/00_personalities.txt, events/origin_events_cosmic_storms.txt with an older copy that lacks 4 things the game added since 4.0 (utopian_missionaries, scorching_infernals, hyperthermia_empire, event:cstorms.3115); the app's merge patch puts them back. Updated 2026-12-11, after the last game patch (4.6.2, 2026-12-09). But it still uses 11 game definitions removed since 4.0.23, replaces 11 game files with the 4.0.23 version, lacks elements the game added in 5 interface windows it replaces; needs a test.",
+    "note": "Declares v4.6.2. Replaces common/personalities/00_personalities.txt, events/origin_events_cosmic_storms.txt with an older copy that lacks 4 things the game added since 4.0 (utopian_missionaries, scorching_infernals, hyperthermia_empire, event:cstorms.3115); the app's merge patch puts them back. Updated 2026-12-14, after the last game patch (4.6.2, 2026-12-09). But it still uses 11 game definitions removed since 4.0.23, replaces 11 game files with the 4.0.23 version, lacks elements the game added in 5 interface windows it replaces; needs a test.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -49830,8 +49835,8 @@
      },
      {
       "kind": "maintainer",
-      "date": "2026-12-11",
-      "text": "Updated 2026-12-11, after the last game patch (4.6.2, 2026-12-09)."
+      "date": "2026-12-14",
+      "text": "Updated 2026-12-14, after the last game patch (4.6.2, 2026-12-09)."
      },
      {
       "kind": "static-check",
@@ -54995,13 +55000,13 @@
      "id": "1199002146"
     }
    ],
-   "updated": "2026-12-11",
+   "updated": "2026-12-13",
    "images": [
     "https://images.steamusercontent.com/ugc/15388083270290622373/0F9C6A8FB8EDD96416E1B1A31B0168F7BD301D92/"
    ],
    "verdict": {
     "kind": "check",
-    "note": "Declares v4.*. Updated 2026-12-11, after the last game patch (4.6.2, 2026-12-09). Loads, but adds 789 error lines at the start.",
+    "note": "Declares v4.*. Updated 2026-12-13, after the last game patch (4.6.2, 2026-12-09). Loads, but adds 789 error lines at the start.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -55011,8 +55016,8 @@
      },
      {
       "kind": "maintainer",
-      "date": "2026-12-11",
-      "text": "Updated 2026-12-11, after the last game patch (4.6.2, 2026-12-09)."
+      "date": "2026-12-13",
+      "text": "Updated 2026-12-13, after the last game patch (4.6.2, 2026-12-09)."
      },
      {
       "kind": "launch-test",
@@ -57621,10 +57626,10 @@
      "Technologies"
     ]
    },
-   "updated": "2026-11-29",
+   "updated": "2026-12-13",
    "verdict": {
     "kind": "check",
-    "note": "Declares v4.6.*. Replaces common/component_templates/00_biogenesis_special_utilities.txt with an older copy that lacks 1 thing the game added since 4.0 (ARKSHIP_GROWTH_AURA); the app's merge patch puts them back.",
+    "note": "Declares v4.6.*. Replaces common/component_templates/00_biogenesis_special_utilities.txt with an older copy that lacks 1 thing the game added since 4.0 (ARKSHIP_GROWTH_AURA); the app's merge patch puts them back. Updated 2026-12-13, after the last game patch (4.6.2, 2026-12-09). But it still uses 6 game definitions removed since 4.0.23, replaces 4 game files with the 4.0.23 version; needs a test.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -57638,6 +57643,16 @@
       "text": "Replaces common/component_templates/00_biogenesis_special_utilities.txt with an older copy that lacks 1 thing the game added since 4.0 (ARKSHIP_GROWTH_AURA); the app's merge patch puts them back."
      },
      {
+      "kind": "maintainer",
+      "date": "2026-12-13",
+      "text": "Updated 2026-12-13, after the last game patch (4.6.2, 2026-12-09)."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-12",
+      "text": "Files read against the game changes 4.0.23 → 4.6.2: uses 6 game definitions removed since 4.0.23, replaces 4 game files with the 4.0.23 version."
+     },
+     {
       "kind": "launch-test",
       "date": "2026-12-05",
       "text": "Started with game 4.6.0: reached the main menu, 10709 new error.log lines."
@@ -57648,6 +57663,21 @@
       "date": "2026-11-17",
       "text": "Workshop comments after the last update (reviewed 2026-11-17, high confidence): problems – Launch test: 10,389 new error.log lines; 2026-11-17: \"the colonization package is utterly bugged\" (static: 70 removed game names still used)"
      }
+    ],
+    "brokenBy": [
+     "4.5-starbase-weapon-modules",
+     "4.x-generated-modifiers",
+     "4.x-zones",
+     "4.1-uncapped-districts",
+     "4.4-unemployment-removed",
+     "4.3-dlc-into-base",
+     "4.5-building-slots",
+     "4.x-slave-servant-categories",
+     "4.x-single-pop-effects",
+     "4.3-gestation-removed",
+     "4.5-limited-cybernetic",
+     "4.x-sprites-and-texts",
+     "4.x-toxic-baths-attendants"
     ]
    },
    "relations": [
@@ -59957,13 +59987,13 @@
      "id": "1504307690"
     }
    ],
-   "updated": "2026-11-27",
+   "updated": "2026-12-13",
    "images": [
     "https://images.steamusercontent.com/ugc/15677273251424222964/F27B25C8A98CE7D6D432B7EF5574FCAF8E39C820/"
    ],
    "verdict": {
     "kind": "check",
-    "note": "Declares v4.6.*. Replaces common/component_templates/00_biogenesis_utilities.txt, common/component_templates/00_utilities_roles.txt with an older copy that lacks 21 things the game added since 4.0 (SMALL_BIO_LM_ARMOR_1, MEDIUM_BIO_LM_ARMOR_1, LARGE_BIO_LM_ARMOR_1, SMALL_BIO_LM_ARMOR_2, …); the app's merge patch puts them back.",
+    "note": "Declares v4.6.*. Replaces common/component_templates/00_biogenesis_utilities.txt, common/component_templates/00_utilities_roles.txt with an older copy that lacks 21 things the game added since 4.0 (SMALL_BIO_LM_ARMOR_1, MEDIUM_BIO_LM_ARMOR_1, LARGE_BIO_LM_ARMOR_1, SMALL_BIO_LM_ARMOR_2, …); the app's merge patch puts them back. Updated 2026-12-13, after the last game patch (4.6.2, 2026-12-09). But it still replaces 5 game files with the 4.0.23 version; needs a test.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -59982,10 +60012,23 @@
       "text": "Replaces common/component_templates/00_biogenesis_utilities.txt, common/component_templates/00_utilities_roles.txt with an older copy that lacks 21 things the game added since 4.0 (SMALL_BIO_LM_ARMOR_1, MEDIUM_BIO_LM_ARMOR_1, LARGE_BIO_LM_ARMOR_1, SMALL_BIO_LM_ARMOR_2, …); the app's merge patch puts them back."
      },
      {
+      "kind": "maintainer",
+      "date": "2026-12-13",
+      "text": "Updated 2026-12-13, after the last game patch (4.6.2, 2026-12-09)."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-12",
+      "text": "Files read against the game changes 4.0.23 → 4.6.2: replaces 5 game files with the 4.0.23 version."
+     },
+     {
       "kind": "launch-test",
       "date": "2026-12-05",
       "text": "Started with game 4.6.0: reached the main menu, 889 new error.log lines."
      }
+    ],
+    "brokenBy": [
+     "4.5-starbase-weapon-modules"
     ]
    },
    "relations": [
@@ -78877,7 +78920,7 @@
      "id": "2178603631"
     }
    ],
-   "updated": "2026-11-29",
+   "updated": "2026-12-13",
    "images": [
     "https://images.steamusercontent.com/ugc/17979837250918508023/62F6CC4CE84BFEC205C3AB5E97A1E568663491D6/"
    ],
@@ -87931,7 +87974,7 @@
    "olderThan": {
     "mod": "ws:2475302050",
     "kind": "translation",
-    "note": "Last updated 2021-02-09; ! Better Performance & Utilities was updated 2026-12-11 – texts added since are missing."
+    "note": "Last updated 2021-02-09; ! Better Performance & Utilities was updated 2026-12-14 – texts added since are missing."
    }
   },
   {
@@ -93974,7 +94017,7 @@
      "Gameplay"
     ]
    },
-   "updated": "2026-12-11",
+   "updated": "2026-12-14",
    "verdict": {
     "kind": "current",
     "note": "Declares v4.6.*.",
@@ -124026,10 +124069,10 @@
      "id": "2994821528"
     }
    ],
-   "updated": "2026-12-11",
+   "updated": "2026-12-14",
    "verdict": {
     "kind": "check",
-    "note": "Declares v4.6.*. Replaces common/pop_categories/02_other_categories.txt, common/zones/00_zones.txt with an older copy that lacks 2 things the game added since 4.0 (deep_sleep_display, zone_exotic_gases_volcanic); the app's merge patch puts them back. Updated 2026-12-11, after the last game patch (4.6.2, 2026-12-09). But it still uses 2 game definitions removed since 4.0.23, replaces 14 game files with the 4.0.23 version; needs a test.",
+    "note": "Declares v4.6.*. Replaces common/pop_categories/02_other_categories.txt, common/zones/00_zones.txt with an older copy that lacks 2 things the game added since 4.0 (deep_sleep_display, zone_exotic_gases_volcanic); the app's merge patch puts them back. Updated 2026-12-14, after the last game patch (4.6.2, 2026-12-09). But it still uses 2 game definitions removed since 4.0.23, replaces 14 game files with the 4.0.23 version; needs a test.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -124049,8 +124092,8 @@
      },
      {
       "kind": "maintainer",
-      "date": "2026-12-11",
-      "text": "Updated 2026-12-11, after the last game patch (4.6.2, 2026-12-09)."
+      "date": "2026-12-14",
+      "text": "Updated 2026-12-14, after the last game patch (4.6.2, 2026-12-09)."
      },
      {
       "kind": "static-check",
@@ -125524,7 +125567,7 @@
    "olderThan": {
     "mod": "ws:1419304439",
     "kind": "translation",
-    "note": "Last updated 2026-08-05; Ancient Cache of Technologies was updated 2026-11-29 – texts added since are missing."
+    "note": "Last updated 2026-08-05; Ancient Cache of Technologies was updated 2026-12-13 – texts added since are missing."
    },
    "support": [
     {
@@ -138184,7 +138227,7 @@
    "olderThan": {
     "mod": "ws:1419304439",
     "kind": "translation",
-    "note": "Last updated 2026-08-15; Ancient Cache of Technologies was updated 2026-11-29 – texts added since are missing."
+    "note": "Last updated 2026-08-15; Ancient Cache of Technologies was updated 2026-12-13 – texts added since are missing."
    }
   },
   {
@@ -141840,7 +141883,7 @@
      "id": "3576125834"
     }
    ],
-   "updated": "2026-12-05",
+   "updated": "2026-12-13",
    "verdict": {
     "kind": "current",
     "note": "Declares v4.6.*.",
@@ -142562,6 +142605,11 @@
     "buildings": [
      "inline_script"
     ]
+   },
+   "olderThan": {
+    "mod": "ws:3576125834",
+    "kind": "fix",
+    "note": "A fix for BPVR - More Building Slots from 2026-12-12; BPVR - More Building Slots has been updated since (2026-12-13) – it may undo newer changes."
    },
    "tags": [
     "adds-buildings"

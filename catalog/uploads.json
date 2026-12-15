@@ -1,0 +1,59 @@
+{
+ "checked": "2026-12-15T00:30:33Z",
+ "catalog": "2026-12-15T00:28:37.521Z",
+ "loversLab": {
+  "failingSince": "2026-12-15T00:30:33Z",
+  "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
+ },
+ "steam": {
+  "lastOk": "2026-12-15T00:30:33Z"
+ },
+ "uploads": {
+  "ws:1100284147": {
+   "site": "workshop",
+   "date": "2026-12-14T23:47:37Z",
+   "title": "Ethics and Civics Classic 4.6 (Absolute Mechanics WIP)"
+  },
+  "ws:1199002146": {
+   "site": "workshop",
+   "date": "2026-12-13T07:08:04Z",
+   "title": "! Reworked Advanced Ascension"
+  },
+  "ws:1419304439": {
+   "site": "workshop",
+   "date": "2026-12-13T19:00:09Z",
+   "title": "Ancient Cache of Technologies"
+  },
+  "ws:1504307690": {
+   "site": "workshop",
+   "date": "2026-12-13T19:00:35Z",
+   "title": "Ancient Cache of Technologies: Override"
+  },
+  "ws:2178603631": {
+   "site": "workshop",
+   "date": "2026-12-13T10:46:19Z",
+   "title": "Acquisition of Technology"
+  },
+  "ws:2475302050": {
+   "site": "workshop",
+   "date": "2026-12-14T08:10:11Z",
+   "title": "! Better Performance & Utilities"
+  },
+  "ws:2994821528": {
+   "site": "workshop",
+   "date": "2026-12-14T18:59:52Z",
+   "title": "Expanded Mods Base"
+  },
+  "ws:3576125834": {
+   "site": "workshop",
+   "date": "2026-12-13T06:44:42Z",
+   "title": "BPVR - More Building Slots"
+  },
+  "ws:3576949303": {
+   "site": "workshop",
+   "date": "2026-12-12T08:34:51Z",
+   "title": "BPVR - Compatibility Patch"
+  }
+ },
+ "newPages": []
+}

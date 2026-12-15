@@ -5,6 +5,7 @@ import { app } from 'electron'
 import type { Catalog } from '@catalog/schema'
 import { usableCatalog } from '@shared/appversion'
 import { parseAnnouncements, type Announcement } from '@shared/announcements'
+import { parseUploads, type Uploads } from '@shared/uploads'
 
 /**
  * The catalog updates itself, apart from the app's releases (as in the WH3 app, 2026-11-25): the files are published in
@@ -16,9 +17,10 @@ import { parseAnnouncements, type Announcement } from '@shared/announcements'
 export const CATALOG_BASE = 'https://raw.githubusercontent.com/Platinphoenixx/stellaris-lewd-playset-builder/main/catalog/'
 /**
  * The catalog, the two data files the merge patch reads with it (each names the game version it was made for), and the
- * lines shown in the app without a release (shared/announcements.ts; used at once, not only from the next start).
+ * lines shown in the app without a release (shared/announcements.ts; used at once, not only from the next start), and the
+ * new uploads the catalog has not checked yet (shared/uploads.ts – written daily by a GitHub job, never shipped with the app).
  */
-export const CATALOG_FILES = ['catalog.json', 'old-game-objects.json', 'game-names.json', 'announcements.json'] as const
+export const CATALOG_FILES = ['catalog.json', 'old-game-objects.json', 'game-names.json', 'announcements.json', 'uploads.json'] as const
 type CatalogFile = (typeof CATALOG_FILES)[number]
 /** How often the files are asked for, at the start and while the app runs (an unchanged file is a 304; GitHub's raw files are cached 5 minutes). */
 export const CHECK_INTERVAL_MS = 2 * 60 * 60 * 1000
@@ -99,6 +101,9 @@ async function refresh(): Promise<boolean> {
       } else if (name === 'announcements.json') {
         if (!parseAnnouncements(data)) continue
         announcementsChanged = true
+      } else if (name === 'uploads.json') {
+        if (!parseUploads(data)) continue
+        announcementsChanged = true // the same notice: the page reads both again
       } else if (!usableData(data)) continue
       await writeAtomic(cachePath(name), text)
       next.etags[name] = res.headers.get('etag') ?? undefined
@@ -151,7 +156,7 @@ export async function catalogStatus(): Promise<{ source: 'bundled' | 'downloaded
  * A data file of the catalog (the merge patch's old-game fingerprints and game names) that fits the catalog in use:
  * the downloaded copy first, then the shipped one; `fits` checks the game version it was made for.
  */
-export async function catalogData<T>(name: Exclude<CatalogFile, 'catalog.json' | 'announcements.json'>, fits: (d: T) => boolean): Promise<T | undefined> {
+export async function catalogData<T>(name: Exclude<CatalogFile, 'catalog.json' | 'announcements.json' | 'uploads.json'>, fits: (d: T) => boolean): Promise<T | undefined> {
   for (const file of [cachePath(name), bundledPath(name)]) {
     const d = await readJson<T>(file)
     if (d && fits(d)) return d
@@ -168,4 +173,9 @@ export async function getAnnouncements(): Promise<Announcement[]> {
   const bundled = await readJson<{ updated?: string }>(bundledPath('announcements.json'))
   const pick = parseAnnouncements(cached) && (!parseAnnouncements(bundled) || (cached!.updated ?? '') >= (bundled!.updated ?? '')) ? cached : bundled
   return parseAnnouncements(pick) ?? []
+}
+
+/** The new uploads the catalog has not checked yet (shared/uploads.ts): only ever downloaded, never shipped with the app. */
+export async function getUploads(): Promise<Uploads | undefined> {
+  return parseUploads(await readJson(cachePath('uploads.json')))
 }

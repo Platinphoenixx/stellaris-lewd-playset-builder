@@ -1,0 +1,54 @@
+# Every day: which mods of the catalog got a new upload since the catalog checked them (catalog/check-uploads.mjs –
+# the LoversLab Stellaris category's listing and the Workshop items' update dates; the catalog itself is not changed).
+# Writes catalog/uploads.json, which the app (0.5.10+) reads next to the catalog, and keeps one open issue listing what
+# is new for the maintainer, who checks those mods and publishes a new catalog. A failed run (GitHub mails the
+# maintainer) means LoversLab or Steam could not be read for a week.
+name: Check for new uploads
+
+on:
+  schedule:
+    - cron: '23 6 * * *'   # daily 06:23 UTC (off the full hour)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: catalog-write
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check
+        id: check
+        run: node catalog/check-uploads.mjs --news="$RUNNER_TEMP/news.md" || echo "stale=1" >> "$GITHUB_OUTPUT"
+      - name: Commit if anything changed
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/uploads.json
+          git commit -q -m "New uploads since the catalog's check $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; done
+          exit 1
+      - name: Tell the maintainer
+        if: steps.check.outputs.news != '' && steps.check.outputs.news != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="New uploads to check for the catalog"
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          { echo "Found $(date -u +%Y-%m-%d) (not in the catalog's check yet):"; echo; cat "$RUNNER_TEMP/news.md"; } > "$RUNNER_TEMP/body.md"
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file "$RUNNER_TEMP/body.md"
+          else gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"; fi
+      - name: Fail when a source was not read for a week
+        if: steps.check.outputs.stale == '1'
+        run: exit 1

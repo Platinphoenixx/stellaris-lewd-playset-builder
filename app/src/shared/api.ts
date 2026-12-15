@@ -150,8 +150,10 @@ export interface Api {
   catalogStatus(): Promise<{ source: 'bundled' | 'downloaded'; generatedAt: string; newerReady: boolean }>
   /** Lines from catalog/announcements.json (shared/announcements.ts), unfiltered. */
   getAnnouncements(): Promise<import('./announcements').Announcement[]>
-  /** The announcements changed while the app runs (shown at once). */
+  /** The announcements or the new uploads changed while the app runs (shown at once). */
   onAnnouncements(cb: () => void): () => void
+  /** New uploads the catalog has not checked yet (catalog/uploads.json, shared/uploads.ts); undefined before the first download. */
+  getUploads?(): Promise<import('./uploads').Uploads | undefined>
   /** A newer catalog arrived while the app runs (used from the next start). */
   onCatalogNewer(cb: () => void): () => void
   /** A newer release on GitHub (at most one check a day), or null. */

@@ -146,6 +146,9 @@ export interface Mod {
   descriptor?: { name?: string; version?: string; supportedVersion?: string; tags?: string[] };
   /** Last update of the download (Workshop time_updated / LL "Updated"), ISO date. */
   updated?: string;
+  /** The last day the curator compared the copy players get with its source and found nothing new (ISO date) – an upload
+   *  after it is not checked yet (catalog/uploads.json, written daily by catalog/check-uploads.mjs). */
+  checked?: string;
   /** Whether it works with `Catalog.game`, and why we think so. */
   verdict?: Verdict;
   /** What reading its files found against the game's changes (curator/mod-impact.ts). */

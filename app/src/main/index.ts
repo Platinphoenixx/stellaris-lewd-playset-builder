@@ -12,7 +12,7 @@ import { llClose, llDownload, llFiles, llLogin, llStatus, type LlFile } from './
 import { stopSubscribing, subscribeWorkshop } from './steam'
 import { buildMergedMod, changedSince, checkMergedMod } from './mergemod'
 import { checkAppUpdate, installUpdateNow, startAutoUpdate } from './appUpdate'
-import { catalogStatus, getAnnouncements, getCatalog, startCatalogCheck } from './catalog'
+import { catalogStatus, getAnnouncements, getCatalog, getUploads, startCatalogCheck } from './catalog'
 import { gameAhead } from '@core/version'
 import { runUninstall } from './uninstall'
 import { writeFile } from 'node:fs/promises'
@@ -162,6 +162,7 @@ async function joinFiles(parts: string[], whole: string): Promise<void> {
 ipcMain.handle('catalog:get', () => getCatalog())
 ipcMain.handle('catalog:status', () => catalogStatus())
 ipcMain.handle('announcements:get', () => getAnnouncements())
+ipcMain.handle('uploads:get', () => getUploads())
 // a newer release of the app (a link to its page; nothing is downloaded by itself) – not asked from a development build
 ipcMain.handle('app:update', () => (app.isPackaged ? checkAppUpdate() : null))
 // the installed app updates itself (appUpdate.ts): true when it does, so the renderer shows no download link
@@ -440,12 +441,25 @@ app.whenReady().then(async () => {
     }
     const out: Record<number, unknown> = {}
     for (const id of ids) {
-      try { out[id] = await llFiles(id) } catch (e) { out[id] = { error: (e as Error).message } }
+      // `read`: when the list was read – a page uploaded again after it is a new upload for the daily check (catalog/check-uploads.mjs)
+      try { out[id] = { ...(await llFiles(id)), read: new Date().toISOString() } } catch (e) { out[id] = { error: (e as Error).message } }
       if (Object.keys(out).length % 25 === 0) console.log(`${Object.keys(out).length} of ${ids.length}`)
       await new Promise((r) => setTimeout(r, 400))
     }
     await write(lists, JSON.stringify(out, null, 1))
     console.log(`file lists of ${ids.length} pages written to ${lists}`)
+    app.exit(0)
+    return
+  }
+  // --ll-save=<url>|<file>: saves a LoversLab page's HTML as the app's session sees it (to build and test the weekly check's
+  // parser against real pages; catalog/check-uploads.mjs)
+  const llSave = dev ? process.argv.find((a) => a.startsWith('--ll-save='))?.slice(10) : undefined
+  if (llSave) {
+    const [url, file] = llSave.split('|')
+    const { writeFile: write } = await import('node:fs/promises')
+    const { llHtml } = await import('./loverslab')
+    await write(file, await llHtml(url))
+    console.log(`saved ${url} to ${file}`)
     app.exit(0)
     return
   }

@@ -74,6 +74,12 @@ export function llLogin(parent?: BrowserWindow): Promise<boolean> {
   })
 }
 
+/** A LoversLab page's HTML, read inside the session (for the curator: what the daily upload check parses – development only). */
+export async function llHtml(url: string): Promise<string> {
+  const p = await llPage()
+  return p.webContents.executeJavaScript(`fetch(${JSON.stringify(url)}, { credentials: 'include' }).then((r) => r.text())`)
+}
+
 export interface LlFile { name: string; size?: string; url: string }
 
 /** The same address, however it is written (order of the query's parts, an encoded character, a #fragment). */

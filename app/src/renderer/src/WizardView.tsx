@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Catalog, Mod, TagGroup } from '@catalog/schema'
 import { applyMoves, freezeMoves, movedKeys, moveTarget, type Moves } from '@shared/moves'
+import { uploadText } from '@shared/uploads'
+import { useNewUpload } from './uploads'
 import { blocked, currentId, fallbackLook, forWhat, type IssueAction, isLvAddon, isOwn, lvRelation, orderWarnings, referenceCounts, resolvePlayset, shipClassList, shipClassName, STEPS, stepOptions, type References, type ResolvedPlayset } from '@shared/wizard'
 import { PATCH_FORMAT, SUPPORT_URL, type InstalledMod, type MergeDecision, type MergedModAsk, type MergedModCheck, type MergePlan, type MergeWriteResult, type Scan, type WritePlaysetResult } from '@shared/api'
 import { catalogIndex, loadSorted, ownCopies } from '@shared/match'
@@ -385,6 +387,7 @@ function Tile({ mod, on, implied, sel, select, toggle, kind, had }: { mod: Mod; 
   const img = (mod.images ?? []).find((u) => !failed.includes(u))
   const isBlocked = blocked(mod)
   const v = mod.verdict?.kind ? VERDICT[mod.verdict.kind] : undefined
+  const upload = useNewUpload(mod)
   return (
     <div className={`mtile${sel ? ' sel' : ''}${isBlocked ? ' blocked' : ''}`} role="button" tabIndex={0} aria-pressed={sel} aria-label={mod.name}
       onClick={select} onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter') { e.preventDefault(); select() } else if (e.key === ' ' && !isBlocked) { e.preventDefault(); toggle() } }}>
@@ -396,6 +399,7 @@ function Tile({ mod, on, implied, sel, select, toggle, kind, had }: { mod: Mod; 
           {had === null && !on && <span className="badge new">New for you</span>}
           {had && !on && <span className="badge">{had.ownVersion ? 'Your own version' : had.same ? 'You had this' : 'Newer than yours'}{had.off ? ' (disabled)' : ''}</span>}
           {(mod.recommendations?.count ?? 0) > 0 && <span className="badge" title={mod.recommendations!.by.join(', ')}>★</span>}
+          {upload && <span className="badge upd" title={uploadText(upload)}>New upload</span>}
         </div>
         {!isBlocked && <button className={`tick${on ? ' on' : implied ? ' implied' : ''}`} title={on ? 'In your playset – click to take it out' : implied ? 'In your playset because another mod needs it – click to pick it yourself' : 'Add to your playset'}
           aria-label={on ? `Take ${mod.name} out` : `Add ${mod.name}`} onClick={(e) => { e.stopPropagation(); toggle() }}>{on || implied ? '✓' : '+'}</button>}
@@ -421,6 +425,7 @@ function Details({ mod, on, requiredBy, droppable, toggle, refs, mine, recommend
   const isBlocked = blocked(mod)
   const status = mod.verdict?.kind
   const what = looks(mod)
+  const upload = useNewUpload(mod)
   return (
     <div className="det">
       <div className="det-pics">
@@ -448,6 +453,7 @@ function Details({ mod, on, requiredBy, droppable, toggle, refs, mine, recommend
           {had && !had.ownVersion && <span className="badge" title={(had.same ? 'In the playset you start from' : `You had ${had.name}; this is its newer version`) + (had.off ? ' – it was disabled there' : '')}>{had.same ? 'You had this' : 'Newer version of yours'}{had.off ? ' (disabled)' : ''}</span>}
           {had?.ownVersion && <span className="badge" title={`Your own version of it is in the playset you start from: ${had.name}`}>You have your own version</span>}
           {(mod.recommendations?.count ?? 0) > 0 && <span className="badge" title={mod.recommendations!.by.join(', ')}>★ Recommended{mod.recommendations!.count > 1 ? ` ×${mod.recommendations!.count}` : ''}</span>}
+          {upload && <span className="badge upd">New upload</span>}
         </div>
         {(!isLvAddon(mod) || mod.olderThan) ? <div className="card-lv"><LvBadge mod={mod} /></div> : <div className="card-lv"><span className="good-text small">Made for Lustful Void</span></div>}
       </div>
@@ -458,6 +464,7 @@ function Details({ mod, on, requiredBy, droppable, toggle, refs, mine, recommend
         <button className={mine ? 'btn ghost rec-btn on' : 'btn ghost rec-btn'} title={mine ? 'You recommend this mod' : 'Recommend this mod to other players'} onClick={recommend}>{mine ? '♥' : '♡'}</button>
         <SourceLinks mod={mod} />
       </div>
+      {upload && <p className="card-why warn-text">{uploadText(upload)}. Its status, what it adds and its tests are about the version before{upload.site === 'workshop' ? ' – Steam gives you the new one' : ''}.</p>}
       {isBlocked && <p className="card-why bad-text">{mod.unmet ? `Cannot be used: ${mod.unmet}` : `Broken on this game version${mod.verdict?.note ? `: ${mod.verdict.note}` : ''}`}</p>}
       {requiredBy && !on && <p className="card-why muted">{droppable ? <>Added because {requiredBy.map((id) => names.get(id) ?? id).join(', ')} {requiredBy.length > 1 ? 'need' : 'needs'} it – take that out to remove this one.</> : <>Needed by {requiredBy.map((id) => names.get(id) ?? id).join(', ')}.</>}</p>}
       {mod.download && (mod.download.alternatives?.length || mod.download.extras?.length) ? <FilePicker mod={mod} choice={choice} setChoice={setChoice} /> : null}

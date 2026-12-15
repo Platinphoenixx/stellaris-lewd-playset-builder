@@ -5,6 +5,7 @@ const api: Api = {
   getCatalog: () => ipcRenderer.invoke('catalog:get'),
   catalogStatus: () => ipcRenderer.invoke('catalog:status'),
   getAnnouncements: () => ipcRenderer.invoke('announcements:get'),
+  getUploads: () => ipcRenderer.invoke('uploads:get'),
   onAnnouncements: (cb) => {
     const h = () => cb()
     ipcRenderer.on('announcements:changed', h)

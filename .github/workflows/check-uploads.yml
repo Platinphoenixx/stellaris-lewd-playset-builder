@@ -2,7 +2,7 @@
 # the LoversLab Stellaris category's listing and the Workshop items' update dates; the catalog itself is not changed).
 # Writes catalog/uploads.json, which the app (0.5.10+) reads next to the catalog, and keeps one open issue listing what
 # is new for the maintainer, who checks those mods and publishes a new catalog. A failed run (GitHub mails the
-# maintainer) means LoversLab or Steam could not be read for a week.
+# maintainer) means LoversLab or Steam could not be read for a week (repeated once a week while it lasts).
 name: Check for new uploads
 
 on:

@@ -8,7 +8,7 @@
 // catalog: a mod uploaded again after the catalog's date says so ("New upload, not checked yet"), and the installer takes
 // the new file when the catalog's is gone. New pages in the category that the catalog does not know are listed for the
 // maintainer. LoversLab shows automatic visitors a Cloudflare check at times: then its part keeps the last run's data and
-// `loversLab.error` says why; the workflow fails (a mail to the maintainer) only after a week without a good LoversLab read.
+// `loversLab.error` says why; the workflow fails (a mail to the maintainer) after a week without a good read, then once a week while it lasts.
 //
 //   node catalog/check-uploads.mjs [--out=<file>] [--html=<listing.html>,…]   (--html: read saved listing pages instead)
 
@@ -156,8 +156,12 @@ if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.GITHUB_OUTPUT, `changed
 if (lines.length) writeFileSync(arg("news") ?? "uploads-news.md", lines.join("\n") + "\n");
 console.log(`${Object.keys(result.uploads).length} mods with a new upload (${fresh.length} new since the last run), ${result.newPages.length} pages the catalog does not know${result.loversLab.error ? ` – LoversLab: ${result.loversLab.error}` : ""}${result.steam.error ? ` – Steam: ${result.steam.error}` : ""}`);
 
-// a mail to the maintainer (a failed run) only when a source has failed for a week without a good read in between
-const stale = (s) => !!s?.failingSince && Date.now() - Date.parse(s.failingSince) > 7 * 86400e3;
+// a mail to the maintainer (a failed run) when a source has failed for a week without a good read in between – and then once a
+// week while it lasts, not every day (LoversLab refused GitHub's runners on the first run, 2026-12-15)
+const stale = (s) => {
+  const days = s?.failingSince ? Math.floor((Date.now() - Date.parse(s.failingSince)) / 86400e3) : 0;
+  return days >= 7 && days % 7 === 0;
+};
 if (stale(result.loversLab) || stale(result.steam)) {
   console.error(`not read for a week: ${[stale(result.loversLab) && `LoversLab (${result.loversLab.error})`, stale(result.steam) && `Steam (${result.steam.error})`].filter(Boolean).join(", ")}`);
   process.exitCode = 1;

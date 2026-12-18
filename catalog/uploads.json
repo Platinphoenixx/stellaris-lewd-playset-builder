@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-17T13:31:37Z",
+ "checked": "2026-12-18T13:03:57Z",
  "catalog": "2026-12-15T13:24:40.564Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-17T13:31:37Z"
+  "lastOk": "2026-12-18T13:03:57Z"
  },
  "uploads": {
   "ws:2389589691": {
@@ -14,10 +14,25 @@
    "date": "2026-12-17T01:20:39Z",
    "title": "Ancient Empire 2.3 [Stellaris 4.6]"
   },
+  "ws:2409276081": {
+   "site": "workshop",
+   "date": "2026-12-18T01:12:58Z",
+   "title": "! Universal Game Rules Patch"
+  },
+  "ws:2466607238": {
+   "site": "workshop",
+   "date": "2026-12-17T13:40:52Z",
+   "title": "! Core Framework of Kasako"
+  },
   "ws:2994821528": {
    "site": "workshop",
-   "date": "2026-12-15T23:44:02Z",
+   "date": "2026-12-17T18:35:25Z",
    "title": "Expanded Mods Base"
+  },
+  "ws:3706385523": {
+   "site": "workshop",
+   "date": "2026-12-17T19:23:15Z",
+   "title": "Extra Events 4.5 Continued"
   },
   "ws:3834538543": {
    "site": "workshop",

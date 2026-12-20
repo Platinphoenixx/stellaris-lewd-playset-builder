@@ -1,14 +1,19 @@
 {
- "checked": "2026-12-19T12:34:58Z",
+ "checked": "2026-12-20T12:39:58Z",
  "catalog": "2026-12-15T13:24:40.564Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-19T12:34:58Z"
+  "lastOk": "2026-12-20T12:39:58Z"
  },
  "uploads": {
+  "ws:1121692237": {
+   "site": "workshop",
+   "date": "2026-12-20T08:50:27Z",
+   "title": "Gigastructural Engineering & More (4.6)"
+  },
   "ws:1887282318": {
    "site": "workshop",
    "date": "2026-12-18T13:19:41Z",
@@ -19,6 +24,11 @@
    "date": "2026-12-18T15:29:18Z",
    "title": "Real Space - Ships in Scaling"
   },
+  "ws:2178603631": {
+   "site": "workshop",
+   "date": "2026-12-20T12:06:15Z",
+   "title": "Acquisition of Technology"
+  },
   "ws:2389589691": {
    "site": "workshop",
    "date": "2026-12-17T01:20:39Z",
@@ -26,8 +36,13 @@
   },
   "ws:2409276081": {
    "site": "workshop",
-   "date": "2026-12-19T12:04:07Z",
+   "date": "2026-12-20T11:43:21Z",
    "title": "! Universal Game Rules Patch"
+  },
+  "ws:2411818376": {
+   "site": "workshop",
+   "date": "2026-12-20T12:05:01Z",
+   "title": "! Dark Blue UI Remake"
   },
   "ws:2466607238": {
    "site": "workshop",
@@ -43,6 +58,11 @@
    "site": "workshop",
    "date": "2026-12-19T11:24:23Z",
    "title": "Real Space - New Arcologies"
+  },
+  "ws:3576949303": {
+   "site": "workshop",
+   "date": "2026-12-20T11:10:06Z",
+   "title": "BPVR - Compatibility Patch"
   },
   "ws:3706385523": {
    "site": "workshop",

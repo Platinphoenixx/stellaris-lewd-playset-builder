@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-20T12:39:58Z",
+ "checked": "2026-12-21T15:51:03Z",
  "catalog": "2026-12-15T13:24:40.564Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-20T12:39:58Z"
+  "lastOk": "2026-12-21T15:51:03Z"
  },
  "uploads": {
   "ws:1121692237": {
@@ -36,7 +36,7 @@
   },
   "ws:2409276081": {
    "site": "workshop",
-   "date": "2026-12-20T11:43:21Z",
+   "date": "2026-12-20T14:28:24Z",
    "title": "! Universal Game Rules Patch"
   },
   "ws:2411818376": {
@@ -46,12 +46,22 @@
   },
   "ws:2466607238": {
    "site": "workshop",
-   "date": "2026-12-17T13:40:52Z",
+   "date": "2026-12-20T14:56:45Z",
    "title": "! Core Framework of Kasako"
+  },
+  "ws:2475302050": {
+   "site": "workshop",
+   "date": "2026-12-20T14:27:07Z",
+   "title": "! Better Performance & Utilities"
+  },
+  "ws:2641256974": {
+   "site": "workshop",
+   "date": "2026-12-21T10:05:51Z",
+   "title": "! Dark Blue UI Universal Patch"
   },
   "ws:2994821528": {
    "site": "workshop",
-   "date": "2026-12-17T18:35:25Z",
+   "date": "2026-12-21T06:46:59Z",
    "title": "Expanded Mods Base"
   },
   "ws:3082164342": {

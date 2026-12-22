@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-15T13:24:40.564Z",
+ "generatedAt": "2026-12-22T23:56:55.229Z",
  "minAppVersion": "0.5.0",
  "game": {
   "version": "4.6.2",
@@ -126,14 +126,19 @@
     "https://static.loverslab.com/screenshots/monthly_2019_09/Spiecies.png.b5cf72ea42935a7c6cf8ef270c7035af.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2019-09-21, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/10389-trials-in-tainted-space-tits-portrait-mod-wip/",
       "text": "No game version on the LoversLab page; last updated 2019-09-21, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (Ausar, Dzaan, Gryvain, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -264,14 +269,19 @@
     "https://static.loverslab.com/screenshots/monthly_2019_12/20191201213548_1.jpg.f6425a89af6a80eda4fb7ba48684fb24.jpg"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2019-12-01, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/11148-asielra-species-pack/",
       "text": "No game version on the LoversLab page; last updated 2019-12-01, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (Demons) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -403,8 +413,8 @@
     "https://static.loverslab.com/screenshots/monthly_2020_01/547890067_LennyFAce.jpg.db057602d74be5913532a3a8fa299612.jpg"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.1.2.",
+    "kind": "replaced",
+    "note": "Its portraits do not appear in the game any more; Lewd Arachnids - Portrait Update (Machine Age Compatibility) has them in the current form.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -413,11 +423,17 @@
       "text": "No game version on the LoversLab page; last updated 2021-11-12, before the 4.5 release."
      },
      {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (Arachnid, arachnid) are listed only in the species class, which the game no longer reads; they need portrait sets."
+     },
+     {
       "kind": "launch-test",
       "date": "2026-12-05",
       "text": "Started with game 4.6.1: reached the main menu, 63 new error.log lines."
      }
-    ]
+    ],
+    "use": "ll:39718"
    },
    "relations": [],
    "thread": {
@@ -663,14 +679,19 @@
     "https://static.loverslab.com/screenshots/monthly_2020_02/Screenshot_25.png.b7ac45e5507698ff09177a3e7eed2c46.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2020-02-23, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads. Its species is what it is about.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/11881-bimbos-in-space/",
       "text": "No game version on the LoversLab page; last updated 2020-02-23, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (bimbo, bimboalt) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -818,13 +839,18 @@
    ],
    "verdict": {
     "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2021-11-22, before the 4.5 release.",
+    "note": "Its portraits appear only together with Copious Cocks fix (the game no longer reads the old form they are listed in).",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/12097-copious-cocks/",
       "text": "No game version on the LoversLab page; last updated 2021-11-22, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (cc_synth_aeromorph, cc_synth_marine, cc_synth_protogen, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "static-check",
@@ -837,7 +863,13 @@
      }
     ]
    },
-   "relations": [],
+   "relations": [
+    {
+     "type": "recommends",
+     "target": "ll:52109",
+     "note": "Without it none of the portraits appear in the game."
+    }
+   ],
    "thread": {
     "checked": "2026-11-17",
     "pages": 1,
@@ -1434,8 +1466,8 @@
     "https://static.loverslab.com/screenshots/monthly_2022_03/655811960_6.png.080cb91f9dbae75d0970efe47440b86b.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "The LoversLab page names Stellaris 3.3, not 4.5; last updated 2022-03-18.",
+    "kind": "replaced",
+    "note": "Its portraits do not appear in the game any more; Stellaris: Gynoids - Portrait Update (Machine Age Compatibility) has them in the current form.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -1444,11 +1476,17 @@
       "text": "The LoversLab page names Stellaris 3.3, not 4.5; last updated 2022-03-18."
      },
      {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (gynoid) are listed only in the species class, which the game no longer reads; they need portrait sets."
+     },
+     {
       "kind": "launch-test",
       "date": "2026-12-05",
       "text": "Started with game 4.6.1: reached the main menu, 55 new error.log lines."
      }
-    ]
+    ],
+    "use": "ll:38678"
    },
    "relations": [],
    "thread": {
@@ -1849,14 +1887,19 @@
     "https://static.loverslab.com/screenshots/monthly_2021_04/666.JPG.7b2c9b3a2e25a4325fcdd0aabfedef24.JPG"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.0.*.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/12844-animated-portrait/",
       "text": "No game version on the LoversLab page; last updated 2021-04-22, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (ZS_futa, ZS_bust, ZS_bust2, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -2286,13 +2329,18 @@
    ],
    "verdict": {
     "kind": "check",
-    "note": "Declares 3.4.*.",
+    "note": "Declares 3.4.*. Some of its portraits (2) do not appear in the game any more: they are listed in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/12955-situational-nudity/",
       "text": "No game version on the LoversLab page; last updated 2022-09-12, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (pre_nec9, pre_nec15) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "static-check",
@@ -4436,14 +4484,19 @@
     "https://static.loverslab.com/screenshots/monthly_2021_02/20210222231834_1.jpg.015ab6777954eddb1d0734c25e9d9a26.jpg"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2021-02-23, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/15741-preds-in-space/",
       "text": "No game version on the LoversLab page; last updated 2021-02-23, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (vore, unbirth, tight, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -4721,14 +4774,19 @@
     "https://static.loverslab.com/screenshots/monthly_2021_12/Welcome.png.b9390cf1ae491754b867f29b19a3fd75.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.4.5.",
+    "kind": "replaced",
+    "note": "Its portraits do not appear in the game any more; Robophilia - 4.3 has them in the current form.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/16211-robophilia/",
       "text": "No game version on the LoversLab page; last updated 2022-07-31, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (pre_nec9, pre_nec15, HentaiFrame, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "static-check",
@@ -4739,7 +4797,8 @@
       "date": "2026-12-05",
       "text": "Started with game 4.6.1: reached the main menu, 1010 new error.log lines."
      }
-    ]
+    ],
+    "use": "ll:47760"
    },
    "relations": [],
    "thread": {
@@ -5200,14 +5259,19 @@
     "https://static.loverslab.com/screenshots/monthly_2021_08/SS01.png.ed2b22230a2f37957164d36cfaa0a87b.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2023-07-07, before the 4.5 release.",
+    "kind": "replaced",
+    "note": "Its portraits do not appear in the game any more; Vanilla Framework Continued has them in the current form.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/16366-stellaris-vanilla-framework/",
       "text": "No game version on the LoversLab page; last updated 2023-07-07, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (VFswarm, EXD, VFAI, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "static-check",
@@ -5218,7 +5282,8 @@
       "date": "2026-12-05",
       "text": "Started with game 4.6.1: reached the main menu, 10733 new error.log lines."
      }
-    ]
+    ],
+    "use": "ll:31244"
    },
    "relations": [
     {
@@ -6232,11 +6297,6 @@
     "file": "948388479_VanillaFramework2.0.5d.zip",
     "size": "180.26 MB / June 17, 2023"
    },
-   "olderThan": {
-    "mod": "ll:8719",
-    "kind": "addon",
-    "note": "Written for Lustful Void before its 0.8.0 rework (last updated 2023-07-07); LV's jobs, buildings and species handling changed since."
-   },
    "tags": [
     "adds-events",
     "adds-portraits",
@@ -6600,14 +6660,19 @@
     "https://static.loverslab.com/screenshots/monthly_2021_02/2.jpg.09725e068bb434825927017beb1c8e5d.jpg"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2021-02-21, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/16427-tsars-animated-dryad-portraits-by-tsar-cube/",
       "text": "No game version on the LoversLab page; last updated 2021-02-21, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (dryad) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -7248,14 +7313,19 @@
     "https://static.loverslab.com/screenshots/monthly_2021_03/603977801_monstergirl2.png.5f86b1546ddd0b2ed98cb08bee637c19.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 2.8.1.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/16940-monster_girl-potrait-mod/",
       "text": "No game version on the LoversLab page; last updated 2021-04-30, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (MonsterGirl) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -7904,8 +7974,8 @@
     "https://static.loverslab.com/screenshots/monthly_2021_04/thumbnail.png.2e2b6469f6f7592ebee7df172e881379.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "The LoversLab page names Stellaris 3.0, not 4.5; last updated 2021-04-25.",
+    "kind": "replaced",
+    "note": "Its portraits do not appear in the game any more; Galactic Succubi REUPLOAD - The Machine Age update has them in the current form.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -7914,11 +7984,17 @@
       "text": "The LoversLab page names Stellaris 3.0, not 4.5; last updated 2021-04-25."
      },
      {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (succubi) are listed only in the species class, which the game no longer reads; they need portrait sets."
+     },
+     {
       "kind": "launch-test",
       "date": "2026-12-05",
       "text": "Started with game 4.6.1: reached the main menu, 144 new error.log lines."
      }
-    ]
+    ],
+    "use": "ll:38630"
    },
    "relations": [],
    "thread": {
@@ -8547,14 +8623,19 @@
     "https://static.loverslab.com/screenshots/monthly_2021_07/1425322271_Slave02.jpg.f8e1e9593833d33ce8c8f82350c398dc.jpg"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2021-07-12, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/18296-space-amazone-specie-3-optional-species/",
       "text": "No game version on the LoversLab page; last updated 2021-07-12, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (Spacegirl_) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -9182,14 +9263,19 @@
     "https://static.loverslab.com/screenshots/monthly_2021_07/55.png.d2fcf2518b3112ba4f2eb310b75ab57a.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 2.7.*.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/18559-stellaris-human-femboy-portraits-expansion-pack/",
       "text": "No game version on the LoversLab page; last updated 2021-07-30, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (HumanFemboy) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -9965,13 +10051,18 @@
    ],
    "verdict": {
     "kind": "broken",
-    "note": "Declares 3.1. The game crashed with it (launch test 2026-12-05).",
+    "note": "Declares 3.1. Some of its portraits (1) do not appear in the game any more: they are listed in a form the game no longer reads. The game crashed with it (launch test 2026-12-05).",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/19818-starchilds-lv-expansion-wip/",
       "text": "No game version on the LoversLab page; last updated 2022-05-27, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (equine_futa_) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -10753,13 +10844,18 @@
    ],
    "verdict": {
     "kind": "check",
-    "note": "The LoversLab page names Stellaris 3.2, not 4.5; last updated 2023-01-07.",
+    "note": "The LoversLab page names Stellaris 3.2, not 4.5; last updated 2023-01-07. Some of its portraits (145) do not appear in the game any more: they are listed in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/19920-se-portraits-patches-fixes/",
       "text": "The LoversLab page names Stellaris 3.2, not 4.5; last updated 2023-01-07."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (angels, humanoid_angels, fallen_angels, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -11606,14 +11702,19 @@
     "https://static.loverslab.com/screenshots/monthly_2021_12/Untitled.png.7901adbac28f127cf4cbc95bc317c33d.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.*.*.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/20254-stellaris-gynoids-robophilia/",
       "text": "No game version on the LoversLab page; last updated 2021-12-13, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (gynoid) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -11758,14 +11859,19 @@
     "https://static.loverslab.com/screenshots/monthly_2022_07/screenshot9.PNG.f9f19116a67d69ac4add79bbaef2dc83.PNG"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2022-07-26, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/20535-autsmos-portraits/",
       "text": "No game version on the LoversLab page; last updated 2022-07-26, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (ruby, weiss, blake, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -12221,14 +12327,19 @@
     "https://static.loverslab.com/screenshots/monthly_2022_02/e811d371fc308f8f7051b5a24b127d02.png.7a626aa1aa106a1ef0360f9940211b9a.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.2.2.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/20963-tsundes-species-mods/",
       "text": "No game version on the LoversLab page; last updated 2022-03-16, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (FutaSharks) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -12352,14 +12463,19 @@
     }
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.2.2. For 4.5.4: Portrait pack last updated 2022 (3.4); portrait mods made before 3.12 need new portrait set files.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "support-thread",
       "url": "https://www.loverslab.com/files/file/21124-x/",
       "text": "Portrait pack last updated 2022 (3.4); portrait mods made before 3.12 need new portrait set files."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (garachnid, larachnid, gfсentaur, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -12962,14 +13078,19 @@
     "https://static.loverslab.com/screenshots/monthly_2022_12/5.png.121098c87b06b690add808a4a66ba6df.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2022-12-21, before the 4.5 release.",
+    "kind": "replaced",
+    "note": "Its portraits do not appear in the game any more; Lewd Galaxy Fixed has them in the current form.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/22069-lewd-galaxy/",
       "text": "No game version on the LoversLab page; last updated 2022-12-21, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (Aeldarii, Quarian, yautja, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "static-check",
@@ -12980,7 +13101,8 @@
       "date": "2026-12-12",
       "text": "Started with game 4.6.2: reached the main menu, 1810 new error.log lines."
      }
-    ]
+    ],
+    "use": "ll:36180"
    },
    "relations": [],
    "match": {
@@ -17275,14 +17397,19 @@
     "https://static.loverslab.com/screenshots/monthly_2023_05/P4.png.0f42cc25ba8320a86ce355732b3b4a82.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.7.*.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/26997-portrait-modseductive-dragon-females/",
       "text": "No game version on the LoversLab page; last updated 2023-05-17, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (StableDraPortraits, StableElfPortraits) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -17664,14 +17791,19 @@
     "https://static.loverslab.com/screenshots/monthly_2023_05/GovernorFiji5.png.9644286563aa216e9052be4483133d1d.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.8.*.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/27324-fijis-lewdloader/",
       "text": "No game version on the LoversLab page; last updated 2023-06-01, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (Aphelion, Celestia) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -17941,14 +18073,19 @@
     "https://static.loverslab.com/screenshots/monthly_2023_07/444.png.9669f6a98c8ab745603edb1c23d6baf1.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.*.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/27886-portrait-modkemono-canid-male-portraits/",
       "text": "No game version on the LoversLab page; last updated 2023-07-06, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (malekemono) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -20011,14 +20148,19 @@
     "https://static.loverslab.com/screenshots/monthly_2023_11/Screenshot2023-11-23224116.png.29ac09b9be088b08012163c79a004ab3.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.10.1.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/30467-stellaris-vanillaframeworkportraits/",
       "text": "No game version on the LoversLab page; last updated 2023-12-03, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (VFswarm, EXD, VFAI, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "static-check",
@@ -20207,14 +20349,19 @@
     "https://static.loverslab.com/screenshots/monthly_2023_11/2.png.9f4599bfe637d8b137e353467bcd8e12.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2023-11-26, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/30530-pornhub-race/",
       "text": "No game version on the LoversLab page; last updated 2023-11-26, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (Pornhub) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -21179,14 +21326,19 @@
     "https://www.loverslab.com/uploads/monthly_2023_12/Caprice.png.042e854b6c0cd56c58687d1f5fab976b.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2023-12-06, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/30707-istipper-girl-mod-pack-1/",
       "text": "No game version on the LoversLab page; last updated 2023-12-06, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (Aislin, Andreina, AnieDarling, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -22358,8 +22510,8 @@
     "https://static.loverslab.com/screenshots/monthly_2024_01/modportrait3.png.97a615c8045b8e28db7f9266cd5075c6.png"
    ],
    "verdict": {
-    "kind": "dead",
-    "note": "The title says the mod is no longer meant to be used (\"LoL AI Portraits (abandoned)\").",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -22368,8 +22520,9 @@
       "text": "No game version on the LoversLab page; last updated 2024-01-18, before the 4.5 release."
      },
      {
-      "kind": "description",
-      "text": "The title says the mod is no longer meant to be used (\"LoL AI Portraits (abandoned)\")."
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (lol) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -22658,14 +22811,19 @@
     "https://static.loverslab.com/screenshots/monthly_2024_01/previw.PNG.d4a69619df3f6ce43d098758a6e2eeae.PNG"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.10.*.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/31550-sexy-bow-xenos-2/",
       "text": "No game version on the LoversLab page; last updated 2024-01-21, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (thiccwoman) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -24776,7 +24934,6 @@
    "name": "Lewd Galaxy Fixed",
    "lewd": true,
    "categories": [
-    "patch",
     "portraits"
    ],
    "summary": "A fix for Lewd Galaxy to work with Stellaris 3.12.5 I'm willing to add more images to the mod but that would require you to do the work of making them into .dds files with cleared background and whatever other stellaris-specific requirements exist.",
@@ -24814,7 +24971,7 @@
    },
    "relations": [
     {
-     "type": "patches",
+     "type": "continues",
      "target": "ll:22069",
      "note": "From the description (high confidence).",
      "evidence": {
@@ -26705,7 +26862,6 @@
    "name": "Lewd Xenos - Portrait Update (Machine Age Compatibility)",
    "lewd": true,
    "categories": [
-    "patch",
     "portraits",
     "species"
    ],
@@ -26747,7 +26903,7 @@
    },
    "relations": [
     {
-     "type": "patches",
+     "type": "continues",
      "target": "ll:8216",
      "note": "From the description (high confidence).",
      "evidence": {
@@ -26863,7 +27019,6 @@
    "name": "Stellaris: Gynoids - Portrait Update (Machine Age Compatibility)",
    "lewd": true,
    "categories": [
-    "patch",
     "portraits",
     "species"
    ],
@@ -26905,7 +27060,7 @@
    },
    "relations": [
     {
-     "type": "patches",
+     "type": "continues",
      "target": "ll:12582",
      "note": "From the description (high confidence).",
      "evidence": {
@@ -27563,13 +27718,18 @@
    ],
    "verdict": {
     "kind": "check",
-    "note": "Declares v4.5.*.",
-    "checked": "2026-12-05",
+    "note": "Declares v4.5.*. 22 pictures its portraits name are missing (some clothes and hair styles), in the upload of 2026-10-24.",
+    "checked": "2026-12-23",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/39020-se-human-2-updated/",
       "text": "No game version on the LoversLab page; last updated 2026-10-24."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-23",
+      "text": "Upload of 2026-10-24 read: 22 textures named in the portrait selectors are in neither the mod nor the game (clothes and hair; one path contains a tab character)."
      },
      {
       "kind": "launch-test",
@@ -28038,7 +28198,6 @@
    "name": "Lewd Arachnids - Portrait Update (Machine Age Compatibility)",
    "lewd": true,
    "categories": [
-    "patch",
     "portraits"
    ],
    "summary": "This is a reupload and update of the original Lewd Arachnids mod created by AlexJankins.",
@@ -28079,7 +28238,7 @@
    },
    "relations": [
     {
-     "type": "patches",
+     "type": "continues",
      "target": "ll:11486",
      "note": "From the description (high confidence).",
      "evidence": {
@@ -30192,13 +30351,18 @@
    ],
    "verdict": {
     "kind": "check",
-    "note": "No game version declared. For 4.5.4: Marked 'ON REWORK' by the author (2026-02); support on the author's Discord.",
-    "checked": "2026-12-05",
+    "note": "No game version declared. For 4.5.4: Marked 'ON REWORK' by the author (2026-02); support on the author's Discord. V1.6.0: its species class is defined in seven files, one portrait (host_0140) has no picture.",
+    "checked": "2026-12-23",
     "evidence": [
      {
       "kind": "support-thread",
       "url": "https://www.loverslab.com/files/file/41508-x/",
       "text": "Marked 'ON REWORK' by the author (2026-02); support on the author's Discord."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-23",
+      "text": "V1.6.0 read: APO_PAR is defined in 7 species class files, the portrait sets hold species class keys (\"Unexpected token\" at the start), host_0140.dds is misnamed host_0140.dds.png, the room selector lacks its last closing brace."
      },
      {
       "kind": "launch-test",
@@ -30578,14 +30742,19 @@
     "https://static.loverslab.com/screenshots/cc2cece35372c112e0e0f69dfe5e9d11-titlecard.jpg"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2020-04-14, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/4163-stellaris-kagami-species/",
       "text": "No game version on the LoversLab page; last updated 2020-04-14, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (kagami) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -39433,8 +39602,8 @@
     "https://www.loverslab.com/uploads/monthly_2018_03/Capture1.5.thumb.JPG.af862fe1ad49aaf2efbddb30f0286b54.JPG"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "The LoversLab page names Stellaris 3.0, not 4.5; last updated 2021-06-03.",
+    "kind": "replaced",
+    "note": "Its portraits do not appear in the game any more; Stellaris Sexy Xenos (SSX) Reupload - Portraits only has them in the current form.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -39443,11 +39612,17 @@
       "text": "The LoversLab page names Stellaris 3.0, not 4.5; last updated 2021-06-03."
      },
      {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (meowmeowxeno, catgirl, comet, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
+     },
+     {
       "kind": "launch-test",
       "date": "2026-12-05",
       "text": "Started with game 4.6.1: reached the main menu, 74 new error.log lines."
      }
-    ]
+    ],
+    "use": "ll:38631"
    },
    "relations": [],
    "thread": {
@@ -39917,14 +40092,19 @@
     "https://static.loverslab.com/screenshots/monthly_2018_01/5a52cfb639a8f_TentacleSwarmPreview.jpg.e4bcbe79851f3a2db677f18985932c3f.jpg"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2018-10-31, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads. It also redefines the game's robot and machine classes in their form of 2018, and the game logs 5,980 new error lines with it.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/5079-stellaris-make-space-sexy-again/",
       "text": "No game version on the LoversLab page; last updated 2018-10-31, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (sexbot_humanoid_01, ten01) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -42935,13 +43115,18 @@
    ],
    "verdict": {
     "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2019-04-04, before the 4.5 release.",
+    "note": "No game version on the LoversLab page; last updated 2019-04-04, before the 4.5 release. Some of its portraits (1) do not appear in the game any more: they are listed in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/5863-stellaristhe-galaxy-is-a-dark-place/",
       "text": "No game version on the LoversLab page; last updated 2019-04-04, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (beast) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -43105,14 +43290,19 @@
     "https://www.loverslab.com/uploads/monthly_2020_04/sexy_05.png.57e7dd44fb69867df211348095fb2c06.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 2.6.*.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/5873-stellaris-tons-of-tits/",
       "text": "The LoversLab page names Stellaris 2.6, not 4.5; last updated 2020-04-06."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (sexy_a, sexy_b, sexy_c, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "static-check",
@@ -43480,14 +43670,19 @@
     "https://static.loverslab.com/screenshots/monthly_2018_05/Screnshot8.jpg.a0977299751f4b4c8ebfa7754ca5b700.jpg"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2018-07-25, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/5946-stellaris-tsars-animated-dryad-portraits/",
       "text": "No game version on the LoversLab page; last updated 2018-07-25, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (dryad) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -43648,14 +43843,19 @@
     "https://i.imgur.com/undhctX.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 2.1.*.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/6299-stellar-lewds/",
       "text": "No game version on the LoversLab page; last updated 2018-07-02, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (slime_01, avian_01) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -44448,8 +44648,8 @@
     }
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.0.2. For 4.5.4: Portrait pack last updated 2021; portrait mods made before 3.12 need new portrait set files.",
+    "kind": "replaced",
+    "note": "Its portraits do not appear in the game any more; Lewd Xenos - Portrait Update (Machine Age Compatibility) has them in the current form.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -44458,11 +44658,17 @@
       "text": "Portrait pack last updated 2021; portrait mods made before 3.12 need new portrait set files."
      },
      {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (viera, notsofutadraenei, lewd_kaldorei, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
+     },
+     {
       "kind": "launch-test",
       "date": "2026-12-05",
       "text": "Started with game 4.6.1: reached the main menu, 24 new error.log lines."
      }
-    ]
+    ],
+    "use": "ll:38649"
    },
    "relations": [
     {
@@ -45797,12 +46003,23 @@
    },
    "verdict": {
     "kind": "check",
-    "note": "No game version declared. For 4.5.4: LV add-on declaring 2.8; check whether LV 0.8.0.2 still ships it.",
-    "checked": "2026-12-05",
+    "note": "LV add-on that declares 2.8. A player reports that the game crashes when \"Cities and Rooms\" is opened in the empire editor; not confirmed yet. The mod falls back to a picture it does not bring (command2_room – it comes with the Immersive Stellaris Collection).",
+    "checked": "2026-12-23",
     "evidence": [
      {
       "kind": "comment",
       "text": "LV add-on declaring 2.8; check whether LV 0.8.0.2 still ships it."
+     },
+     {
+      "kind": "comment",
+      "url": "https://github.com/Platinphoenixx/stellaris-lewd-playset-builder/issues/2",
+      "date": "2026-12-22",
+      "text": "Reported on GitHub: crash to desktop when opening \"Cities and Rooms\" in the empire editor (Stellaris 4.6.2), no error.log line before it."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-23",
+      "text": "Files read: the default room \"command2_room\" is neither in the mod nor in the game; the Immersive Stellaris Collection has a picture of that name."
      },
      {
       "kind": "launch-test",
@@ -45964,14 +46181,19 @@
     "https://www.loverslab.com/uploads/monthly_2019_06/Header.png.bd03431a0a9b76c156f8ba494055c146.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2019-06-21, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/8902-smutty-space-ponies/",
       "text": "No game version on the LoversLab page; last updated 2019-06-21, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (unitedpony, earth, pegasus, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -46450,14 +46672,19 @@
     "https://static.loverslab.com/screenshots/monthly_2019_07/takahashi.png.6cd112843234b5114222412712c69bb9.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "Declares 2.6.2.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/9491-hentai-game-portrait-mod/",
       "text": "No game version on the LoversLab page; last updated 2021-01-18, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (bishop, derauea, eiyuusenki, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -46629,8 +46856,8 @@
     "https://static.loverslab.com/screenshots/monthly_2019_07/Screenshot_3.png.ad5f17acf06748ae6903c680fb271969.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2019-07-07, before the 4.5 release.",
+    "kind": "replaced",
+    "note": "Its portraits do not appear in the game any more; Sluts of the Galaxy Updated has them in the current form.",
     "checked": "2026-12-05",
     "evidence": [
      {
@@ -46639,11 +46866,17 @@
       "text": "No game version on the LoversLab page; last updated 2019-07-07, before the 4.5 release."
      },
      {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (slut, slutNOCLIP, slutCUSTOM1) are listed only in the species class, which the game no longer reads; they need portrait sets."
+     },
+     {
       "kind": "launch-test",
       "date": "2026-12-05",
       "text": "Started with game 4.6.1: reached the main menu, 107 new error.log lines."
      }
-    ]
+    ],
+    "use": "ll:38245"
    },
    "relations": [],
    "thread": {
@@ -46757,14 +46990,19 @@
     "https://www.loverslab.com/uploads/monthly_2019_07/950583146_XenoHeader.png.3c9940cdd33d62f95efc00c96ba22d44.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2019-12-01, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/9602-xenophilia/",
       "text": "No game version on the LoversLab page; last updated 2019-12-01, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (bovine, horse, snake, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -46897,14 +47135,19 @@
     "https://static.loverslab.com/screenshots/monthly_2019_07/granblue.png.c3915aa0b7b40738a3cbd1c358b411bc.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2019-07-06, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/9621-mobile-game-portrait-mod-sfw-ish/",
       "text": "No game version on the LoversLab page; last updated 2019-07-06, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (azurlane, destinychild, fireemblem, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -47763,13 +48006,18 @@
    ],
    "verdict": {
     "kind": "check",
-    "note": "Declares 2.8.1.",
+    "note": "Declares 2.8.1. Some of its portraits (2) do not appear in the game any more: they are listed in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/9666-wild-lascivity/",
       "text": "No game version on the LoversLab page; last updated 2020-12-26, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (exd1_zinara_fem_01, exd4_zinara_fem_01) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -48223,14 +48471,19 @@
     "https://static.loverslab.com/screenshots/monthly_2019_07/d1-goobot.png.788511e73eb39d8f99e1c8f98341a855.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2019-08-09, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/9853-the-galaxy-is-a-boring-place-if-its-nothing-but-chicks/",
       "text": "No game version on the LoversLab page; last updated 2019-08-09, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (Z-Anglers, Z-Bio_Goo, Z-Haydee_Bio, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -48381,14 +48634,19 @@
     "https://static.loverslab.com/screenshots/monthly_2019_08/REPTILES.PNG.2d09a883481e5977734e7539ec1150da.PNG"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2019-08-15, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/9925-lustful-aliens/",
       "text": "No game version on the LoversLab page; last updated 2019-08-15, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (doggo, multicock, horsey, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -48536,14 +48794,19 @@
     "https://static.loverslab.com/screenshots/monthly_2019_08/2.png.0b840f1ad2cac35e04f8221d8293a50d.png"
    ],
    "verdict": {
-    "kind": "check",
-    "note": "No game version on the LoversLab page; last updated 2020-01-14, before the 4.5 release.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://www.loverslab.com/files/file/9986-sexy-male-xenos-wip/",
       "text": "No game version on the LoversLab page; last updated 2020-01-14, before the 4.5 release."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (latexants, dragons, demons) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "static-check",
@@ -48963,11 +49226,6 @@
       "size": "6.06 MB / January 14, 2020"
      }
     ]
-   },
-   "olderThan": {
-    "mod": "ll:8719",
-    "kind": "addon",
-    "note": "Written for Lustful Void before its 0.8.0 rework (last updated 2020-01-14); LV's jobs, buildings and species handling changed since."
    },
    "tags": [
     "adds-buildings",
@@ -80359,6 +80617,11 @@
      },
      {
       "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (imperial, rebel, hutt, …) are listed only in the species class, which the game no longer reads; they need portrait sets."
+     },
+     {
+      "kind": "static-check",
       "text": "Replaces common/achievements.txt, common/ai_budget/00_energy_budget.txt, common/ai_budget/00_food_budget.txt, common/anomalies/02_anomaly_categories.txt, common/armies/00_defense_armies.txt, common/armies/01_assault_armies.txt, common/armies/02_event_armies.txt, common/ascension_perks/00_ascension_perks.txt, common/bombardment_stances/00_bombardment_stances.txt, common/buildings/01_pop_assembly_buildings.txt, common/buildings/02_government_buildings.txt, common/buildings/04_manufacturing_buildings.txt, common/buildings/05_research_buildings.txt, common/buildings/10_deposit_buildings.txt, common/buildings/12_event_buildings.txt, common/buildings/14_branch_office_buildings.txt, common/bypass/00_bypasses.txt, common/colony_types/00_colony_types.txt, common/component_slot_templates/00_component_slots_turrets.txt, common/component_templates/00_utilities.txt, common/component_templates/00_utilities_aux.txt, common/component_templates/00_utilities_roles.txt, common/component_templates/00_weapons_extra_large.txt, common/component_templates/00_weapons_planet_killer.txt, common/component_templates/00_weapons_projectile.txt, common/country_types/00_country_types.txt, common/crisis_levels/00_crisis_levels.txt, common/crisis_objectives/00_crisis_objectives.txt, common/decisions/02_special_decisions.txt, common/decisions/05_ancient_relics_decisions.txt, common/deposits/01_orbital_deposits.txt, common/deposits/07_federations_deposits.txt, common/diplomatic_actions/00_actions.txt, common/districts/02_rural_districts.txt, common/economic_categories/00_common_categories.txt, common/edicts/00_edicts.txt, common/edicts/01_campaigns.txt, common/edicts/02_ambitions.txt, common/espionage_operation_types/operations.txt, common/ethics/00_ethics.txt, common/federation_law_categories/01_categories.txt, common/federation_laws/03_succession_type.txt, common/game_rules/00_rules.txt, common/global_ship_designs/crisis_ship_designs.txt, common/governments/civics/00_civics.txt, common/governments/civics/00_origins.txt, common/governments/civics/03_corporate_civics.txt, common/menace_perks/00_menace_perks.txt, common/planet_classes/00_planet_classes.txt, common/planet_modifiers/00_planet_modifiers.txt, common/policies/00_policies.txt, common/pop_categories/02_other_categories.txt, common/pop_jobs/00_other_jobs.txt, common/pop_jobs/01_ruler_jobs.txt, common/pop_jobs/02_specialist_jobs.txt, common/pop_jobs/04_gestalt_jobs.txt, common/random_names/00_war_names.txt, common/relics/relics.txt, common/resolution_categories/01_resolution_categories_nemesis.txt, common/resolutions/00_resolutions.txt, common/scripted_effects/01_start_of_game_effects.txt, common/scripted_triggers/00_scripted_triggers.txt, common/scripted_triggers/01_scripted_triggers_buildings.txt, common/scripted_triggers/01_scripted_triggers_planet_killers.txt, common/section_templates/generic_ships.txt, common/section_templates/starbase.txt, common/ship_sizes/02_event_ships.txt, common/solar_system_initializers/prescripted_species_systems.txt, common/solar_system_initializers/sol_initializers.txt, common/solar_system_initializers/special_system_initializers.txt, common/special_projects/00_projects_3.txt, common/special_projects/00_projects_nemesis.txt, common/starbase_buildings/00_starbase_buildings.txt, common/static_modifiers/08_static_modifiers_megacorp.txt, common/technology/00_apocalypse_tech.txt, common/technology/00_phys_weapon_tech.txt, common/technology/00_soc_tech.txt, common/war_goals/00_war_goals.txt, common/war_goals/02_event_war_goals.txt, events/anomaly_events_1.txt, events/anomaly_events_4.txt, events/colony_events_3.txt, events/crisis_events_1.txt, events/crisis_events_3.txt, events/first_contact_events.txt, events/game_start.txt, events/necroids_events_2.txt, events/nemesis_crisis_endgame.txt, events/pirate_events.txt, events/utopia_on_action_events.txt, events/utopia_shroud_events.txt with an older copy that lacks 672 things the game added since 4.0 (achievement_made_a_friend_today, achievement_mildly_possessed, achievement_the_end, achievement_master_of_the_shroud, …); the app's merge patch puts them back."
      },
      {
@@ -87904,14 +88167,19 @@
    },
    "updated": "2020-11-21",
    "verdict": {
-    "kind": "check",
-    "note": "Declares 2.8.*. Not offered: only among the maintainer's other installed mods (or found through one), and not made for the current game generation.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads. Not offered: only among the maintainer's other installed mods (or found through one), and not made for the current game generation.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2293887360",
       "text": "Installed, not in the base playset; declares 2.8.*."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (angels, fallen_angels) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",
@@ -123439,14 +123707,19 @@
    },
    "updated": "2023-04-12",
    "verdict": {
-    "kind": "check",
-    "note": "Declares 3.7.4. Not offered: only among the maintainer's other installed mods (or found through one), and not made for the current game generation.",
+    "kind": "broken",
+    "note": "Its portraits do not appear in the game any more: it was made for an older Stellaris and lists them in a form the game no longer reads. Not offered: only among the maintainer's other installed mods (or found through one), and not made for the current game generation.",
     "checked": "2026-12-05",
     "evidence": [
      {
       "kind": "description",
       "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2961558677",
       "text": "Installed, not in the base playset; declares 3.7.4."
+     },
+     {
+      "kind": "static-check",
+      "date": "2026-12-22",
+      "text": "Its portraits (UNE) are listed only in the species class, which the game no longer reads; they need portrait sets."
      },
      {
       "kind": "launch-test",

@@ -1,17 +1,22 @@
 {
- "checked": "2026-12-21T15:51:03Z",
+ "checked": "2026-12-22T14:24:21Z",
  "catalog": "2026-12-15T13:24:40.564Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-21T15:51:03Z"
+  "lastOk": "2026-12-22T14:24:21Z"
  },
  "uploads": {
+  "ws:1100284147": {
+   "site": "workshop",
+   "date": "2026-12-22T06:04:12Z",
+   "title": "Ethics and Civics Classic 4.6 (Absolute Mechanics WIP)"
+  },
   "ws:1121692237": {
    "site": "workshop",
-   "date": "2026-12-20T08:50:27Z",
+   "date": "2026-12-22T00:28:27Z",
    "title": "Gigastructural Engineering & More (4.6)"
   },
   "ws:1887282318": {
@@ -36,7 +41,7 @@
   },
   "ws:2409276081": {
    "site": "workshop",
-   "date": "2026-12-20T14:28:24Z",
+   "date": "2026-12-22T09:40:29Z",
    "title": "! Universal Game Rules Patch"
   },
   "ws:2411818376": {

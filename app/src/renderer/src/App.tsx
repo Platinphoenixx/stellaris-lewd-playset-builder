@@ -31,12 +31,14 @@ export function App() {
   useEffect(() => window.api.onCatalogNewer?.(() => setCatalogNewer(true)), [])
   const [scan, setScan] = useState<Scan>()
   const [error, setError] = useState<string>()
-  const rescan = () => window.api.scan().then(setScan)
+  // the scan failed: said with "Try again", and Game & folders still offers the folder choice
+  const [scanError, setScanError] = useState<string>()
+  const rescan = () => window.api.scan().then((s) => { setScan(s); setScanError(undefined) }, (e: Error) => { setScanError(e.message.replace(/^Error invoking remote method '[^']*': (Error: )?/, '')); throw e })
 
   useEffect(() => {
     window.api.getCatalog().then(setCatalog, (e: Error) => setError(e.message))
     void window.api.catalogStatus?.().then((s) => setCatalogNewer(s.newerReady), () => undefined)
-    window.api.scan().then(setScan, (e: Error) => setError(e.message))
+    rescan().catch(() => undefined)
   }, [])
 
   // older than the catalog's version: a note; newer (the game was updated): the warning dialog, very prominent
@@ -69,7 +71,7 @@ export function App() {
   )
   const openFolders = () => { setLibTab('game'); setSection('library') }
   const other = !catalog ? undefined
-    : section === 'library' ? <LibraryView catalog={catalog} scan={scan} tab={libTab} setTab={setLibTab} onRescan={rescan} />
+    : section === 'library' ? <LibraryView catalog={catalog} scan={scan} scanError={scanError} tab={libTab} setTab={setLibTab} onRescan={rescan} />
     : section === 'settings' ? <SettingsView catalog={catalog} scan={scan} blur={blur} setBlur={setBlurKept} openFolders={openFolders} />
     : undefined
 
@@ -99,6 +101,13 @@ export function App() {
       )}
       {catalog && <Announcements catalog={catalog} scan={scan} appVersion={version} />}
       {error && <div className="banner error">{error}</div>}
+      {scanError && (
+        <div className="banner error">
+          The app could not read your game and mods: {scanError}{' '}
+          <button className="btn small" onClick={() => void rescan().catch(() => undefined)}>Try again</button>{' '}
+          {!(section === 'library' && libTab === 'game') && <button className="btn small" onClick={openFolders}>Choose the folders</button>}
+        </div>
+      )}
       {scan && <FolderWarning key={`${scan.game.userDir}|${scan.game.workshopDir}|${scan.game.gameDir}`} game={scan.game} onGameTab={section === 'library' && libTab === 'game'} />}
       {scan && !(section === 'library' && libTab === 'game') && (!scan.game.userDir || !scan.game.gameDir || scan.game.problems.some((p) => p.includes('you chose'))) && (
         <div className="banner warn">
@@ -111,8 +120,8 @@ export function App() {
           ? <WizardView catalog={catalog} scan={scan} onRescan={rescan} initial={hash?.tab === 'wizard' ? hash : undefined}
               section={section} setSection={setSection} other={other} appVersion={version} />
           // without a catalog (it could not be read) the game and its folders still are – the folders may be the reason
-          : error && scan
-            ? <div className="cols" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}><div className="col-main lib-main"><GameView scan={scan} target={scan.game.version?.compat} onRescan={rescan} /></div></div>
+          : error && (scan || scanError)
+            ? <div className="cols" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}><div className="col-main lib-main"><GameView scan={scan} target={scan?.game.version?.compat} onRescan={rescan} /></div></div>
             : <p className="muted" style={{ padding: 30 }}>Loading the catalog…</p>}
       </main>
     </div>

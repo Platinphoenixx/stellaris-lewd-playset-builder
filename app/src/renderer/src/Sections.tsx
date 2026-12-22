@@ -16,7 +16,7 @@ const LIB: { id: LibraryTab; label: string; sub: string }[] = [
   { id: 'game', label: 'Game & folders', sub: 'where the app found what' }
 ]
 
-export function LibraryView({ catalog, scan, tab, setTab, onRescan }: { catalog: Catalog; scan?: Scan; tab: LibraryTab; setTab: (t: LibraryTab) => void; onRescan: () => Promise<void> }) {
+export function LibraryView({ catalog, scan, scanError, tab, setTab, onRescan }: { catalog: Catalog; scan?: Scan; scanError?: string; tab: LibraryTab; setTab: (t: LibraryTab) => void; onRescan: () => Promise<void> }) {
   return (
     <div className="cols" style={{ gridTemplateColumns: '250px minmax(0, 1fr)' }}>
       <nav className="col-side slist" aria-label="Library">
@@ -29,9 +29,9 @@ export function LibraryView({ catalog, scan, tab, setTab, onRescan }: { catalog:
       </nav>
       <div className="col-main lib-main">
         {tab === 'catalog' && <CatalogView catalog={catalog} />}
-        {tab === 'installed' && (scan ? <InstalledView scan={scan} catalog={catalog} /> : <p className="muted">Reading your mods…</p>)}
+        {tab === 'installed' && (scan ? <InstalledView scan={scan} catalog={catalog} /> : <p className="muted">{scanError ? 'Your mods could not be read – see the message above.' : 'Reading your mods…'}</p>)}
         {tab === 'changes' && <GameChangesView catalog={catalog} />}
-        {tab === 'game' && (scan ? <GameView scan={scan} target={catalog.game.compat} onRescan={onRescan} /> : <p className="muted">Looking for the game…</p>)}
+        {tab === 'game' && (scan || scanError ? <GameView scan={scan} target={catalog.game.compat} onRescan={onRescan} /> : <p className="muted">Looking for the game…</p>)}
       </div>
     </div>
   )

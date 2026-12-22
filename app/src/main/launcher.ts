@@ -2,6 +2,7 @@ import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { parseDescriptor, type Descriptor } from '@core/descriptor'
+import { readDescriptor, readModFile } from './modfiles'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import type { InstalledMod, WritePlaysetResult } from '@shared/api'
@@ -90,8 +91,8 @@ export async function writePlayset(dbFile: string, backupDir: string, name: stri
         const steamId = m.id.replace(/^ws:/, '')
         if (m.source !== 'workshop' || !/^\d{6,12}$/.test(steamId) || bySteam.has(steamId) || byDir.has(m.dir.replace(/\\/g, '/').toLowerCase())) continue
         const descFile = join(m.dir, 'descriptor.mod')
-        if (!existsSync(descFile)) continue
-        const text = await readFile(descFile, 'utf8')
+        const { text } = await readModFile(descFile)
+        if (text === undefined) continue
         const d = parseDescriptor(text)
         const regFile = join(dirname(dbFile), 'mod', `ugc_${steamId}.mod`)
         if (!existsSync(regFile)) {
@@ -234,8 +235,8 @@ async function localRegistries(modRoot: string): Promise<Map<string, { file: str
   const out = new Map<string, { file: string; d: Descriptor }>()
   if (!existsSync(modRoot)) return out
   for (const file of (await readdir(modRoot)).filter((f) => f.toLowerCase().endsWith('.mod'))) {
-    const d = parseDescriptor(await readFile(join(modRoot, file), 'utf8'))
-    if (!d.path) continue
+    const d = await readDescriptor(join(modRoot, file))
+    if (!d?.path) continue
     const abs = /^[a-z]:\//i.test(d.path) ? d.path : join(dirname(modRoot), d.path).replace(/\\/g, '/')
     out.set(abs.toLowerCase(), { file, d })
   }

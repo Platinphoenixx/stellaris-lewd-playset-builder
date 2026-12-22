@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { findGame, folderFromChoice } from './game'
+import { findGame, folderFromChoice, scan } from './game'
 
 // folders picked by hand (2026-11-22, a player on Linux / Proton): the folder itself or a known place below it
 describe('folders chosen by the player', () => {
@@ -49,5 +49,26 @@ describe('folders chosen by the player', () => {
       expect(gone.chosen).toBeUndefined()
       expect(gone.problems.some((p) => p.includes('you chose as the Stellaris user folder'))).toBe(true)
     } finally { rmSync(f.root, { recursive: true, force: true }) }
+  })
+})
+
+// a player's scan failed as a whole (LoversLab, 2026-12-21: "EISDIR: illegal operation on a directory, read")
+describe('something unreadable among the mods', () => {
+  it('leaves out a folder called <name>.mod and says so, and reads the rest', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'stlpb-eisdir-'))
+    try {
+      const user = join(root, 'Paradox Interactive', 'Stellaris'), mod = join(user, 'mod'), ws = join(root, '281990'), game = join(root, 'game')
+      mkdirSync(game); writeFileSync(join(game, 'launcher-settings.json'), JSON.stringify({ version: 'x v4.6.2', rawVersion: 'v4.6.2' }))
+      mkdirSync(join(ws, '2223975211', 'descriptor.mod'), { recursive: true }) // a folder in the descriptor's place
+      mkdirSync(join(ws, '1111111111'), { recursive: true }); writeFileSync(join(ws, '1111111111', 'descriptor.mod'), 'name="Fine"\n')
+      mkdirSync(join(mod, 'Stray.mod'), { recursive: true })
+      mkdirSync(join(mod, 'Good')); writeFileSync(join(mod, 'Good.mod'), 'name="Good"\npath="mod/Good"\n')
+      mkdirSync(join(mod, 'Named.mod')); writeFileSync(join(mod, 'named_reg.mod'), 'name="Named"\npath="mod/Named.mod"\n')
+      const s = await scan('4.6', join(root, 'nowhere'), { gameDir: game, workshopDir: ws, userDir: user })
+      expect(s.mods.map((m) => m.name).sort()).toEqual(['2223975211', 'Fine', 'Good', 'Named'])
+      expect(s.game.problems).toHaveLength(1)
+      expect(s.game.problems[0]).toContain('"Stray.mod"')
+      expect(s.game.problems[0]).toContain('it is a folder, not a file')
+    } finally { rmSync(root, { recursive: true, force: true }) }
   })
 })

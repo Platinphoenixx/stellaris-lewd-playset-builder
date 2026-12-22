@@ -17,8 +17,9 @@ describe('installArchive', () => {
       mkdirSync(join(src, 'My Mod', 'common', 'traits'), { recursive: true })
       writeFileSync(join(src, 'My Mod', 'common', 'traits', 'x.txt'), 'trait_x = { }\n')
       writeFileSync(join(src, 'My Mod.mod'), 'name="My Mod"\nversion="1.2"\nsupported_version="v4.5.*"\npath="mod/My Mod"\n')
+      mkdirSync(join(src, 'A Folder.mod')) // a folder with a registry file's name (2026-12-21: EISDIR)
       const archive = join(work, 'my-mod.zip')
-      execFileSync(existsSync(tar) ? tar : 'tar', ['-a', '-cf', archive, '-C', src, 'My Mod', 'My Mod.mod'])
+      execFileSync(existsSync(tar) ? tar : 'tar', ['-a', '-cf', archive, '-C', src, 'A Folder.mod', 'My Mod', 'My Mod.mod'])
       const user = join(work, 'user')
       mkdirSync(join(user, 'mod', 'My Mod'), { recursive: true }) // the player's old copy
 

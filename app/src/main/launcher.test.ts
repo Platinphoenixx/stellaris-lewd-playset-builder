@@ -26,6 +26,7 @@ describe('writePlayset on another launcher version', () => {
       make.close()
       const folder = join(dir, 'mod', 'New Mod')
       mkdirSync(join(folder, 'common'), { recursive: true })
+      mkdirSync(join(dir, 'mod', 'Stray.mod')) // a folder with a registry file's name (2026-12-21: EISDIR)
       writeFileSync(join(dir, 'mod', 'New Mod.mod'), `name="New Mod"\npath="${folder.replace(/\\/g, '/')}"\n`)
       const mods = [
         { id: 'local:known', name: 'Known Mod', dir: 'C:/mods/known', source: 'local' as const, status: 'current' as const, tags: [] },

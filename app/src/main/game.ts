@@ -4,6 +4,7 @@ import { copyFile, mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { parseDescriptor } from '@core/descriptor'
+import { readDescriptor, readModFile } from './modfiles'
 import { declaredStatus, gameVersionFromLauncherSettings, type GameVersion } from '@core/version'
 import type { GameInfo, InstalledMod, Playset, Scan } from '@shared/api'
 
@@ -50,7 +51,7 @@ async function libraries(): Promise<string[]> {
   for (const root of steamRoots()) {
     libs.add(root)
     const vdf = join(root, 'steamapps', 'libraryfolders.vdf')
-    if (existsSync(vdf)) for (const p of parseLibraryFolders(await readFile(vdf, 'utf8'))) libs.add(p)
+    for (const p of parseLibraryFolders(await readFile(vdf, 'utf8').catch(() => ''))) libs.add(p)
   }
   return [...libs]
 }
@@ -123,9 +124,14 @@ export async function findGame(chosen: FolderChoice = {}, documents?: string): P
   return { gameDir, version, workshopDir, userDir, problems, ...(picked.length ? { chosen: picked } : {}) }
 }
 
-async function readDescriptorIn(dir: string) {
-  const file = join(dir, 'descriptor.mod')
-  return existsSync(file) ? parseDescriptor(await readFile(file, 'utf8')) : undefined
+const readDescriptorIn = (dir: string) => readDescriptor(join(dir, 'descriptor.mod'))
+
+/** The names in a folder; one that cannot be read is reported and counts as empty (the rest of the scan goes on). */
+async function namesIn(dir: string, what: string, problems: string[]): Promise<string[]> {
+  try { return await readdir(dir) } catch (e) {
+    problems.push(`${what} (${dir}) could not be read: ${(e as Error).message}`)
+    return []
+  }
 }
 
 /**
@@ -137,7 +143,7 @@ export async function listMods(game: GameInfo, targetCompat?: string): Promise<I
   const compat = { compat: targetCompat ?? game.version?.compat ?? '0.0' }
   const mods: InstalledMod[] = []
   if (game.workshopDir) {
-    for (const id of await readdir(game.workshopDir)) {
+    for (const id of await namesIn(game.workshopDir, 'The Workshop folder', game.problems)) {
       const dir = join(game.workshopDir, id)
       const d = await readDescriptorIn(dir)
       mods.push({ id: `ws:${id}`, name: d?.name ?? id, source: 'workshop', dir, version: d?.version, supportedVersion: d?.supportedVersion,
@@ -146,9 +152,15 @@ export async function listMods(game: GameInfo, targetCompat?: string): Promise<I
   }
   if (game.userDir) {
     const modDir = join(game.userDir, 'mod')
-    const files = existsSync(modDir) ? (await readdir(modDir)).filter((f) => f.endsWith('.mod')) : []
+    const files = existsSync(modDir) ? (await namesIn(modDir, 'The mod folder', game.problems)).filter((f) => f.endsWith('.mod')) : []
+    const unread: [string, string][] = []
     for (const f of files) {
-      const reg = parseDescriptor(await readFile(join(modDir, f), 'utf8'))
+      const { text, why } = await readModFile(join(modDir, f))
+      if (text === undefined) {
+        if (why) unread.push([f, why])
+        continue
+      }
+      const reg = parseDescriptor(text)
       const target = reg.path ?? reg.archive ?? ''
       if (/\/workshop\/content\//i.test(target)) continue // the launcher's registry entry of a Workshop item
       if (!target) continue // a registry file that points nowhere
@@ -160,6 +172,9 @@ export async function listMods(game: GameInfo, targetCompat?: string): Promise<I
         tags: d.tags.length ? d.tags : reg.tags, remoteId: reg.remoteFileId ?? d.remoteFileId,
         ...(existsSync(join(dir, 'app-merged-mod.json')) ? { made: 'merged-mod' as const } : existsSync(join(dir, 'app-merge-patch.json')) ? { made: 'merge-patch' as const } : {}) })
     }
+    // a mod's own folder may be called <name>.mod: fine when another registry file points at it
+    const used = new Set(mods.map((m) => basename(m.dir).toLowerCase()))
+    for (const [f, why] of unread) if (!used.has(f.toLowerCase())) game.problems.push(`"${f}" in the mod folder (${modDir}) was left out: ${why}.`)
   }
   return mods.sort((a, b) => a.name.localeCompare(b.name))
 }

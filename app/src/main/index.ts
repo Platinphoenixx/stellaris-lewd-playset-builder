@@ -4,7 +4,7 @@ import { pipeline } from 'node:stream/promises'
 import { join } from 'node:path'
 import { app, BrowserWindow, dialog, ipcMain, screen, shell } from 'electron'
 import type { Catalog } from '@catalog/schema'
-import { folderFromChoice, scan, type FolderChoice, type FolderKind } from './game'
+import { findGame, folderFromChoice, scan, type FolderChoice, type FolderKind } from './game'
 import { writePlayset } from './launcher'
 import { installArchive, repairRegistryPaths, type InstalledFolder } from './install'
 import { planPlayset, summarize, writePatch } from './mergepatch'
@@ -208,7 +208,7 @@ ipcMain.handle('folders:choose', async (e, kind: FolderKind, reset: boolean) => 
     return {}
   }
   const win = BrowserWindow.fromWebContents(e.sender) ?? mainWindow
-  const current = s.folders?.[kind] ?? (await scan(undefined, app.getPath('documents'), s.folders)).game[kind]
+  const current = s.folders?.[kind] ?? (await findGame(s.folders, app.getPath('documents')))[kind]
   const opts: Electron.OpenDialogOptions = { title: FOLDER_TITLES[kind], properties: ['openDirectory', 'dontAddToRecent'], ...(current ? { defaultPath: current } : {}) }
   const r = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts)
   if (r.canceled || !r.filePaths[0]) return { canceled: true }

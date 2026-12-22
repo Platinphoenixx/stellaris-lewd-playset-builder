@@ -4,6 +4,7 @@ import { cp, lstat, mkdir, mkdtemp, open, readdir, readFile, rm, writeFile } fro
 import { tmpdir } from 'node:os'
 import { basename, dirname, extname, isAbsolute, join, relative } from 'node:path'
 import { parseDescriptor, type Descriptor } from '@core/descriptor'
+import { readDescriptor } from './modfiles'
 
 /** Folders the game reads from a mod: a folder that holds one of them directly is a mod folder. */
 const GAME_ROOTS = ['common', 'events', 'gfx', 'interface', 'localisation', 'localisation_synced', 'music', 'sound', 'flags', 'map', 'prescripted_countries', 'fonts']
@@ -175,8 +176,7 @@ async function isModFolder(dir: string): Promise<boolean> {
   return entries.some((e) => (e.isDirectory() && GAME_ROOTS.includes(e.name.toLowerCase())) || (e.isFile() && e.name === 'descriptor.mod'))
 }
 async function readFound(root: string): Promise<FoundMod> {
-  const files = await readdir(root)
-  const descriptor = files.includes('descriptor.mod') ? parseDescriptor(await readFile(join(root, 'descriptor.mod'), 'utf8')) : undefined
+  const descriptor = await readDescriptor(join(root, 'descriptor.mod'))
   return { dir: root, descriptor: descriptor?.name ? descriptor : { ...(descriptor ?? { tags: [], dependencies: [] }), name: basename(root) } as Descriptor }
 }
 
@@ -192,8 +192,8 @@ export async function findModFolders(root: string, depth = 0): Promise<FoundMod[
       // a registry file next to the folder: <name>.mod with path="mod/<folder>"
       const parent = dirname(root)
       for (const f of (await readdir(parent)).filter((x) => x.toLowerCase().endsWith('.mod'))) {
-        const d = parseDescriptor(await readFile(join(parent, f), 'utf8'))
-        if (d.path && basename(d.path).toLowerCase() === basename(root).toLowerCase()) { descriptor = { ...d, ...(descriptor?.name ? descriptor : {}) }; break }
+        const d = await readDescriptor(join(parent, f)) // (a mod folder can be called <name>.mod too)
+        if (d?.path && basename(d.path).toLowerCase() === basename(root).toLowerCase()) { descriptor = { ...d, ...(descriptor?.name ? descriptor : {}) }; break }
       }
     }
     return [{ dir: root, descriptor: descriptor ?? { name: basename(root), tags: [], dependencies: [] } }]

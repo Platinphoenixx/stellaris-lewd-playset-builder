@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-22T14:24:21Z",
- "catalog": "2026-12-15T13:24:40.564Z",
+ "checked": "2026-12-23T14:05:35Z",
+ "catalog": "2026-12-22T23:56:55.229Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-22T14:24:21Z"
+  "lastOk": "2026-12-23T14:05:35Z"
  },
  "uploads": {
   "ws:1100284147": {
@@ -16,8 +16,13 @@
   },
   "ws:1121692237": {
    "site": "workshop",
-   "date": "2026-12-22T00:28:27Z",
+   "date": "2026-12-23T06:10:45Z",
    "title": "Gigastructural Engineering & More (4.6)"
+  },
+  "ws:1419304439": {
+   "site": "workshop",
+   "date": "2026-12-22T17:06:30Z",
+   "title": "Ancient Cache of Technologies"
   },
   "ws:1887282318": {
    "site": "workshop",

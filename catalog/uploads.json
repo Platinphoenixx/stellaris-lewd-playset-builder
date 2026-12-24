@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-23T14:05:35Z",
- "catalog": "2026-12-22T23:56:55.229Z",
+ "checked": "2026-12-24T14:08:39Z",
+ "catalog": "2026-12-24T10:22:30.436Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-23T14:05:35Z"
+  "lastOk": "2026-12-24T14:08:39Z"
  },
  "uploads": {
   "ws:1100284147": {
@@ -36,13 +36,18 @@
   },
   "ws:2178603631": {
    "site": "workshop",
-   "date": "2026-12-20T12:06:15Z",
+   "date": "2026-12-24T11:41:41Z",
    "title": "Acquisition of Technology"
   },
   "ws:2389589691": {
    "site": "workshop",
    "date": "2026-12-17T01:20:39Z",
    "title": "Ancient Empire 2.3 [Stellaris 4.6]"
+  },
+  "ws:2409209888": {
+   "site": "workshop",
+   "date": "2026-12-23T14:55:44Z",
+   "title": "! Immersive Stellaris Collection !"
   },
   "ws:2409276081": {
    "site": "workshop",
@@ -69,9 +74,14 @@
    "date": "2026-12-21T10:05:51Z",
    "title": "! Dark Blue UI Universal Patch"
   },
+  "ws:2821711162": {
+   "site": "workshop",
+   "date": "2026-12-24T04:14:29Z",
+   "title": "! Sartek Tradition - Ascension Perk Merger"
+  },
   "ws:2994821528": {
    "site": "workshop",
-   "date": "2026-12-21T06:46:59Z",
+   "date": "2026-12-24T04:39:15Z",
    "title": "Expanded Mods Base"
   },
   "ws:3082164342": {

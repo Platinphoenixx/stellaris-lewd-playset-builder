@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-22T23:56:55.229Z",
+ "generatedAt": "2026-12-24T10:22:30.436Z",
  "minAppVersion": "0.5.0",
  "game": {
   "version": "4.6.2",
@@ -46003,7 +46003,7 @@
    },
    "verdict": {
     "kind": "check",
-    "note": "LV add-on that declares 2.8. A player reports that the game crashes when \"Cities and Rooms\" is opened in the empire editor; not confirmed yet. The mod falls back to a picture it does not bring (command2_room – it comes with the Immersive Stellaris Collection).",
+    "note": "LV add-on that declares 2.8. The mod falls back to a picture it does not bring (command2_room – it comes with the Immersive Stellaris Collection).",
     "checked": "2026-12-23",
     "evidence": [
      {
@@ -46014,7 +46014,7 @@
       "kind": "comment",
       "url": "https://github.com/Platinphoenixx/stellaris-lewd-playset-builder/issues/2",
       "date": "2026-12-22",
-      "text": "Reported on GitHub: crash to desktop when opening \"Cities and Rooms\" in the empire editor (Stellaris 4.6.2), no error.log line before it."
+      "text": "A crash when opening \"Cities and Rooms\" in the empire editor was first blamed on this mod; the player took that back on 2026-12-23: LV Lewd Rooms was not the cause."
      },
      {
       "kind": "static-check",

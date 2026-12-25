@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-24T14:08:39Z",
+ "checked": "2026-12-25T14:06:15Z",
  "catalog": "2026-12-24T10:22:30.436Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-24T14:08:39Z"
+  "lastOk": "2026-12-25T14:06:15Z"
  },
  "uploads": {
   "ws:1100284147": {
@@ -51,7 +51,7 @@
   },
   "ws:2409276081": {
    "site": "workshop",
-   "date": "2026-12-22T09:40:29Z",
+   "date": "2026-12-25T11:20:38Z",
    "title": "! Universal Game Rules Patch"
   },
   "ws:2411818376": {
@@ -69,6 +69,11 @@
    "date": "2026-12-20T14:27:07Z",
    "title": "! Better Performance & Utilities"
   },
+  "ws:2517213262": {
+   "site": "workshop",
+   "date": "2026-12-24T16:06:28Z",
+   "title": "Ethics & Civics: Bug Branch"
+  },
   "ws:2641256974": {
    "site": "workshop",
    "date": "2026-12-21T10:05:51Z",
@@ -76,8 +81,13 @@
   },
   "ws:2821711162": {
    "site": "workshop",
-   "date": "2026-12-24T04:14:29Z",
+   "date": "2026-12-24T16:24:20Z",
    "title": "! Sartek Tradition - Ascension Perk Merger"
+  },
+  "ws:2900237178": {
+   "site": "workshop",
+   "date": "2026-12-25T13:17:58Z",
+   "title": "[JP localize patch]Extra Events 4.4 Continued"
   },
   "ws:2994821528": {
    "site": "workshop",
@@ -98,6 +108,11 @@
    "site": "workshop",
    "date": "2026-12-17T19:23:15Z",
    "title": "Extra Events 4.5 Continued"
+  },
+  "ws:3800833296": {
+   "site": "workshop",
+   "date": "2026-12-25T10:54:25Z",
+   "title": "Bug Fix: NSC3"
   },
   "ws:3834538543": {
    "site": "workshop",

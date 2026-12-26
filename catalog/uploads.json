@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-25T14:06:15Z",
+ "checked": "2026-12-26T13:29:06Z",
  "catalog": "2026-12-24T10:22:30.436Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-25T14:06:15Z"
+  "lastOk": "2026-12-26T13:29:06Z"
  },
  "uploads": {
   "ws:1100284147": {
@@ -51,7 +51,7 @@
   },
   "ws:2409276081": {
    "site": "workshop",
-   "date": "2026-12-25T11:20:38Z",
+   "date": "2026-12-26T01:41:55Z",
    "title": "! Universal Game Rules Patch"
   },
   "ws:2411818376": {
@@ -101,7 +101,7 @@
   },
   "ws:3576949303": {
    "site": "workshop",
-   "date": "2026-12-20T11:10:06Z",
+   "date": "2026-12-26T06:28:25Z",
    "title": "BPVR - Compatibility Patch"
   },
   "ws:3706385523": {
@@ -118,6 +118,11 @@
    "site": "workshop",
    "date": "2026-12-17T07:45:31Z",
    "title": "More Events Mod ITA"
+  },
+  "ws:865040033": {
+   "site": "workshop",
+   "date": "2026-12-26T13:15:43Z",
+   "title": "Guilli's Planet Modifiers and Features"
   },
   "ws:937289339": {
    "site": "workshop",

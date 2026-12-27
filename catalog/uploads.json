@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-26T13:29:06Z",
+ "checked": "2026-12-27T13:41:54Z",
  "catalog": "2026-12-24T10:22:30.436Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-26T13:29:06Z"
+  "lastOk": "2026-12-27T13:41:54Z"
  },
  "uploads": {
   "ws:1100284147": {
@@ -91,7 +91,7 @@
   },
   "ws:2994821528": {
    "site": "workshop",
-   "date": "2026-12-24T04:39:15Z",
+   "date": "2026-12-26T23:26:39Z",
    "title": "Expanded Mods Base"
   },
   "ws:3082164342": {

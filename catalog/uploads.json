@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-27T13:41:54Z",
+ "checked": "2026-12-28T16:59:25Z",
  "catalog": "2026-12-24T10:22:30.436Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-27T13:41:54Z"
+  "lastOk": "2026-12-28T16:59:25Z"
  },
  "uploads": {
   "ws:1100284147": {
@@ -19,10 +19,20 @@
    "date": "2026-12-23T06:10:45Z",
    "title": "Gigastructural Engineering & More (4.6)"
   },
+  "ws:1199002146": {
+   "site": "workshop",
+   "date": "2026-12-28T12:48:19Z",
+   "title": "! Reworked Advanced Ascension"
+  },
   "ws:1419304439": {
    "site": "workshop",
    "date": "2026-12-22T17:06:30Z",
    "title": "Ancient Cache of Technologies"
+  },
+  "ws:1708335879": {
+   "site": "workshop",
+   "date": "2026-12-27T23:50:52Z",
+   "title": "Star Wars: Starting Systems and Portrait Collection Pack"
   },
   "ws:1887282318": {
    "site": "workshop",
@@ -41,7 +51,7 @@
   },
   "ws:2389589691": {
    "site": "workshop",
-   "date": "2026-12-17T01:20:39Z",
+   "date": "2026-12-28T01:27:02Z",
    "title": "Ancient Empire 2.3 [Stellaris 4.6]"
   },
   "ws:2409209888": {
@@ -51,13 +61,18 @@
   },
   "ws:2409276081": {
    "site": "workshop",
-   "date": "2026-12-26T01:41:55Z",
+   "date": "2026-12-28T12:51:35Z",
    "title": "! Universal Game Rules Patch"
   },
   "ws:2411818376": {
    "site": "workshop",
-   "date": "2026-12-20T12:05:01Z",
+   "date": "2026-12-28T12:50:05Z",
    "title": "! Dark Blue UI Remake"
+  },
+  "ws:2434790082": {
+   "site": "workshop",
+   "date": "2026-12-27T22:31:29Z",
+   "title": "Civil Wars"
   },
   "ws:2466607238": {
    "site": "workshop",
@@ -66,12 +81,12 @@
   },
   "ws:2475302050": {
    "site": "workshop",
-   "date": "2026-12-20T14:27:07Z",
+   "date": "2026-12-28T15:51:18Z",
    "title": "! Better Performance & Utilities"
   },
   "ws:2517213262": {
    "site": "workshop",
-   "date": "2026-12-24T16:06:28Z",
+   "date": "2026-12-28T12:18:08Z",
    "title": "Ethics & Civics: Bug Branch"
   },
   "ws:2641256974": {

@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-28T16:59:25Z",
+ "checked": "2026-12-29T15:15:20Z",
  "catalog": "2026-12-24T10:22:30.436Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-28T16:59:25Z"
+  "lastOk": "2026-12-29T15:15:20Z"
  },
  "uploads": {
   "ws:1100284147": {
@@ -89,10 +89,20 @@
    "date": "2026-12-28T12:18:08Z",
    "title": "Ethics & Civics: Bug Branch"
   },
+  "ws:2606860175": {
+   "site": "workshop",
+   "date": "2026-12-29T14:57:55Z",
+   "title": "[JP localize patch]More Events Mod"
+  },
   "ws:2641256974": {
    "site": "workshop",
    "date": "2026-12-21T10:05:51Z",
    "title": "! Dark Blue UI Universal Patch"
+  },
+  "ws:2682891259": {
+   "site": "workshop",
+   "date": "2026-12-29T09:55:43Z",
+   "title": "[JP localize patch]Government Variety Pack"
   },
   "ws:2821711162": {
    "site": "workshop",

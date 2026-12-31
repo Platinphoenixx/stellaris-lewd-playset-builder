@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-30T14:33:40Z",
+ "checked": "2026-12-31T14:44:56Z",
  "catalog": "2026-12-24T10:22:30.436Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-30T14:33:40Z"
+  "lastOk": "2026-12-31T14:44:56Z"
  },
  "uploads": {
   "ws:1100284147": {
@@ -61,7 +61,7 @@
   },
   "ws:2409276081": {
    "site": "workshop",
-   "date": "2026-12-28T12:51:35Z",
+   "date": "2026-12-31T04:48:44Z",
    "title": "! Universal Game Rules Patch"
   },
   "ws:2411818376": {
@@ -131,12 +131,12 @@
   },
   "ws:3706385523": {
    "site": "workshop",
-   "date": "2026-12-17T19:23:15Z",
+   "date": "2026-12-30T16:36:15Z",
    "title": "Extra Events 4.5 Continued"
   },
   "ws:3800833296": {
    "site": "workshop",
-   "date": "2026-12-25T10:54:25Z",
+   "date": "2026-12-31T09:05:45Z",
    "title": "Bug Fix: NSC3"
   },
   "ws:3834538543": {

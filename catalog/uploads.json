@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-31T14:44:56Z",
+ "checked": "2027-01-01T15:11:54Z",
  "catalog": "2026-12-24T10:22:30.436Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2026-12-31T14:44:56Z"
+  "lastOk": "2027-01-01T15:11:54Z"
  },
  "uploads": {
   "ws:1100284147": {
@@ -86,7 +86,7 @@
   },
   "ws:2517213262": {
    "site": "workshop",
-   "date": "2026-12-28T12:18:08Z",
+   "date": "2026-12-31T20:18:16Z",
    "title": "Ethics & Civics: Bug Branch"
   },
   "ws:2606860175": {

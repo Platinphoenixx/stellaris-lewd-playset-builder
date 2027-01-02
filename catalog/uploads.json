@@ -1,12 +1,12 @@
 {
- "checked": "2027-01-01T15:11:54Z",
+ "checked": "2027-01-02T13:55:41Z",
  "catalog": "2026-12-24T10:22:30.436Z",
  "loversLab": {
   "failingSince": "2026-12-15T00:30:33Z",
   "error": "LoversLab answered 403 for listing page 1 (Cloudflare's check for automatic visitors)"
  },
  "steam": {
-  "lastOk": "2027-01-01T15:11:54Z"
+  "lastOk": "2027-01-02T13:55:41Z"
  },
  "uploads": {
   "ws:1100284147": {
@@ -111,7 +111,7 @@
   },
   "ws:2900237178": {
    "site": "workshop",
-   "date": "2026-12-25T13:17:58Z",
+   "date": "2027-01-02T05:52:31Z",
    "title": "[JP localize patch]Extra Events 4.4 Continued"
   },
   "ws:2994821528": {
@@ -124,9 +124,14 @@
    "date": "2026-12-19T11:24:23Z",
    "title": "Real Space - New Arcologies"
   },
+  "ws:3276827610": {
+   "site": "workshop",
+   "date": "2027-01-02T05:42:18Z",
+   "title": "OWL's British Namelist"
+  },
   "ws:3576949303": {
    "site": "workshop",
-   "date": "2026-12-26T06:28:25Z",
+   "date": "2027-01-01T15:51:40Z",
    "title": "BPVR - Compatibility Patch"
   },
   "ws:3706385523": {
